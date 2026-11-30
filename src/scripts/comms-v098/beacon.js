@@ -1,7 +1,8 @@
 import atlas from '../../data/comms-atlas-v097.json';
 import { emotions, actions } from '../../data/comms-v098/letters.astro-data.js';
 import { science, rare } from '../../data/comms-v098/astronomy.js';
-import { calendarDay, fingerprint, make, pressed, query, read, write } from './common.js';
+import { calendarDay, make, pressed, query, read, write } from './common.js';
+import { pickRandom, withClaimLock } from './beacon-random.mjs';
 
 const dKey='pu.oracle.v1', vKey='pu.oracle.vault.v096', aKey='pu.oracle.atlas.v097', sKey='pu.oracle.sky.v098';
 const scenes=[
@@ -18,7 +19,8 @@ const catalogFor=(groups,key)=>groups.map(([title,body,challenge],i)=>({
 for(const root of document.querySelectorAll('[data-beacon98]')) mount(root);
 
 function mount(root) {
-  const q=query(root), t=(key,value)=>{q(key).textContent=value;}, day=calendarDay();
+  const q=query(root), t=(key,value)=>{q(key).textContent=value;};
+  let day=calendarDay();
   const archive=JSON.parse(root.dataset.stars).map(star=>({
     id:star.id,title:star.cn||star.name,sub:[star.name,star.constellation].filter(Boolean).join(' · '),
     body:star.fortune,challenge:star.challenge,fact:star.fact,source:star.source,kind:'legacy',
@@ -40,11 +42,16 @@ function mount(root) {
     handbook={...notes,saved:unique(notes.saved).filter(id=>knownQuiz.has(id)),solved:unique(notes.solved).filter(id=>knownQuiz.has(id))};
   }
   sync();
-  let current=null, charging=false, tab='catalog', page=0, atlasIndex=0, atlasOnly=false, answered=null;
+  let current=null, currentKind=null, charging=false, tab='catalog', page=0, atlasIndex=0, atlasOnly=false, answered=null;
   const cap=7;
   const getToday=()=>{
     const daily=read(dKey,null);
-    return daily?.date===day?byId.get(resolvedId(daily.id)):null;
+    const saved=daily?.date===day?byId.get(resolvedId(daily.id)):null;
+    if(saved)return saved;
+    // Recover a previously received day if the local date is revisited.
+    const history=read(vKey,{}).history;
+    const old=Array.isArray(history)?history.find(r=>r?.date===day&&r.kind==='daily'&&byId.has(resolvedId(r.id))):null;
+    return old?byId.get(resolvedId(old.id)):null;
   };
   const orient=kind=>{
     t('mode',kind==='daily'?'今日信标已校准':kind==='free'?'自由校准 · 新来讯':'信号匣 · 回顾来讯');
@@ -55,7 +62,7 @@ function mount(root) {
     pressed(q('save'),saved);t('save',saved?'取消收藏':'收藏信标');
   }
   function show(entry,kind,scroll) {
-    current=entry;orient(kind);
+    current=entry;currentKind=kind;orient(kind);
     q('letter-idle').hidden=true;q('letter').hidden=false;
     t('postcode',labels[entry.kind]+' / '+String(entry.id).replace('v098-',''));
     t('title',entry.title);t('subtitle',entry.sub||'');t('text',entry.body);t('letter-status','');
@@ -77,33 +84,61 @@ function mount(root) {
       !(resolvedId(r.id)===entry.id&&r.date===day&&r.kind===kind))].slice(0,150);
     return write(vKey,vault);
   }
+  function updateDailyControls() {
+    const today=getToday();
+    q('daily').disabled=!!today||charging;
+    t('daily',today?'今日信标已接收':'接收今日信标');
+    q('today').hidden=currentKind==='daily'||!today;
+  }
+  function refreshDay() {
+    const next=calendarDay();
+    if(next!==day){
+      day=next;t('day',day);
+      if(currentKind==='daily'){
+        const today=getToday();
+        if(today)show(today,'daily',false);
+        else {currentKind='archive';orient('archive');}
+      }
+    }
+    updateDailyControls();
+  }
   async function draw(kind) {
     if(charging)return;
-    charging=true;
+    refreshDay();charging=true;
     q('daily').disabled=q('free').disabled=true;
     root.dataset.charging='';t('decode','正在校准星环…');
     if(!reduced.matches)await new Promise(resolve=>setTimeout(resolve,570));
-    const catalog=letters.filter(letter=>unlocked(letter)&&letter.kind!=='rare');
-    const save=()=>{
-      if(kind==='daily'){
-        const previous=getToday();
-        if(previous)return previous;
-        const picked=catalog[fingerprint('mpc-observations-'+day)%catalog.length];
-        if(!write(dKey,{date:day,id:picked.id}))t('decode','浏览器无法保存本日记录。');
-        return picked;
-      }
-      const available=letters.filter(entry=>unlocked(entry)&&entry!==current&&
-        (q('draw-category').value==='all'||entry.kind===q('draw-category').value));
-      return available[Math.floor(Math.random()*available.length)];
-    };
-    let entry;
-    try{entry=kind==='daily'&&navigator.locks?await navigator.locks.request(dKey,save):save();}
-    catch{entry=save();}
-    charging=false;delete root.dataset.charging;q('free').disabled=false;q('daily').disabled=!!getToday();
+    let entry, claimDate, ok=false, failure='';
+    try {
+      ({entry,ok,claimDate}=await withClaimLock(dKey,()=>{
+        // Re-read date and data only once the cross-tab lock has been acquired.
+        refreshDay();sync();
+        if(kind==='daily'){
+          const previous=getToday();
+          if(previous)return {entry:previous,claimDate:day,ok:addHistory(previous,'daily')};
+          const catalog=letters.filter(letter=>unlocked(letter)&&letter.kind!=='rare');
+          const picked=pickRandom(catalog);
+          if(!picked)return {entry:null,ok:false};
+          if(!write(dKey,{date:day,id:picked.id}))throw new Error('DAILY_SAVE');
+          return {entry:picked,claimDate:day,ok:addHistory(picked,'daily')};
+        }
+        // Avoid repeats even after refresh or switching tabs: use the most recent
+        // received free/daily signal as well as the currently displayed letter.
+        const last=vault.history.find(r=>r.kind==='random'||r.kind==='daily');
+        const lastId=last?resolvedId(last.id):null;
+        const available=letters.filter(letter=>unlocked(letter)&&letter.id!==current?.id&&letter.id!==lastId&&
+          (q('draw-category').value==='all'||letter.kind===q('draw-category').value));
+        const picked=pickRandom(available);
+        return {entry:picked,ok:picked?addHistory(picked,'random'):false};
+      }));
+    } catch(error) {
+      failure=error?.message==='DAILY_SAVE'?'浏览器无法保存本日记录，请允许网站本地存储后重试。':'本地随机或跨标签页存储暂不可用，请检查浏览器设置后重试。';
+    }
+    charging=false;delete root.dataset.charging;q('free').disabled=false;refreshDay();
+    if(failure){t('decode',failure);return;}
     if(!entry){t('decode',q('draw-category').value==='rare'&&!unlocked({kind:'rare'})?'稀有回波尚未解锁：请在观测手册答对 3 道题。':'当前分类没有其他来讯，请切换类别。');return;}
-    const ok=addHistory(entry,kind==='free'?'random':kind);
-    show(entry,kind,true);drawShelf();
-    t('decode',ok?'已接收「'+entry.title+'」':'已接收，浏览器未能保存记录。');
+    show(entry,kind==='daily'&&claimDate!==day?'archive':kind,true);drawShelf();
+    t('decode',ok?'已接收「'+entry.title+'」':'已接收，浏览器未能保存接收历史。');
   }
   function drawShelf(){
     const list=q('catalog'), filter=q('category').value, term=q('letter-search').value.trim().toLocaleLowerCase();
@@ -133,7 +168,7 @@ function mount(root) {
     if(!view.length)list.append(make('p','此分类还没有记录。'));
   }
   q('daily').onclick=()=>draw('daily');q('free').onclick=()=>draw('free');
-  q('today').onclick=()=>{const entry=getToday();if(entry&&!charging)show(entry,'daily',false);};
+  q('today').onclick=()=>{refreshDay();const entry=getToday();if(entry&&!charging)show(entry,'daily',false);};
   q('save').onclick=()=>{
     if(!current)return;
     sync();
@@ -202,8 +237,10 @@ function mount(root) {
   q('atlas-only').onclick=()=>{atlasOnly=!atlasOnly;pressed(q('atlas-only'),atlasOnly);atlasIndex=0;openAtlas();};
   window.addEventListener('storage',event=>{
     if(event.key!==null&&![dKey,vKey,aKey].includes(event.key))return;
-    sync();drawShelf();openAtlas();savePressed();
-    if(!current&&getToday())show(getToday(),'daily',false);
+    refreshDay();sync();drawShelf();openAtlas();savePressed();
+    const today=getToday();
+    if(today&&(!current||currentKind==='daily'))show(today,'daily',false);
+    updateDailyControls();
   });
 
   const layers=[...root.querySelectorAll('.sb-backdrops img')];
@@ -235,12 +272,15 @@ function mount(root) {
   q('back').onclick=()=>visitSky((nextScene+scenes.length-1)%scenes.length);
   q('forward').onclick=()=>visitSky((nextScene+1)%scenes.length);
   q('lock').onclick=()=>{lock=!lock;write(sKey,lock?{lock:scenes[scene][0]}:{});sceneStatus();schedule();};
-  document.addEventListener('visibilitychange',schedule);
-  window.addEventListener('pagehide',()=>clearTimeout(timer));
-  window.addEventListener('pageshow',schedule);
+  let dayTimer=0;
+  const watchDay=()=>{clearInterval(dayTimer);refreshDay();if(!document.hidden)dayTimer=setInterval(refreshDay,15000);};
+  document.addEventListener('visibilitychange',()=>{schedule();watchDay();});
+  window.addEventListener('focus',refreshDay);
+  window.addEventListener('pagehide',()=>{clearTimeout(timer);clearInterval(dayTimer);});
+  window.addEventListener('pageshow',()=>{schedule();watchDay();});
   reduced.addEventListener('change',()=>{sceneStatus();schedule();});
   void visitSky(lockedId>=0?lockedId:Math.floor(Math.random()*scenes.length));
-  t('day',day);drawShelf();openAtlas();
+  t('day',day);drawShelf();openAtlas();watchDay();
   if(getToday()){show(getToday(),'daily',false);drawShelf();}
 }
 

@@ -2,13 +2,16 @@
 import manifest from '../../data/owner-display.json';
 const { scope } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const items = ((scope === 'gallery' ? manifest.gallery : manifest.library) as Array<{title:string;file:string;description?:string}>).filter(x=> x && typeof x.title==='string' && typeof x.file==='string' && /^[a-zA-Z0-9][a-zA-Z0-9_.-]*$/.test(x.file) && !x.file.includes('..') && (scope==='gallery'?/\.(png|jpe?g|webp|gif)$/i:/\.(pdf|txt|md|png|jpe?g|webp|gif)$/i).test(x.file));
+const existing = (scope === 'gallery' ? manifest.gallery : manifest.library) as Array<{title:string;file:string;description?:string}>;
+const chronicle = {title:'像素宇宙：第134340号星域的建造记录',file:'pixel-universe-chronicles.md',description:'第一卷 · 从一间个人舱到未知的远方。2026年11月30日初版，收录网站建造历程、设计理念与版本编年史。'};
+const items = (scope==='library'&&!existing.some(x=>x?.file===chronicle.file)?[...existing,chronicle]:existing).filter(x=> x && typeof x.title==='string' && typeof x.file==='string' && /^[a-zA-Z0-9][a-zA-Z0-9_.-]*$/.test(x.file) && !x.file.includes('..') && (scope==='gallery'?/\.(png|jpe?g|webp|gif)$/i:/\.(pdf|txt|md|png|jpe?g|webp|gif)$/i).test(x.file));
 const path = (file:string)=>base+'/media/owner-display/'+encodeURIComponent(file);
+const readingPath = (file:string)=>path(file==='pixel-universe-chronicles.md'?'pixel-universe-chronicles.html':file);
 ---
 {items.length>0 && <section class="pu-owner-display" aria-label="站主公开展示">
   <h2>{scope==='gallery'?'站主摄影展':'公开资料'}</h2>
   <div class:list={['pu-owner-grid',scope==='gallery'&&'pu-owner-gallery']}>
-    {items.map(item=><article>{scope==='gallery'&&<a href={path(item.file)} target="_blank" rel="noopener"><img src={path(item.file)} alt={item.title} loading="lazy" /></a>}<h3><a href={path(item.file)} target="_blank" rel="noopener">{item.title}</a></h3>{item.description&&<p>{item.description}</p>}</article>)}
+    {items.map(item=><article>{scope==='gallery'&&<a href={path(item.file)} target="_blank" rel="noopener"><img src={path(item.file)} alt={item.title} loading="lazy" /></a>}<h3><a href={readingPath(item.file)} target="_blank" rel="noopener">{item.title}</a></h3>{item.description&&<p>{item.description}</p>}</article>)}
   </div>
 </section>}
 <style>
