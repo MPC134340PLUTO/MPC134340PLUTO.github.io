@@ -1,0 +1,36 @@
+---
+import { controls, icon, prop } from '../data/living-universe.js';
+import '../styles/living-universe.css';
+
+const { panel } = Astro.props;
+const labels = {
+  service: ['机库设施', 'living-service', prop(7)],
+  lab: ['科研样本分析台', 'living-lab', prop(4)],
+  display: ['个人舱收藏陈列', 'living-display', prop(6)],
+  field: ['深空区域勘察', 'living-field', icon('radar')],
+  training: ['飞行模拟器', 'living-training', icon('ship')],
+  profile: ['领航员档案', 'living-profile', icon('computer')],
+  geology: ['行星地质研究所', 'living-geology', icon('rock')],
+};
+const [title, id, image] = labels[panel as keyof typeof labels];
+---
+<section id={id} class="lu-terminal" data-living-panel={panel} aria-labelledby={id+'-title'}>
+  <header class="lu-header">
+    <img src={image} alt="" loading="lazy" width="32" height="32" />
+    <h2 id={id+'-title'}>{title}</h2>
+    {panel !== 'profile' && <a class="lu-button" href="/station/">任务与物品栏</a>}
+  </header>
+  {panel === 'service' && <div class="lu-service-scene" aria-hidden="true">
+    <img class="lu-machine" src={controls+'iso/lift.png'} alt="" loading="lazy" />
+    <img class="lu-current-ship" data-lu-ship src="/media/hangar-v02/fleet/scout/icon.png" alt="" loading="lazy" />
+    <img class="lu-stowage" src={controls+'iso/cargo2.png'} alt="" loading="lazy" />
+    <img class="lu-robot" src={controls+'iso/droid.png'} alt="" loading="lazy" />
+  </div>}
+  <div class="lu-body" data-lu-body></div>
+  <p class="lu-feedback" data-lu-feedback role="status"></p>
+  <noscript><p>启用 JavaScript 后可使用此终端。</p></noscript>
+</section>
+<script>
+  import { mountLivingStation } from '../scripts/living-station.js';
+  for (const terminal of document.querySelectorAll('[data-living-panel]')) mountLivingStation(terminal);
+</script>

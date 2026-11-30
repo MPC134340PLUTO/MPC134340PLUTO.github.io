@@ -51,7 +51,8 @@
     "cover_explore": "/media/home-v03/cover_explore.png",
     "frontier_terrain": "/media/home-v03/frontier_terrain.png",
     "last_terrain": "/media/home-v03/last_terrain.png",
-    "icon_ship": "/media/home-v03/icon-ship.png"
+    "icon_ship": "/media/home-v03/icon-ship.png",
+    "cover_unknown_horizons": "/media/unknown-horizons-entry/cover.png"
   },
   "scenes": [
     {
@@ -612,6 +613,15 @@
       "href": "/explore/",
       "desc": "浏览所有目的地",
       "cover": "cover_explore"
+    },
+    {
+      "id": "unknown-horizons",
+      "cn": "星海回响",
+      "en": "UNKNOWN HORIZONS",
+      "href": "/unknown-horizons/",
+      "desc": "独立科幻剧情探索 · 航行、调查、选择与多重结局",
+      "cover": "cover_unknown_horizons",
+      "navIcon": "/media/unknown-horizons-entry/icon.png"
     }
   ]
 }

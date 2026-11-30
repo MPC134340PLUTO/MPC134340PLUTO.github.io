@@ -1,0 +1,120 @@
+﻿path,original,author,license,usage
+ui/wall.png,Observatory V080 RC1 / assets/wall.png,Luis Zuno / Ansimuz,Public domain (bundled public-license.txt),"crop (16, 32, 128, 192)"
+ui/wall-tech.png,Observatory V080 RC1 / assets/wall-tech.png,Luis Zuno / Ansimuz,Public domain (bundled public-license.txt),"crop (144, 32, 256, 192)"
+ui/door.png,Observatory V080 RC1 / assets/door.png,Luis Zuno / Ansimuz,Public domain (bundled public-license.txt),"crop (16, 448, 144, 592)"
+ui/pipe.png,Observatory V080 RC1 / assets/pipe.png,Luis Zuno / Ansimuz,Public domain (bundled public-license.txt),"crop (0, 0, 120, 40)"
+ui/panel.png,Observatory V080 RC1 / assets/panel.png,Luis Zuno / Ansimuz,Public domain (bundled public-license.txt),"crop (16, 224, 128, 384)"
+ui/meter.png,Observatory V080 RC1 / assets/meter.png,KARSIORI STUDIO,CC0 (author page),"crop (257, 3, 288, 32)"
+ui/scope-display.png,Observatory V080 RC1 / assets/scope-display.png,KARSIORI STUDIO,CC0 (author page),"crop (92, 222, 151, 271)"
+ui/status-meter-v43.png,Observatory V080 RC1 / assets/status-meter-v43.png,KARSIORI STUDIO,CC0,"crop (244, 62, 288, 72)"
+ui/signal-bank-v43.png,Observatory V080 RC1 / assets/signal-bank-v43.png,KARSIORI STUDIO,CC0,"crop (103, 2, 148, 35)"
+ui/hoist-v43.png,Observatory V080 RC1 / assets/hoist-v43.png,Ansimuz,Public domain (bundled license),"(110, 0, 240, 98)"
+ui/truss-v43.png,Observatory V080 RC1 / assets/truss-v43.png,Ansimuz,Public domain (bundled license),"(248, 0, 272, 176)"
+ui/fader-v43.png,Observatory V080 RC1 / assets/fader-v43.png,KARSIORI STUDIO,CC0,"crop (101, 37, 133, 50)"
+ui/cason-holo-panel.png,Phase A / 06_Exploration_HUD/cason-holo-panel.png,Brianna Cason,CC BY 4.0,原样
+ui/cason-holo-toggle.png,Phase A / 06_Exploration_HUD/cason-holo-toggle.png,Brianna Cason,CC BY 4.0,原样
+ui/blue-crosshair_color_a.png,Phase A / 06_Exploration_HUD/blue-crosshair_color_a.png,Kenney,CC0,原样
+ui/blue-crosshair_color_d.png,Phase A / 06_Exploration_HUD/blue-crosshair_color_d.png,Kenney,CC0,原样
+ui/keyboard_indicators_spritesheet.png,Phase A / 06_Exploration_HUD/keyboard_indicators_spritesheet.png,HaywardMorihara,CC0,原样
+ui/button-default.png,Phase A / 11_Processed_Assets/button-default.png,HaywardMorihara,CC0,原样
+ui/button-hover.png,Phase A / 11_Processed_Assets/button-hover.png,HaywardMorihara,CC0,原样
+ui/button-pressed.png,Phase A / 11_Processed_Assets/button-pressed.png,HaywardMorihara,CC0,原样
+ui/button-active.png,Phase A / 11_Processed_Assets/button-active.png,HaywardMorihara,CC0,原样
+ui/button-disabled.png,Phase A / 11_Processed_Assets/button-disabled.png,HaywardMorihara,CC0,原样
+audio/button-click.ogg,Phase A / 10_Audio_Fonts/button-click.ogg,Kenney,CC0,原样
+audio/mechanical.ogg,Phase A / 10_Audio_Fonts/mechanical.ogg,Kenney,CC0,原样
+audio/scan.ogg,Phase A / 10_Audio_Fonts/scan.ogg,Kenney,CC0,原样
+audio/confirmed.ogg,Phase A / 10_Audio_Fonts/confirmed.ogg,Kenney,CC0,原样
+ui/VT323-Regular.ttf,Phase A / 10_Audio_Fonts/VT323-Regular.ttf,VT323 Project Authors,OFL 1.1,原样
+sky/starfield.webp,Phase A/starfield.png,Screaming Brain Studios,CC0,WebP 92
+sky/nebula-blue.webp,Phase A/nebula-blue.png,Screaming Brain Studios,CC0,WebP 92
+sky/nebula-purple.webp,Phase A/nebula-purple.png,Screaming Brain Studios,CC0,WebP 92
+iso/stairs.png,Phase A/02_Isometric_Hangar/stairs.png,Kenney,CC0,透明裁切
+iso/gate.png,Phase A/02_Isometric_Hangar/gate-door-window.png,Kenney,CC0,透明裁切
+iso/lift.png,Phase A/02_Isometric_Hangar/template-floor-layer-raised.png,Kenney,CC0,透明裁切
+iso/rail.png,Phase A/02_Isometric_Hangar/metalFence_NE.png,Kenney,CC0,透明裁切
+iso/cables.png,Phase A/05_Industrial_Props/cables.png,Kenney,CC0,透明裁切
+iso/power.png,Phase A/05_Industrial_Props/kraftwerk.png,acdrnx,CC0,透明裁切
+iso/workshop.png,Phase A/05_Industrial_Props/werkstatt.png,acdrnx,CC0,透明裁切
+iso/comms.png,Phase A/05_Industrial_Props/raffinerie.png,acdrnx,CC0,透明裁切
+iso/console.png,Phase A/05_Industrial_Props/consoleScreen_NE.png,Kenney,CC0,透明裁切
+iso/drone.png,Phase A/04_Characters_Robots/drone-SE.png,acdrnx,CC0,透明裁切
+iso/droid.png,Phase A/04_Characters_Robots/robot_NE.png,Kenney,CC0,透明裁切
+iso/cargo1.png,Phase A/11_Processed_Assets/crate-metal-1.png,Screaming Brain Studios,CC0,透明裁切
+iso/cargo2.png,Phase A/11_Processed_Assets/crate-metal-2.png,Screaming Brain Studios,CC0,透明裁切
+iso/cargo3.png,Phase A/11_Processed_Assets/crate-metal-3.png,Screaming Brain Studios,CC0,透明裁切
+iso/astronaut.png,Phase A/04_Characters_Robots/astronaut_SE.png,Kenney,CC0,透明裁切
+iso/gear.png,Downds.rar / cogwheels_and_gears.zip / Big/21.png,knekko,CC0,用于前景设备转轴
+iso/labpanel.png,Downds.rar / Foozle Sci-Fi Labs / Barrier_Control_Panel/control_panel_idle.png,aimen23b / Foozle,CC0,按动画首帧/纹理投影使用
+iso/labprop.png,Downds.rar / Foozle Sci-Fi Labs / Decor/Individual_PNGs/decor_4.png,aimen23b / Foozle,CC0,按动画首帧/纹理投影使用
+fleet/scout.png,Hangar V021 / public/media/hangar-v02/fleet/scout/body.png,Baldur / Foozle,CC0,原舰船显示体，俯视用途
+iso/scout.png,Phase A/03_Spaceships/spaceCraft3_NE.png,Kenney,CC0,原相机投影，量化色板、装甲条纹、铆钉、高光与轮廓。临时外观映射
+fleet/aurora.png,Hangar V021 / public/media/hangar-v02/fleet/aurora/body.png,Baldur / Foozle,CC0,原舰船显示体，俯视用途
+iso/aurora.png,Phase A/03_Spaceships/spaceCraft2_SE.png,Kenney,CC0,原相机投影，量化色板、装甲条纹、铆钉、高光与轮廓。临时外观映射
+fleet/violet.png,Hangar V021 / public/media/hangar-v02/fleet/violet/body.png,Baldur / Foozle,CC0,原舰船显示体，俯视用途
+iso/violet.png,Phase A/03_Spaceships/spaceCraft4_SE.png,Kenney,CC0,原相机投影，量化色板、装甲条纹、铆钉、高光与轮廓。临时外观映射
+fleet/verdant.png,Hangar V021 / public/media/hangar-v02/fleet/verdant/body.png,Baldur / Foozle,CC0,原舰船显示体，俯视用途
+iso/verdant.png,Phase A/03_Spaceships/spaceCraft5_NE.png,Kenney,CC0,原相机投影，量化色板、装甲条纹、铆钉、高光与轮廓。临时外观映射
+fleet/atlas.png,Hangar V021 / public/media/hangar-v02/fleet/atlas/body.png,Baldur / Foozle,CC0,原舰船显示体，俯视用途
+iso/atlas.png,Phase A/03_Spaceships/spaceCraft6_SW.png,Kenney,CC0,原相机投影，量化色板、装甲条纹、铆钉、高光与轮廓。临时外观映射
+fleet/comet.png,Hangar V021 / public/media/hangar-v02/fleet/comet/body.png,Baldur / Foozle,CC0,原舰船显示体，俯视用途
+iso/comet.png,Phase A/03_Spaceships/spaceCraft1_NE.png,Kenney,CC0,原相机投影，量化色板、装甲条纹、铆钉、高光与轮廓。临时外观映射
+fleet/silver.png,Hangar V021 / public/media/hangar-v02/fleet/silver/body.png,Baldur / Foozle,CC0,原舰船显示体，俯视用途
+iso/silver.png,Phase A/03_Spaceships/spaceCraft2_NW.png,Kenney,CC0,原相机投影，量化色板、装甲条纹、铆钉、高光与轮廓。临时外观映射
+fleet/shadow.png,Hangar V021 / public/media/hangar-v02/fleet/shadow/body.png,Baldur / Foozle,CC0,原舰船显示体，俯视用途
+iso/shadow.png,Phase A/03_Spaceships/spaceCraft5_SW.png,Kenney,CC0,原相机投影，量化色板、装甲条纹、铆钉、高光与轮廓。临时外观映射
+fleet/dread.png,Hangar V021 / public/media/hangar-v02/fleet/dread/body.png,Baldur / Foozle,CC0,原舰船显示体，俯视用途
+iso/dread.png,Phase A/03_Spaceships/spaceCraft4_NW.png,Kenney,CC0,原相机投影，量化色板、装甲条纹、铆钉、高光与轮廓。临时外观映射
+fleet/farview.png,Hangar V021 / public/media/hangar-v02/fleet/farview/body.png,Baldur / Foozle,CC0,原舰船显示体，俯视用途
+iso/farview.png,Phase A/03_Spaceships/spaceCraft3_SW.png,Kenney,CC0,原相机投影，量化色板、装甲条纹、铆钉、高光与轮廓。临时外观映射
+fleet/starlight.png,Hangar V021 / public/media/hangar-v02/fleet/starlight/body.png,Baldur / Foozle,CC0,原舰船显示体，俯视用途
+iso/starlight.png,Phase A/03_Spaceships/spaceCraft6_NE.png,Kenney,CC0,原相机投影，量化色板、装甲条纹、铆钉、高光与轮廓。临时外观映射
+fleet/ark.png,Hangar V021 / public/media/hangar-v02/fleet/ark/body.png,Baldur / Foozle,CC0,原舰船显示体，俯视用途
+iso/ark.png,Phase A/03_Spaceships/spaceCraft1_SW.png,Kenney,CC0,原相机投影，量化色板、装甲条纹、铆钉、高光与轮廓。临时外观映射
+science/heic1307a.webp,Phase A / 08_Science_Images/Web/heic1307a.webp,"NASA, ESA, and the Hubble Heritage Team (AURA/STScI)",CC BY 4.0,复用 Phase A 网页版
+science/weic2216e.webp,Phase A / 08_Science_Images/Web/weic2216e.webp,"NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI).",CC BY 4.0,复用 Phase A 网页版
+science/weic2326a.webp,Phase A / 08_Science_Images/Web/weic2326a.webp,"NASA, ESA, CSA, STScI, T. Temim (Princeton University)",CC BY 4.0,复用 Phase A 网页版
+science/heic1502a.webp,Phase A / 08_Science_Images/Web/heic1502a.webp,"NASA, ESA, J. Dalcanton (University of Washington, USA), B. F. Williams (University of Washington, USA), L. C. Johnson (University of Washington, USA), the PHAT team, and R. Gendler.",CC BY 4.0,复用 Phase A 网页版
+science/opo0840a.webp,Phase A / 08_Science_Images/Web/opo0840a.webp,"NASA, ESA, and the Hubble Heritage Team (STScI/AURA)",CC BY 4.0,复用 Phase A 网页版
+science/weic2330a.webp,Phase A / 08_Science_Images/Web/weic2330a.webp,"NASA, ESA, CSA, STScI, D. Milisavljevic (Purdue University), T. Temim (Princeton University), I. De Looze (University of Gent)",CC BY 4.0,复用 Phase A 网页版
+science/565701main_tycho_cpeak_oblique.webp,Phase A / 08_Science_Images/Web/565701main_tycho_cpeak_oblique.webp,NASA/GSFC/Arizona State University,NASA 媒体使用规则,复用 Phase A 网页版
+science/ESP_092146_1390_RED.browse.webp,Phase A / 08_Science_Images/Web/ESP_092146_1390_RED.browse.webp,NASA/JPL-Caltech/University of Arizona,公有领域（HiRISE）,复用 Phase A 网页版
+science/weic2411a.webp,Phase A / 08_Science_Images/Web/weic2411a.webp,"ESA/Webb, NASA, CSA, K. Misselt (University of Arizona) and A. Abergel (IAS/University Paris-Saclay, CNRS)",CC BY 4.0,复用 Phase A 网页版
+science/weic2320b.webp,Phase A / 08_Science_Images/Web/weic2320b.webp,"ESA/Webb, NASA, CSA, M. Barlow, N. Cox, R. Wesson",CC BY 4.0,复用 Phase A 网页版
+science/weic2320c.webp,Phase A / 08_Science_Images/Web/weic2320c.webp,"ESA/Webb, NASA, CSA, M. Barlow, N. Cox, R. Wesson",CC BY 4.0,复用 Phase A 网页版
+science/heic0515a.webp,Phase A / 08_Science_Images/Web/heic0515a.webp,"NASA, ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin (ESA/Hubble)",CC BY 4.0,复用 Phase A 网页版
+science/heic0506a.webp,Phase A / 08_Science_Images/Web/heic0506a.webp,"NASA, ESA, S. Beckwith (STScI), and The Hubble Heritage Team (STScI/AURA)",CC BY 4.0,复用 Phase A 网页版
+science/heic0601a.webp,Phase A / 08_Science_Images/Web/heic0601a.webp,"NASA, ESA, M. Robberto (Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Team",CC BY 4.0,复用 Phase A 网页版
+science/weic2209a.webp,Phase A / 08_Science_Images/Web/weic2209a.webp,"NASA, ESA, CSA, and STScI",CC BY 4.0,复用 Phase A 网页版
+science/weic2208a.webp,Phase A / 08_Science_Images/Web/weic2208a.webp,"NASA, ESA, CSA, and STScI",CC BY 4.0,复用 Phase A 网页版
+science/weic2205a.webp,Phase A / 08_Science_Images/Web/weic2205a.webp,"NASA, ESA, CSA, and STScI",CC BY 4.0,复用 Phase A 网页版
+science/weic2211a.webp,Phase A / 08_Science_Images/Web/weic2211a.webp,"NASA, ESA, CSA, STScI",CC BY 4.0,复用 Phase A 网页版
+lab/assets/button-frame.png,Buttons & Knobs.zip / Buttons and Knobs .png,KARSIORI STUDIO,CC0,复用 RC1 教学实验
+lab/assets/dial-blue.png,Buttons & Knobs.zip / Buttons and Knobs .png,KARSIORI STUDIO,CC0 (author page),复用 RC1 教学实验
+lab/assets/greenkey.png,Buttons & Knobs.zip / Buttons and Knobs .png,KARSIORI STUDIO,CC0 (author page),复用 RC1 教学实验
+lab/assets/indicator-v43.png,Buttons & Knobs / Buttons and Knobs .png,KARSIORI STUDIO,CC0,复用 RC1 教学实验
+lab/assets/key-down.png,sci-fi-facility-asset-pack/sci-fi-facility-asset-pack/button_large_spritesheet.png,Murphy's Dad,CC0 (README),复用 RC1 教学实验
+lab/assets/key-up.png,sci-fi-facility-asset-pack/sci-fi-facility-asset-pack/button_large_spritesheet.png,Murphy's Dad,CC0 (README),复用 RC1 教学实验
+lab/assets/lab-planet.png,Foozle Void Environment Pack / Foozle_2DS0015_Void_EnvironmentPack/Planets/PNGs/Earth-Like planet - Without back glow.png,Foozle,CC0 (Readme.txt),复用 RC1 教学实验
+lab/assets/lab-station.png,pixor-library-sci-space-station/pixor-library-sci-space-station/gifs/sci-space-station.gif,Pixor,CC0,复用 RC1 教学实验
+lab/assets/lab-v06/earth.png,V0.8 original deterministic sphere texture,Pixel Universe project,Original project artwork,复用 RC1 教学实验
+lab/assets/lab-v06/field.png,Existing assets/space.png (Foozle Void Environment),Foozle,CC0 (see licenses/Foozle-void.txt),复用 RC1 教学实验
+lab/assets/lab-v06/jupiter.png,V0.8 original deterministic sphere texture,Pixel Universe project,Original project artwork,复用 RC1 教学实验
+lab/assets/lab-v06/mars.png,V0.8 original deterministic sphere texture,Pixel Universe project,Original project artwork,复用 RC1 教学实验
+lab/assets/lab-v06/mercury.png,V0.8 original deterministic sphere texture,Pixel Universe project,Original project artwork,复用 RC1 教学实验
+lab/assets/lab-v06/moon.png,V0.8 original deterministic sphere texture,Pixel Universe project,Original project artwork,复用 RC1 教学实验
+lab/assets/lab-v06/neptune.png,V0.8 original deterministic sphere texture,Pixel Universe project,Original project artwork,复用 RC1 教学实验
+lab/assets/lab-v06/saturn.png,Original deterministic raster (v06 texture recipe),Pixel Universe project,Original project artwork,复用 RC1 教学实验
+lab/assets/lab-v06/star-cool.png,Original deterministic raster (v06 texture recipe),Pixel Universe project,Original project artwork,复用 RC1 教学实验
+lab/assets/lab-v06/star-warm.png,Original deterministic raster (v06 texture recipe),Pixel Universe project,Original project artwork,复用 RC1 教学实验
+lab/assets/lab-v06/sun.png,Original deterministic raster (v06 texture recipe),Pixel Universe project,Original project artwork,复用 RC1 教学实验
+lab/assets/lab-v06/uranus.png,Original deterministic raster (v06 texture recipe),Pixel Universe project,Original project artwork,复用 RC1 教学实验
+lab/assets/lab-v06/venus.png,V0.8 original deterministic sphere texture,Pixel Universe project,Original project artwork,复用 RC1 教学实验
+lab/assets/leds.png,Buttons & Knobs.zip / Buttons and Knobs .png,KARSIORI STUDIO,CC0 (author page),复用 RC1 教学实验
+lab/assets/meter.png,Buttons & Knobs.zip / Buttons and Knobs .png,KARSIORI STUDIO,CC0 (author page),复用 RC1 教学实验
+lab/assets/science/thumbs/deepfield.jpg,https://esawebb.org/images/weic2209a/ / user-supplied JPEG,"NASA, ESA, CSA, and STScI",CC BY 4.0 https://esawebb.org/copyright/,复用 RC1 教学实验
+lab/assets/scope-display.png,Buttons & Knobs.zip / Buttons and Knobs .png,KARSIORI STUDIO,CC0 (author page),复用 RC1 教学实验
+lab/assets/screen.png,Buttons & Knobs.zip / Buttons and Knobs .png,KARSIORI STUDIO,CC0 (author page),复用 RC1 教学实验
+lab/assets/signal-bank-v43.png,Buttons & Knobs / Buttons and Knobs .png,KARSIORI STUDIO,CC0,复用 RC1 教学实验
+lab/assets/space.png,Foozle Void Environment Pack / Foozle_2DS0015_Void_EnvironmentPack/Backgrounds/PNGs/Condesed/Starry background  - Layer 01 - Void.png,Foozle,CC0 (Readme.txt),复用 RC1 教学实验
+lab/assets/status-meter-v43.png,Buttons & Knobs / Buttons and Knobs .png,KARSIORI STUDIO,CC0,复用 RC1 教学实验

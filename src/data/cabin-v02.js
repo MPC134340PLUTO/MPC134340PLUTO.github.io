@@ -27,6 +27,13 @@ export const groups = {
   lighting: group('灯光', 'LGT', 'lighting', ['日常暖光', '星云紫光', '工程冷光', '静谧夜航'],
     ['工作灯与生活区使用暖色反射。', '舷窗边缘与沙发一侧有紫色反光。', '青色设备灯勾勒机柜和台面。', '舱内降低亮度，保留低亮设备光。']),
 };
+
+// V094C options: additive, stable IDs.
+groups["windowScene"].options.splice(groups["windowScene"].options.length, 0, ...[{"id": "V94C-W01", "name": "蔚蓝晨轨", "detail": "像素行星与轨道晨光"}, {"id": "V94C-W02", "name": "静默空间站", "detail": "环形空间站远景"}, {"id": "V94C-W03", "name": "深空引力湾", "detail": "吸积盘艺术窗景"}, {"id": "V94C-W04", "name": "远航恒星港", "detail": "远方恒星和巡航船"}]);
+groups["displayItem"].options.splice(groups["displayItem"].options.length - 1, 0, ...[{"id": "V94C-C01", "name": "Dove 舰模", "detail": "独立像素舰船模型"}, {"id": "V94C-C02", "name": "Ligher 舰模", "detail": "独立像素舰船模型"}, {"id": "V94C-C03", "name": "Lightning 舰模", "detail": "独立像素舰船模型"}, {"id": "V94C-C04", "name": "Ninja 舰模", "detail": "独立像素舰船模型"}, {"id": "V94C-C05", "name": "Paranoid 舰模", "detail": "独立像素舰船模型"}, {"id": "V94C-C06", "name": "Saboteur 舰模", "detail": "独立像素舰船模型"}, {"id": "V94C-C07", "name": "Turtle 舰模", "detail": "独立像素舰船模型"}, {"id": "V94C-C08", "name": "UFO 舰模", "detail": "独立像素舰船模型"}]);
+groups["deskItem"].options.splice(groups["deskItem"].options.length - 1, 0, ...[{"id": "V94C-D01", "name": "生态盆栽", "detail": "可替换桌面物件"}, {"id": "V94C-D02", "name": "微型终端", "detail": "可替换桌面物件"}, {"id": "V94C-D03", "name": "机械压力表", "detail": "可替换桌面物件"}, {"id": "V94C-D04", "name": "仪器调节器", "detail": "可替换桌面物件"}, {"id": "V94C-D05", "name": "生态监测屏", "detail": "可替换桌面物件"}, {"id": "V94C-D06", "name": "行星模型", "detail": "可替换桌面物件"}, {"id": "V94C-D07", "name": "微型落地灯", "detail": "可替换桌面物件"}]);
+groups["wallDecor"].options.splice(groups["wallDecor"].options.length - 1, 0, ...[{"id": "V94C-A01", "name": "波形观测屏", "detail": "壁挂式科研与生活装饰"}, {"id": "V94C-A02", "name": "舱室状态屏", "detail": "壁挂式科研与生活装饰"}, {"id": "V94C-A03", "name": "空间站纪念框", "detail": "壁挂式科研与生活装饰"}, {"id": "V94C-A04", "name": "行星纪念框", "detail": "壁挂式科研与生活装饰"}, {"id": "V94C-A05", "name": "收藏壁柜", "detail": "壁挂式科研与生活装饰"}]);
+groups["lighting"].options.splice(groups["lighting"].options.length, 0, ...[{"id": "V94C-L01", "name": "琥珀值班光", "detail": "轻量色温叠加，不改变原室内结构"}, {"id": "V94C-L02", "name": "青蓝静夜光", "detail": "轻量色温叠加，不改变原室内结构"}]);
 export const categories = Object.keys(groups);
 export const icons = ['UI-13', 'UI-12', 'UI-14', 'UI-15', 'UI-16'];
 export const box = {
@@ -53,4 +60,7 @@ export const presets = [
   { id: 'C', name: '金色观测舱', value: config('WIN-04', 'COL-08', 'DSK-06', 'WAL-02', 'LGT-01') },
   { id: 'D', name: '霓虹全息舱', value: config('WIN-02', 'COL-05', 'DSK-07', 'WAL-03', 'LGT-03', true) },
 ];
+
+// V094C additional presets.
+presets.push({ id: 'V94C-E', name: '轨道值班舱', value: config('V94C-W02','V94C-C01','V94C-D02','V94C-A01','V94C-L01') }, { id:'V94C-F', name:'静夜科研舱', value:config('V94C-W03','V94C-C04','V94C-D06','V94C-A03','V94C-L02',true) });
 export const defaults = presets[0].value;

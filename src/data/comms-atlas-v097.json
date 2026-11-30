@@ -1,0 +1,254 @@
+[
+  {
+    "id": "OBS-01",
+    "category": "stars",
+    "title": "恒星的能源",
+    "body": "主序恒星核心的氢聚变将轻元素转化为更重的元素，并释放能量。",
+    "question": "恒星主要依靠什么维持长期发光？",
+    "options": [
+      "核聚变",
+      "燃烧木材",
+      "反射地球光"
+    ],
+    "answer": 0,
+    "source": "https://science.nasa.gov/universe/stars/types/"
+  },
+  {
+    "id": "OBS-02",
+    "category": "stars",
+    "title": "恒星的颜色",
+    "body": "在可见光范围内，蓝色恒星通常比红色恒星的表面温度高；颜色是温度的重要线索。",
+    "question": "哪一种通常更热？",
+    "options": [
+      "红色恒星",
+      "蓝色恒星",
+      "两者必定相同"
+    ],
+    "answer": 1,
+    "source": "https://science.nasa.gov/exoplanets/stars/"
+  },
+  {
+    "id": "OBS-03",
+    "category": "stars",
+    "title": "光谱分类",
+    "body": "O、B、A、F、G、K、M 是常见恒星光谱类型的顺序，大体从高温到低温。",
+    "question": "太阳属于哪一类？",
+    "options": [
+      "O 型",
+      "M 型",
+      "G 型"
+    ],
+    "answer": 2,
+    "source": "https://science.nasa.gov/exoplanets/stars/"
+  },
+  {
+    "id": "OBS-04",
+    "category": "stars",
+    "title": "红矮星",
+    "body": "红矮星质量较小，消耗核燃料的速度较慢，因此可能拥有极长寿命。",
+    "question": "小质量红矮星为何通常长寿？",
+    "options": [
+      "燃料消耗较慢",
+      "不受引力影响",
+      "不发生任何核反应"
+    ],
+    "answer": 0,
+    "source": "https://science.nasa.gov/universe/stars/types/"
+  },
+  {
+    "id": "OBS-05",
+    "category": "stars",
+    "title": "双星系统",
+    "body": "双星由两颗受彼此引力束缚的恒星构成。研究它们的轨道能够帮助估算恒星质量。",
+    "question": "双星轨道可帮助推断什么？",
+    "options": [
+      "星座名称",
+      "恒星质量",
+      "地球天气"
+    ],
+    "answer": 1,
+    "source": "https://science.nasa.gov/universe/glossary/"
+  },
+  {
+    "id": "OBS-06",
+    "category": "life",
+    "title": "恒星诞生",
+    "body": "分子云中的气体和尘埃在引力作用下聚集，逐步形成原恒星。",
+    "question": "原恒星形成的关键作用力是什么？",
+    "options": [
+      "磁铁吸力",
+      "太阳风",
+      "引力"
+    ],
+    "answer": 2,
+    "source": "https://science.nasa.gov/mission/webb/star-lifecycle/"
+  },
+  {
+    "id": "OBS-07",
+    "category": "life",
+    "title": "主序阶段",
+    "body": "恒星在核心稳定进行氢聚变的阶段称为主序阶段；太阳目前正处于这一时期。",
+    "question": "太阳现在处于哪个阶段？",
+    "options": [
+      "主序阶段",
+      "白矮星阶段",
+      "中子星阶段"
+    ],
+    "answer": 0,
+    "source": "https://science.nasa.gov/universe/stars/types/"
+  },
+  {
+    "id": "OBS-08",
+    "category": "life",
+    "title": "红巨星",
+    "body": "类似太阳的恒星在核心氢燃料逐渐耗尽后，会经历显著膨胀，成为红巨星。",
+    "question": "红巨星的典型变化是什么？",
+    "options": [
+      "体积显著膨胀",
+      "变成行星",
+      "瞬间消失"
+    ],
+    "answer": 0,
+    "source": "https://science.nasa.gov/universe/stars/types/"
+  },
+  {
+    "id": "OBS-09",
+    "category": "life",
+    "title": "行星状星云",
+    "body": "低至中等质量恒星晚期抛出的外层物质可形成行星状星云；它并不是行星本身。",
+    "question": "行星状星云主要来自什么？",
+    "options": [
+      "行星大气",
+      "恒星抛出的物质",
+      "地球云层"
+    ],
+    "answer": 1,
+    "source": "https://science.nasa.gov/universe/stars/types/"
+  },
+  {
+    "id": "OBS-10",
+    "category": "life",
+    "title": "白矮星",
+    "body": "白矮星是某些恒星演化后留下的致密核心，不再像主序恒星那样持续进行核心氢聚变。",
+    "question": "白矮星通常是什么？",
+    "options": [
+      "年轻行星",
+      "恒星形成云",
+      "恒星演化残余核心"
+    ],
+    "answer": 2,
+    "source": "https://science.nasa.gov/universe/stars/types/"
+  },
+  {
+    "id": "OBS-11",
+    "category": "life",
+    "title": "大质量恒星的结局",
+    "body": "大质量恒星可能经历核心坍缩超新星，留下中子星或黑洞，具体取决于其演化条件。",
+    "question": "核心坍缩可能留下什么？",
+    "options": [
+      "中子星",
+      "普通彗星",
+      "地球卫星"
+    ],
+    "answer": 0,
+    "source": "https://science.nasa.gov/mission/webb/star-lifecycle/"
+  },
+  {
+    "id": "OBS-12",
+    "category": "life",
+    "title": "脉冲星",
+    "body": "一些快速自转的中子星会发出具有方向性的辐射束，从地球看呈现周期性脉冲。",
+    "question": "脉冲星的周期信号与什么有关？",
+    "options": [
+      "自转及辐射束",
+      "月球相位",
+      "空气振动"
+    ],
+    "answer": 0,
+    "source": "https://science.nasa.gov/universe/stars/types/"
+  },
+  {
+    "id": "OBS-13",
+    "category": "observe",
+    "title": "赫罗图",
+    "body": "赫罗图将恒星的光度（或绝对星等）与温度（或颜色）联系起来，帮助辨识恒星演化阶段。",
+    "question": "赫罗图主要联系哪两类物理量？",
+    "options": [
+      "距离与年龄",
+      "光度与温度",
+      "纬度与经度"
+    ],
+    "answer": 1,
+    "source": "https://www.esa.int/media/gaia-s-hertzsprung-russell-diagram"
+  },
+  {
+    "id": "OBS-14",
+    "category": "observe",
+    "title": "主序带",
+    "body": "在赫罗图中，许多恒星沿着一条对角带分布，这些恒星大多正在核心进行氢聚变。",
+    "question": "主序带对应什么？",
+    "options": [
+      "行星轨道",
+      "宇宙尘埃",
+      "核心氢聚变恒星"
+    ],
+    "answer": 2,
+    "source": "https://www.esa.int/media/gaia-s-hertzsprung-russell-diagram"
+  },
+  {
+    "id": "OBS-15",
+    "category": "observe",
+    "title": "恒星视差",
+    "body": "观测位置变化会使邻近恒星相对遥远背景产生微小视位置变化。视差可用于测量距离。",
+    "question": "恒星视差主要用于估计什么？",
+    "options": [
+      "距离",
+      "温度",
+      "化学元素种类"
+    ],
+    "answer": 0,
+    "source": "https://www.esa.int/articles/about-us/directorates/science/gaia/how-does-gaia-study-the-milky-way"
+  },
+  {
+    "id": "OBS-16",
+    "category": "observe",
+    "title": "自行",
+    "body": "恒星在天球上的位置会随时间改变，扣除视差等影响后可以研究其自行。",
+    "question": "恒星自行描述什么？",
+    "options": [
+      "光谱颜色",
+      "在天球上的位置变化",
+      "核聚变速率"
+    ],
+    "answer": 1,
+    "source": "https://www.esa.int/articles/about-us/directorates/science/gaia/how-does-gaia-study-the-milky-way"
+  },
+  {
+    "id": "OBS-17",
+    "category": "observe",
+    "title": "光年",
+    "body": "光年是光在真空中一年传播的距离，是长度单位，不是时间单位。",
+    "question": "光年是什么单位？",
+    "options": [
+      "质量",
+      "时间",
+      "距离"
+    ],
+    "answer": 2,
+    "source": "https://science.nasa.gov/universe/glossary/"
+  },
+  {
+    "id": "OBS-18",
+    "category": "life",
+    "title": "星际物质循环",
+    "body": "恒星演化会将部分物质返还星际空间，这些物质可能成为下一代恒星与行星的原料。",
+    "question": "返还星际空间的物质可能参与什么？",
+    "options": [
+      "下一代恒星形成",
+      "改变地球自转方向",
+      "停止宇宙演化"
+    ],
+    "answer": 0,
+    "source": "https://science.nasa.gov/mission/webb/star-lifecycle/"
+  }
+]

@@ -1,0 +1,100 @@
+[
+  {
+    "path": "fx/magic_03.png",
+    "original": "PNG (Transparent)/magic_03.png",
+    "author": "Kenney Vleugels",
+    "license": "CC0 1.0",
+    "sha256": "0ae9e2202c05a62a0442374df20f2b3428cef1c9e520f130c9aa0208cacb237d"
+  },
+  {
+    "path": "fx/spark_04.png",
+    "original": "PNG (Transparent)/spark_04.png",
+    "author": "Kenney Vleugels",
+    "license": "CC0 1.0",
+    "sha256": "8d4defa05e83b16d7e016ed4b02e08c209adcbc6c76f3443acb6fbd125877653"
+  },
+  {
+    "path": "fx/flare_01.png",
+    "original": "PNG (Transparent)/flare_01.png",
+    "author": "Kenney Vleugels",
+    "license": "CC0 1.0",
+    "sha256": "eb6f7a1b7886f98bc91e46ac800f5d3e535fc9d1866c83e3306215cbbc2adbb8"
+  },
+  {
+    "path": "fx/circle_02.png",
+    "original": "PNG (Transparent)/circle_02.png",
+    "author": "Kenney Vleugels",
+    "license": "CC0 1.0",
+    "sha256": "ec4386d4048a7ae4c3291a6cbdb91a2171000661f1cd30c34a468f4b70f02114"
+  },
+  {
+    "path": "fx/star_06.png",
+    "original": "PNG (Transparent)/star_06.png",
+    "author": "Kenney Vleugels",
+    "license": "CC0 1.0",
+    "sha256": "e014f9ae66ec75268dcb82ba8d4c35ecd351313f4d5e4ba08f4fcf76721e45f1"
+  },
+  {
+    "path": "fx/trace_06.png",
+    "original": "PNG (Transparent)/trace_06.png",
+    "author": "Kenney Vleugels",
+    "license": "CC0 1.0",
+    "sha256": "f13ea8223d02f1d0ca70752aeda89d80f8e0f6d9bbafb9be84a64c41965ff2f7"
+  },
+  {
+    "path": "lab/prop-1.png",
+    "original": "Foozle_2DT0001_Science_Fiction_Labs_Tileset/Decor/Individual_PNGs/decor_1.png",
+    "author": "aimen23b / Foozle",
+    "license": "CC0 1.0",
+    "sha256": "5b3a61be56e58b39cf9852622212513ef2fff7a2ac3b1ee1d7b7573e716cc913"
+  },
+  {
+    "path": "lab/prop-2.png",
+    "original": "Foozle_2DT0001_Science_Fiction_Labs_Tileset/Decor/Individual_PNGs/decor_2.png",
+    "author": "aimen23b / Foozle",
+    "license": "CC0 1.0",
+    "sha256": "9dc170927baf6737f3717829614df24d9f13cc76bae34ceb88cef169bf485131"
+  },
+  {
+    "path": "lab/prop-3.png",
+    "original": "Foozle_2DT0001_Science_Fiction_Labs_Tileset/Decor/Individual_PNGs/decor_3.png",
+    "author": "aimen23b / Foozle",
+    "license": "CC0 1.0",
+    "sha256": "a16b9c7b3367a343afa02dcf2fac5d8d83878e94afe1e7e0ec269057acc63b8f"
+  },
+  {
+    "path": "lab/prop-4.png",
+    "original": "Foozle_2DT0001_Science_Fiction_Labs_Tileset/Decor/Individual_PNGs/decor_4.png",
+    "author": "aimen23b / Foozle",
+    "license": "CC0 1.0",
+    "sha256": "759c5e01d860253ed608aa4c4d0dc053a3da079264550a6a8f79865032fb4a63"
+  },
+  {
+    "path": "lab/prop-5.png",
+    "original": "Foozle_2DT0001_Science_Fiction_Labs_Tileset/Decor/Individual_PNGs/decor_5.png",
+    "author": "aimen23b / Foozle",
+    "license": "CC0 1.0",
+    "sha256": "6758713140e64d17078f504cb484d77e73e49dfcb962ce724eb734be661c2084"
+  },
+  {
+    "path": "lab/prop-6.png",
+    "original": "Foozle_2DT0001_Science_Fiction_Labs_Tileset/Decor/Individual_PNGs/decor_6.png",
+    "author": "aimen23b / Foozle",
+    "license": "CC0 1.0",
+    "sha256": "36a0cd34da475640a6feb4f8f465f6d6c98f3561f9627cd19e727798eb1ff1c6"
+  },
+  {
+    "path": "lab/prop-7.png",
+    "original": "Foozle_2DT0001_Science_Fiction_Labs_Tileset/Decor/Individual_PNGs/decor_7.png",
+    "author": "aimen23b / Foozle",
+    "license": "CC0 1.0",
+    "sha256": "06d764017c356a13fa32506f52e6a5b8aa925c698983d0ada00790bcef1d5d41"
+  },
+  {
+    "path": "lab/prop-8.png",
+    "original": "Foozle_2DT0001_Science_Fiction_Labs_Tileset/Decor/Individual_PNGs/decor_8.png",
+    "author": "aimen23b / Foozle",
+    "license": "CC0 1.0",
+    "sha256": "86b1f10d6c31658a689742d90199ec91c938311a694544ae1246b3839f3f1147"
+  }
+]

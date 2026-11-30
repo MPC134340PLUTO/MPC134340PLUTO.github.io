@@ -1,0 +1,188 @@
+{
+  "deep": {
+    "label": "深空远航",
+    "routes": [
+      "galaxy",
+      "observatory",
+      "archive"
+    ],
+    "ships": [
+      [
+        "vehicle-1.png",
+        151,
+        61,
+        3
+      ],
+      [
+        "fighter-a.png",
+        34,
+        37,
+        3
+      ]
+    ],
+    "rocks": [
+      "rock-big-a.png",
+      "rock-med-a.png",
+      "rock-small-a.png"
+    ],
+    "decor": [
+      "star.png",
+      "rotary.png"
+    ]
+  },
+  "violet": {
+    "label": "紫雾航线",
+    "routes": [
+      "galaxy",
+      "memories",
+      "radio"
+    ],
+    "ships": [
+      [
+        "vehicle-2.png",
+        160,
+        103,
+        3
+      ],
+      [
+        "fighter-b.png",
+        36,
+        33,
+        3
+      ]
+    ],
+    "rocks": [
+      "rock-big-b.png",
+      "rock-med-b.png",
+      "rock-small-b.png"
+    ],
+    "decor": [
+      "star2.png",
+      "rotary2.png"
+    ]
+  },
+  "crimson": {
+    "label": "赤色星域",
+    "routes": [
+      "solar",
+      "observatory",
+      "archive"
+    ],
+    "ships": [
+      [
+        "vehicle-3.png",
+        328,
+        147,
+        3
+      ],
+      [
+        "fighter-c.png",
+        36,
+        46,
+        3
+      ]
+    ],
+    "rocks": [
+      "rock-big-c.png",
+      "rock-med-c.png",
+      "rock-small-c.png"
+    ],
+    "decor": [
+      "blackhole.png",
+      "star.png"
+    ]
+  },
+  "orbit": {
+    "label": "近地轨道",
+    "routes": [
+      "solar",
+      "cabin",
+      "workbench"
+    ],
+    "ships": [
+      [
+        "fighter-a.png",
+        34,
+        37,
+        3
+      ],
+      [
+        "vehicle-1.png",
+        151,
+        61,
+        3
+      ]
+    ],
+    "rocks": [
+      "rock-med-a.png",
+      "rock-small-a.png",
+      "rock-big-a.png"
+    ],
+    "decor": [
+      "planet.png",
+      "star2.png"
+    ]
+  },
+  "frontier": {
+    "label": "边境巡航",
+    "routes": [
+      "hangar",
+      "voyage",
+      "radio"
+    ],
+    "ships": [
+      [
+        "fighter-b.png",
+        36,
+        33,
+        3
+      ],
+      [
+        "vehicle-2.png",
+        160,
+        103,
+        3
+      ]
+    ],
+    "rocks": [
+      "rock-med-b.png",
+      "rock-small-b.png",
+      "rock-big-b.png"
+    ],
+    "decor": [
+      "rotary.png",
+      "rotary2.png"
+    ]
+  },
+  "last": {
+    "label": "星海尽头",
+    "routes": [
+      "memories",
+      "collection",
+      "friends"
+    ],
+    "ships": [
+      [
+        "fighter-c.png",
+        36,
+        46,
+        3
+      ],
+      [
+        "fighter-d.png",
+        34,
+        42,
+        3
+      ]
+    ],
+    "rocks": [
+      "rock-med-c.png",
+      "rock-small-c.png",
+      "rock-big-c.png"
+    ],
+    "decor": [
+      "star.png",
+      "star2.png"
+    ]
+  }
+}

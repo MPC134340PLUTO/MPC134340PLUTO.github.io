@@ -1,0 +1,878 @@
+{
+  "assets/scenes/port.png": {
+    "sources": [
+      {
+        "asset_id": "PUA-0972B09E1382C6FF",
+        "author": "Ansimuz / Luis Zuno",
+        "source_url": "https://ansimuz.itch.io/cyberpunk-street-environment",
+        "license": "CC0",
+        "sha256": "0972b09e1382c6fff92958ce6d7e51baebaeda46e21889d87a6775d75ffd23fe",
+        "source_path": "02_LOCATIONS/L01_RAVEN_PORT/City_Parallax/U01/cyberpunk-street-files/Assets/Version 1/PNG/cyberpunk-street.png"
+      }
+    ],
+    "modifications": "static compositing, nearest-neighbor resizing/cropping"
+  },
+  "assets/scenes/desert.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-00218",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/mountain-dusk-parallax-background",
+        "license": "CC0",
+        "sha256": "00d5bdc4b6600d356c10ebe8d7d9d4c91b2268c8775eafb9b6ca48621f6a38b6",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F05_Super Mountain Dusk Files/Super Mountain Dusk Files/Assets/version B/Layers/sky.png"
+      },
+      {
+        "asset_id": "RC4-00213",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/mountain-dusk-parallax-background",
+        "license": "CC0",
+        "sha256": "6e6d662239f1a58be1500ca6119f495dcd83369d71ed529efff09c2017189fd5",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F05_Super Mountain Dusk Files/Super Mountain Dusk Files/Assets/version B/Layers/far-mountains.png"
+      },
+      {
+        "asset_id": "RC4-00215",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/mountain-dusk-parallax-background",
+        "license": "CC0",
+        "sha256": "9e1f4f2347ee7f1f5ef4ae4e36a2c6f97e40f8b42ce658046c791aab772b21ed",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F05_Super Mountain Dusk Files/Super Mountain Dusk Files/Assets/version B/Layers/middle-mountains.png"
+      },
+      {
+        "asset_id": "RC4-00217",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/mountain-dusk-parallax-background",
+        "license": "CC0",
+        "sha256": "4b5182994cd51172963ddecf1985344e366b8b20ee89aa72bf25451f920fb5ed",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F05_Super Mountain Dusk Files/Super Mountain Dusk Files/Assets/version B/Layers/near-trees.png"
+      },
+      {
+        "asset_id": "RC4-00216",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/mountain-dusk-parallax-background",
+        "license": "CC0",
+        "sha256": "c0088257d4c730961622522121b02cdf1b174d16be3d69fbd413632a51443c6a",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F05_Super Mountain Dusk Files/Super Mountain Dusk Files/Assets/version B/Layers/myst.png"
+      },
+      {
+        "asset_id": "RC4-02161",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "ddaaefb0b310311c699e9f73e05c81603f464b3ba5258f8802ba1e0d6fba9154",
+        "source_path": "01_OPEN_ASSETS/01_星图天体/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/space_background_pack/Blue Version/layered/prop-planet-small.png"
+      }
+    ],
+    "modifications": "static compositing, nearest-neighbor resizing/cropping"
+  },
+  "assets/scenes/lantern.png": {
+    "sources": [
+      {
+        "asset_id": "PUA-4CAA3777048B2870",
+        "author": "Ansimuz / Luis Zuno",
+        "source_url": "https://ansimuz.itch.io/cyberpunk-street-environment",
+        "license": "CC0",
+        "sha256": "4caa3777048b2870a274b9f0bffa5bfefde86c74e1cc032720aa5c17388bc421",
+        "source_path": "02_LOCATIONS/L01_RAVEN_PORT/City_Parallax/U01/cyberpunk-street-files/Assets/city skyline/Layers/back.png"
+      },
+      {
+        "asset_id": "PUA-888B7CF7C6D3D736",
+        "author": "Ansimuz / Luis Zuno",
+        "source_url": "https://ansimuz.itch.io/cyberpunk-street-environment",
+        "license": "CC0",
+        "sha256": "888b7cf7c6d3d7363ce2135e2ca806a36d11cc24148866a09aa5a6f74ca70813",
+        "source_path": "02_LOCATIONS/L01_RAVEN_PORT/City_Parallax/U01/cyberpunk-street-files/Assets/Version 2/Layers/foreground-empty.png"
+      }
+    ],
+    "modifications": "static compositing, nearest-neighbor resizing/cropping; color tint"
+  },
+  "assets/scenes/observatory.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-00209",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/mountain-dusk-parallax-background",
+        "license": "CC0",
+        "sha256": "a6d20dccd8f4bd8a9179c23c504c9d3ec7c938a465a8b3a8d8dd4afcdc67d392",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F05_Super Mountain Dusk Files/Super Mountain Dusk Files/Assets/version A/Layers/sky.png"
+      },
+      {
+        "asset_id": "RC4-00206",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/mountain-dusk-parallax-background",
+        "license": "CC0",
+        "sha256": "5aa7c33cc8ce0a9f74518f709874533126133409da494b50151207e17c6b7773",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F05_Super Mountain Dusk Files/Super Mountain Dusk Files/Assets/version A/Layers/far-mountains.png"
+      },
+      {
+        "asset_id": "RC4-00210",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/mountain-dusk-parallax-background",
+        "license": "CC0",
+        "sha256": "4d0bd09876e423425e26c8081fa84a87f812da7d0eeaaf35d03be54e9021e632",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F05_Super Mountain Dusk Files/Super Mountain Dusk Files/Assets/version A/Layers/trees.png"
+      },
+      {
+        "asset_id": "RC4-02047",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "bcf5eba714a849897edde69f96f71e5d60c5a5b6b91eca589ac41d0ba2f8d75f",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/Ocean View Files/Layers/Night/props/dome-1.png"
+      },
+      {
+        "asset_id": "RC4-02049",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "b8120f8cdc06a83d7b493420bc23aabf9adbba2a4042d6773804674fd5d62ebb",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/Ocean View Files/Layers/Night/props/tower.png"
+      },
+      {
+        "asset_id": "RC4-02046",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "b8f8b336e4a1dd2b3097fa82738a84f59b53ca9d14254cefc4e8f5b0a6c099e7",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/Ocean View Files/Layers/Night/props/buildings.png"
+      }
+    ],
+    "modifications": "static compositing, nearest-neighbor resizing/cropping; color tint"
+  },
+  "assets/scenes/ice.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-01203",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "5e8815a02a8c23e31c2f39e791b1a8ade03d86d2b1dce16a37dc11926e9587fe",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F02_Legacy Collection/Legacy Collection/Assets/Gothicvania/Environments/Rocky Beach environment/layers/background.png"
+      },
+      {
+        "asset_id": "RC4-01204",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "808db64d3f02d07fbb7ff3dc3e0664adf8255fd08f25005f86edeaa95faa20a3",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F02_Legacy Collection/Legacy Collection/Assets/Gothicvania/Environments/Rocky Beach environment/layers/mountain.png"
+      },
+      {
+        "asset_id": "RC4-00038",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/sideview-sci-fi",
+        "license": "CC0 / public domain",
+        "sha256": "3dad3a89a5bb4abb6c0487a59b073f043e2e27e0a6022699bc98fe8db8b670e0",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F01_Sideview Sci-Fi - Patreon Collection/Sideview Sci-Fi - Patreon Collection/Environments/sci-fi-environment-background-files/PNG/back.png"
+      },
+      {
+        "asset_id": "RC4-00008",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/sideview-sci-fi",
+        "license": "CC0 / public domain",
+        "sha256": "86afb571a4e9ee57daf0111c7fb9d5927ea32797ff54234fb5243343f458b6ec",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F01_Sideview Sci-Fi - Patreon Collection/Sideview Sci-Fi - Patreon Collection/Environments/another-world/PNG/layered/back-towers.png"
+      }
+    ],
+    "modifications": "original cold landscape retained; CC0 tower silhouettes recolored and layered"
+  },
+  "assets/scenes/ocean.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-02034",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "eded11229052093e52132eca79dc850fe01f6eac629861940869dff9ad699068",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/Ocean View Files/Layers/Day/Back.png"
+      },
+      {
+        "asset_id": "RC4-02035",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "b4d18697e50bf33c267b785b697d000116cff1fce7eae0d313ad5e8679c82224",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/Ocean View Files/Layers/Day/Clouds.png"
+      },
+      {
+        "asset_id": "RC4-02036",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "99c38dcfd84f3806de65f16d0d996bcf40ba93479a108b357d813195ecadb424",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/Ocean View Files/Layers/Day/Middle.png"
+      },
+      {
+        "asset_id": "RC4-02038",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "21023f5f65d96bb9e79ea2dda0d95e89c2b90c24a10f70a5e40457f3ed14f188",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/Ocean View Files/Layers/Day/props/buildings.png"
+      },
+      {
+        "asset_id": "RC4-02039",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "b1dc210953de035e5b456976cfc95103ab9e79ab6a88df985f931d947c53a621",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/Ocean View Files/Layers/Day/props/dome-1.png"
+      }
+    ],
+    "modifications": "static compositing, nearest-neighbor resizing/cropping"
+  },
+  "assets/scenes/forest.png": {
+    "sources": [
+      {
+        "asset_id": "PUA-5E7B7EC9803BF611",
+        "author": "Ansimuz / Luis Zuno",
+        "source_url": "https://ansimuz.itch.io/sunnyland-tall-forest",
+        "license": "CC0",
+        "sha256": "5e7b7ec9803bf611cf0a45e5a530f8c59a9da90dc6f0421000733c6c06375a7c",
+        "source_path": "02_LOCATIONS/L07_WHISPERING_FOREST/U15/Tall Forest Files/Assets/Layers/back.png"
+      },
+      {
+        "asset_id": "PUA-3C3B5BB956AD86D9",
+        "author": "Ansimuz / Luis Zuno",
+        "source_url": "https://ansimuz.itch.io/sunnyland-tall-forest",
+        "license": "CC0",
+        "sha256": "3c3b5bb956ad86d96d7a056dc24c36978533df67de0582a4a4f76ae24159ab34",
+        "source_path": "02_LOCATIONS/L07_WHISPERING_FOREST/U15/Tall Forest Files/Assets/Layers/far.png"
+      },
+      {
+        "asset_id": "PUA-51FED6FF329BA0C9",
+        "author": "Ansimuz / Luis Zuno",
+        "source_url": "https://ansimuz.itch.io/sunnyland-tall-forest",
+        "license": "CC0",
+        "sha256": "51fed6ff329ba0c9bdb8e7fe77610b526e3d3a95ff49f7178e2947371227d0db",
+        "source_path": "02_LOCATIONS/L07_WHISPERING_FOREST/U15/Tall Forest Files/Assets/Layers/middle.png"
+      }
+    ],
+    "modifications": "static compositing, nearest-neighbor resizing/cropping; color tint"
+  },
+  "assets/scenes/archive.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-00012",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/sideview-sci-fi",
+        "license": "CC0 / public domain",
+        "sha256": "aa7809c6701e017dc92a9f949ba17be54225fb133bad10d1d67fcbde11d7fc4e",
+        "source_path": "01_OPEN_ASSETS/03_建筑地形/F01_Sideview Sci-Fi - Patreon Collection/Sideview Sci-Fi - Patreon Collection/Environments/bulkhead-walls/PNG/bg-wall-with-supports.png"
+      },
+      {
+        "asset_id": "RC4-00029",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/sideview-sci-fi",
+        "license": "CC0 / public domain",
+        "sha256": "822c2fb648156be91ba2cb0b1607069286f1144eab8b2ce9dd4b203a4c83d175",
+        "source_path": "01_OPEN_ASSETS/07_科研工业设备/F01_Sideview Sci-Fi - Patreon Collection/Sideview Sci-Fi - Patreon Collection/Environments/cyberpunk-detective-props/PNG/server-gabinetes.png"
+      },
+      {
+        "asset_id": "RC4-00023",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/sideview-sci-fi",
+        "license": "CC0 / public domain",
+        "sha256": "5a10d2d713416add758fa3be96c7687d3a0d8919ccc8ae10338241333846257e",
+        "source_path": "01_OPEN_ASSETS/07_科研工业设备/F01_Sideview Sci-Fi - Patreon Collection/Sideview Sci-Fi - Patreon Collection/Environments/cyberpunk-detective-props/PNG/big-computer.png"
+      },
+      {
+        "asset_id": "RC4-00014",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/sideview-sci-fi",
+        "license": "CC0 / public domain",
+        "sha256": "4c41d432e86fb160aebdd6c3271438550f8d276e754097fe969e284ee5b207e1",
+        "source_path": "01_OPEN_ASSETS/03_建筑地形/F01_Sideview Sci-Fi - Patreon Collection/Sideview Sci-Fi - Patreon Collection/Environments/bulkhead-walls/PNG/floor.png"
+      }
+    ],
+    "modifications": "static compositing, nearest-neighbor resizing/cropping; color tint"
+  },
+  "assets/scenes/machine.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-02067",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "fb2658168f1f95ceb84b243cda4698877dc97366b04c677bf8db66b66af1204e",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/Scifi lab Files/layers/back.png"
+      },
+      {
+        "asset_id": "RC4-02069",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "1a2dce9ba852169180baa11a6911f3c1b9f518df03f93e292a23ece29586772d",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/Scifi lab Files/layers/middle.png"
+      },
+      {
+        "asset_id": "RC4-02068",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "ccd277d05875a1621113d35f48df91da80da901a7a62794b056e260dc53ef3a0",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/Scifi lab Files/layers/front.png"
+      },
+      {
+        "asset_id": "PUA-2331DC22B9409919",
+        "author": "Baldur / Foozle",
+        "source_url": "https://foozlecc.itch.io/sci-fi-lab-droids",
+        "license": "CC0",
+        "sha256": "2331dc22b94099190632357b3acc84ceb734d24fa095f1c59eedcef4da1c15ce",
+        "source_path": "05_ROBOTS/U02/Foozle_2DC0006_Sci_Fi_Lab_Droids_Pack/Droid01/Png/Droid01Idle.png"
+      }
+    ],
+    "modifications": "static compositing, nearest-neighbor resizing/cropping; color tint"
+  },
+  "assets/scenes/graveyard.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-02159",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "4431719009a697177e8f7780cef6038a7fa8fb4598dabf7f8315c541e6e686aa",
+        "source_path": "01_OPEN_ASSETS/01_星图天体/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/space_background_pack/Blue Version/layered/blue-with-stars.png"
+      },
+      {
+        "asset_id": "RC4-02172",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "f1f90b13865ee672360e6cf13e61a98e02a7c7b714b0796b08665349c349173c",
+        "source_path": "01_OPEN_ASSETS/01_星图天体/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/top-down-space-environment/PNG/layers/cut-out-sprites/asteroid-01.png"
+      },
+      {
+        "asset_id": "RC4-02174",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "ba788496acb7a8d9c1fbc832f729e9f73ce80c18fce02ca588e11a581112959f",
+        "source_path": "01_OPEN_ASSETS/01_星图天体/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/top-down-space-environment/PNG/layers/cut-out-sprites/asteroid-03.png"
+      },
+      {
+        "asset_id": "RC4-01903",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "a6c8d3fb040588b9bc9c263d6ffd1572e4dbeedf682192f97e31e8b031dc32b3",
+        "source_path": "01_OPEN_ASSETS/10_航行与残骸/F02_Legacy Collection/Legacy Collection/Assets/Warped/Characters/spaceship-unit/Sprites/Ship/frame1.png"
+      },
+      {
+        "asset_id": "RC4-02155",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "5703b9a7e0606c21a6ffc0f08cc57b17c1dc825840880a1c4ffbe5209686e170",
+        "source_path": "01_OPEN_ASSETS/01_星图天体/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/space_background_pack/Blue Version/layered/asteroid-1.png"
+      },
+      {
+        "asset_id": "RC4-02156",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "e4f8ddf10e3792be0bb0cae6d9e82be27d03e7752eb00a1c46feeebab6bf7564",
+        "source_path": "01_OPEN_ASSETS/01_星图天体/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/space_background_pack/Blue Version/layered/asteroid-2.png"
+      }
+    ],
+    "modifications": "static compositing, nearest-neighbor resizing/cropping; color tint"
+  },
+  "assets/scenes/rift.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-00202",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/mountain-dusk-parallax-background",
+        "license": "CC0",
+        "sha256": "2e77147875916e9dd76a55dbaa52e54c45b8ab95d3b5d17254bd731087940714",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F05_Super Mountain Dusk Files/Super Mountain Dusk Files/Assets/Version C/layers/sky.png"
+      },
+      {
+        "asset_id": "RC4-00199",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/mountain-dusk-parallax-background",
+        "license": "CC0",
+        "sha256": "d127099a09e531fe1a052029386df922465154ba96d1ceb9435f49b122c5b7f5",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F05_Super Mountain Dusk Files/Super Mountain Dusk Files/Assets/Version C/layers/far-mountains.png"
+      },
+      {
+        "asset_id": "RC4-00197",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/mountain-dusk-parallax-background",
+        "license": "CC0",
+        "sha256": "17535cce967785870bbef81ea142feacd7ccb47a34a4ce85cf281e86eac393f8",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F05_Super Mountain Dusk Files/Super Mountain Dusk Files/Assets/Version C/layers/canyon.png"
+      },
+      {
+        "asset_id": "RC4-00200",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/mountain-dusk-parallax-background",
+        "license": "CC0",
+        "sha256": "3853e48ad92a4c83636c895f14f177f67bae2f5d01d2d831f8c5bfcb9be384c1",
+        "source_path": "01_OPEN_ASSETS/02_分层环境/F05_Super Mountain Dusk Files/Super Mountain Dusk Files/Assets/Version C/layers/front.png"
+      }
+    ],
+    "modifications": "static compositing, nearest-neighbor resizing/cropping"
+  },
+  "assets/scenes/array.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-02159",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "4431719009a697177e8f7780cef6038a7fa8fb4598dabf7f8315c541e6e686aa",
+        "source_path": "01_OPEN_ASSETS/01_星图天体/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/space_background_pack/Blue Version/layered/blue-with-stars.png"
+      },
+      {
+        "asset_id": "RC4-02767",
+        "author": "ChaosShark",
+        "source_url": "https://opengameart.org/content/sci-fi-top-down-centrifuge-space-station",
+        "license": "CC0",
+        "sha256": "3cba3bde454365f558980672f7d4a29f97b50d78ad9937fff50026e4ac145f44",
+        "source_path": "01_OPEN_ASSETS/01_星图天体/N09_Centrifugal Station 2nd generation hull/Centrifugal Station 2nd generation hull.png"
+      }
+    ],
+    "modifications": "static compositing, nearest-neighbor resizing/cropping"
+  },
+  "assets/scenes/ship.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-02110",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "2e8ab9abe2cd7e74717b22324b363845206be160a6c37aa426e4ec497c3e99ca",
+        "source_path": "01_OPEN_ASSETS/03_建筑地形/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/bulkhead-walls/v1/layers/bulkhead-walls-back.png"
+      },
+      {
+        "asset_id": "RC4-02111",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "80a1bc2f095a485b93289035f94a8522c37954d79a5d04f0e6b3116f734d1a6e",
+        "source_path": "01_OPEN_ASSETS/03_建筑地形/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/bulkhead-walls/v1/layers/bulkhead-walls-pipes.png"
+      },
+      {
+        "asset_id": "RC4-00030",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/sideview-sci-fi",
+        "license": "CC0 / public domain",
+        "sha256": "fdabd292bb976abaf6855da5172745bb3de07fffd7e4d0e882b4ebe780a3daf3",
+        "source_path": "01_OPEN_ASSETS/07_科研工业设备/F01_Sideview Sci-Fi - Patreon Collection/Sideview Sci-Fi - Patreon Collection/Environments/cyberpunk-detective-props/PNG/small-terminal.png"
+      },
+      {
+        "asset_id": "RC4-00023",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/sideview-sci-fi",
+        "license": "CC0 / public domain",
+        "sha256": "5a10d2d713416add758fa3be96c7687d3a0d8919ccc8ae10338241333846257e",
+        "source_path": "01_OPEN_ASSETS/07_科研工业设备/F01_Sideview Sci-Fi - Patreon Collection/Sideview Sci-Fi - Patreon Collection/Environments/cyberpunk-detective-props/PNG/big-computer.png"
+      },
+      {
+        "asset_id": "RC4-02112",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "16676533cfb6bb28db8e244a7001c1a721a103498016fb714f3b5e9654b7b0c9",
+        "source_path": "01_OPEN_ASSETS/03_建筑地形/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/bulkhead-walls/v1/layers/bulkhead-walls-platform.png"
+      },
+      {
+        "asset_id": "RC4-02113",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "c1d6843cbc098fa13819eb301ea8b2098c5c596884f2c9460c3943b0091e667f",
+        "source_path": "01_OPEN_ASSETS/03_建筑地形/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/bulkhead-walls/v1/layers/cols.png"
+      },
+      {
+        "asset_id": "RC4-00030",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/sideview-sci-fi",
+        "license": "CC0 / public domain",
+        "sha256": "fdabd292bb976abaf6855da5172745bb3de07fffd7e4d0e882b4ebe780a3daf3",
+        "source_path": "01_OPEN_ASSETS/07_科研工业设备/F01_Sideview Sci-Fi - Patreon Collection/Sideview Sci-Fi - Patreon Collection/Environments/cyberpunk-detective-props/PNG/small-terminal.png"
+      }
+    ],
+    "modifications": "original ship interior plus CC0 terminal; nearest-neighbor scale"
+  },
+  "assets/portraits/nora.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-02184",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "2ba5b76c239da547462812d805c4521c0915b9bb93bbeb7cfd5910804f340da6",
+        "source_path": "01_OPEN_ASSETS/04_人物头像/F02_Legacy Collection/Legacy Collection/Assets/Warped/Misc/Warped Portraits Files/Portraits with transparent bg/portraits1.png"
+      }
+    ],
+    "modifications": "none"
+  },
+  "assets/portraits/eve.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-02185",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "c9d05551c47331d23e71f38f2987ccba2bf668a14403ef2d978699cd15ac3ff0",
+        "source_path": "01_OPEN_ASSETS/04_人物头像/F02_Legacy Collection/Legacy Collection/Assets/Warped/Misc/Warped Portraits Files/Portraits with transparent bg/portraits2.png"
+      }
+    ],
+    "modifications": "none"
+  },
+  "assets/portraits/kyle.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-02186",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "a71fc8f6c5b63c21800ecb0e9d17a0c5655ee3f33d9d657a827ad9174ead40a7",
+        "source_path": "01_OPEN_ASSETS/04_人物头像/F02_Legacy Collection/Legacy Collection/Assets/Warped/Misc/Warped Portraits Files/Portraits with transparent bg/portraits3.png"
+      }
+    ],
+    "modifications": "none"
+  },
+  "assets/portraits/ark07.png": {
+    "sources": [
+      {
+        "asset_id": "PUA-2331DC22B9409919",
+        "author": "Baldur / Foozle",
+        "source_url": "https://foozlecc.itch.io/sci-fi-lab-droids",
+        "license": "CC0",
+        "sha256": "2331dc22b94099190632357b3acc84ceb734d24fa095f1c59eedcef4da1c15ce",
+        "source_path": "05_ROBOTS/U02/Foozle_2DC0006_Sci_Fi_Lab_Droids_Pack/Droid01/Png/Droid01Idle.png"
+      }
+    ],
+    "modifications": "first frame crop"
+  },
+  "assets/audio/travel.mp3": {
+    "sources": [
+      {
+        "asset_id": "PUA-4B64E483ED54FD2A",
+        "author": "CodeManu",
+        "source_url": "https://opengameart.org/content/magic-space",
+        "license": "CC0",
+        "sha256": "4b64e483ed54fd2a35b90c47d79403ac72480116bb7c58c958a2a2e7a568da81",
+        "source_path": "13_AUDIO/BGM/Exploration/U06/magic space.mp3"
+      }
+    ],
+    "modifications": "none"
+  },
+  "assets/audio/port.ogg": {
+    "sources": [
+      {
+        "asset_id": "PUA-716BBB1F59DAD834",
+        "author": "Ansimuz / Luis Zuno",
+        "source_url": "https://ansimuz.itch.io/cyberpunk-street-environment",
+        "license": "CC0",
+        "sha256": "716bbb1f59dad834990c99ef2b832f5eb4832ea90acdc8d4370496ebe3c02cca",
+        "source_path": "13_AUDIO/BGM/City/U01/cyberpunk-street-files/Assets/music/cyberpunk-street.ogg"
+      }
+    ],
+    "modifications": "none"
+  },
+  "assets/audio/finale.ogg": {
+    "sources": [
+      {
+        "asset_id": "PUA-0BC6439621A1FF87",
+        "author": "yd",
+        "source_url": "https://opengameart.org/content/galactic-temple",
+        "license": "CC0",
+        "sha256": "0bc6439621a1ff871f39cb3a670df4f483e4d23427b09bd024571f53ff1c38cb",
+        "source_path": "13_AUDIO/BGM/Finale/U03/GalacticTemple.ogg"
+      }
+    ],
+    "modifications": "none"
+  },
+  "assets/audio/graveyard.mp3": {
+    "sources": [
+      {
+        "asset_id": "PUA-21AF1B4854E6CE43",
+        "author": "TinyWorlds",
+        "source_url": "https://opengameart.org/content/space-graveyard-ambient-track",
+        "license": "CC0",
+        "sha256": "21af1b4854e6ce4330a0fad51e4b68227b37182be4b4beede70f9906991d2c60",
+        "source_path": "13_AUDIO/BGM/Graveyard/U14/space_graveyard.mp3"
+      }
+    ],
+    "modifications": "none"
+  },
+  "assets/portraits/cenxi.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-02187",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "f3eeb9ff496c0482be0f2a7692c53f4b70ae6eb511004cd7738da0e1ed1a934b",
+        "source_path": "01_OPEN_ASSETS/04_人物头像/F02_Legacy Collection/Legacy Collection/Assets/Warped/Misc/Warped Portraits Files/Portraits with transparent bg/portraits4.png"
+      }
+    ],
+    "modifications": "none; assigned to fictional port liaison"
+  },
+  "assets/portraits/lumi.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-02674",
+        "author": "The_Scientist___",
+        "source_url": "https://opengameart.org/content/characters-set",
+        "license": "CC0",
+        "sha256": "7a40e816663e80ce69fdc5995dbc4615360bf2773b8d550ad642dcef5a7813ff",
+        "source_path": "01_OPEN_ASSETS/05_场景人物/N02_Characters/Characters.png"
+      }
+    ],
+    "modifications": "cropped head and upper body from character sheet, nearest-neighbor display; assigned to fictional NPC"
+  },
+  "assets/portraits/jianmo.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-02674",
+        "author": "The_Scientist___",
+        "source_url": "https://opengameart.org/content/characters-set",
+        "license": "CC0",
+        "sha256": "7a40e816663e80ce69fdc5995dbc4615360bf2773b8d550ad642dcef5a7813ff",
+        "source_path": "01_OPEN_ASSETS/05_场景人物/N02_Characters/Characters.png"
+      }
+    ],
+    "modifications": "cropped head and upper body from character sheet, nearest-neighbor display; assigned to fictional NPC"
+  },
+  "assets/portraits/taoli.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-02674",
+        "author": "The_Scientist___",
+        "source_url": "https://opengameart.org/content/characters-set",
+        "license": "CC0",
+        "sha256": "7a40e816663e80ce69fdc5995dbc4615360bf2773b8d550ad642dcef5a7813ff",
+        "source_path": "01_OPEN_ASSETS/05_场景人物/N02_Characters/Characters.png"
+      }
+    ],
+    "modifications": "cropped head and upper body from character sheet, nearest-neighbor display; assigned to fictional NPC"
+  },
+  "assets/portraits/huoli.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-02674",
+        "author": "The_Scientist___",
+        "source_url": "https://opengameart.org/content/characters-set",
+        "license": "CC0",
+        "sha256": "7a40e816663e80ce69fdc5995dbc4615360bf2773b8d550ad642dcef5a7813ff",
+        "source_path": "01_OPEN_ASSETS/05_场景人物/N02_Characters/Characters.png"
+      }
+    ],
+    "modifications": "cropped head and upper body from character sheet, nearest-neighbor display; assigned to fictional NPC"
+  },
+  "assets/portraits/shen.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-02674",
+        "author": "The_Scientist___",
+        "source_url": "https://opengameart.org/content/characters-set",
+        "license": "CC0",
+        "sha256": "7a40e816663e80ce69fdc5995dbc4615360bf2773b8d550ad642dcef5a7813ff",
+        "source_path": "01_OPEN_ASSETS/05_场景人物/N02_Characters/Characters.png"
+      }
+    ],
+    "modifications": "cropped head and upper body from character sheet, nearest-neighbor display; assigned to fictional NPC"
+  },
+  "assets/portraits/chiyan.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-02674",
+        "author": "The_Scientist___",
+        "source_url": "https://opengameart.org/content/characters-set",
+        "license": "CC0",
+        "sha256": "7a40e816663e80ce69fdc5995dbc4615360bf2773b8d550ad642dcef5a7813ff",
+        "source_path": "01_OPEN_ASSETS/05_场景人物/N02_Characters/Characters.png"
+      }
+    ],
+    "modifications": "cropped head and upper body from character sheet, nearest-neighbor display; assigned to fictional NPC"
+  },
+  "assets/portraits/sun.png": {
+    "sources": [
+      {
+        "asset_id": "SHA256-fb1b3572814c8e26",
+        "author": "Baldur / Foozle",
+        "source_url": "https://foozlecc.itch.io/sci-fi-lab-droids",
+        "license": "CC0",
+        "sha256": "fb1b3572814c8e267bfcbe022b12f1c0454058b0e171c42e2866463adf1fc922",
+        "source_path": "05_ROBOTS/U02/Foozle_2DC0006_Sci_Fi_Lab_Droids_Pack/Droid02/Png/Droid02Idle.png"
+      }
+    ],
+    "modifications": "first animation frame; assigned to fictional repair unit"
+  },
+  "assets/polish/voyage.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-02163",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "6c3aea1aad1278e1e1af3f72ab615b52f623ad0bbdb26635d56b92b7d948203d",
+        "source_path": "01_OPEN_ASSETS/01_星图天体/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/space_background_pack/Old Version/layers/parallax-space-backgound.png"
+      },
+      {
+        "asset_id": "RC4-02167",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "237151018e3c06ce50db6634d3d47eafcd8244656d10a244b37b08d37f996ed6",
+        "source_path": "01_OPEN_ASSETS/01_星图天体/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/space_background_pack/Old Version/layers/parallax-space-stars.png"
+      },
+      {
+        "asset_id": "RC4-02164",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "cc269d2804e8a4bbfa4b16bae38d0210ba802889889567081db968657f3df76f",
+        "source_path": "01_OPEN_ASSETS/01_星图天体/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/space_background_pack/Old Version/layers/parallax-space-big-planet.png"
+      },
+      {
+        "asset_id": "RC4-02166",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "5353c4346e0054aa7f73f0e3ae785512c1c2fca518e80fe9e0fc0ab7cc2cfb50",
+        "source_path": "01_OPEN_ASSETS/01_星图天体/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/space_background_pack/Old Version/layers/parallax-space-ring-planet.png"
+      },
+      {
+        "asset_id": "RC4-02172",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "f1f90b13865ee672360e6cf13e61a98e02a7c7b714b0796b08665349c349173c",
+        "source_path": "01_OPEN_ASSETS/01_星图天体/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/top-down-space-environment/PNG/layers/cut-out-sprites/asteroid-01.png"
+      },
+      {
+        "asset_id": "RC4-01903",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "a6c8d3fb040588b9bc9c263d6ffd1572e4dbeedf682192f97e31e8b031dc32b3",
+        "source_path": "01_OPEN_ASSETS/10_航行与残骸/F02_Legacy Collection/Legacy Collection/Assets/Warped/Characters/spaceship-unit/Sprites/Ship/frame1.png"
+      }
+    ],
+    "modifications": "nearest-neighbor composition; cropped/scaled original licensed sprites"
+  },
+  "assets/polish/title.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-02163",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "6c3aea1aad1278e1e1af3f72ab615b52f623ad0bbdb26635d56b92b7d948203d",
+        "source_path": "01_OPEN_ASSETS/01_星图天体/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/space_background_pack/Old Version/layers/parallax-space-backgound.png"
+      },
+      {
+        "asset_id": "RC4-02167",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "237151018e3c06ce50db6634d3d47eafcd8244656d10a244b37b08d37f996ed6",
+        "source_path": "01_OPEN_ASSETS/01_星图天体/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/space_background_pack/Old Version/layers/parallax-space-stars.png"
+      },
+      {
+        "asset_id": "RC4-02164",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "cc269d2804e8a4bbfa4b16bae38d0210ba802889889567081db968657f3df76f",
+        "source_path": "01_OPEN_ASSETS/01_星图天体/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/space_background_pack/Old Version/layers/parallax-space-big-planet.png"
+      },
+      {
+        "asset_id": "RC4-02166",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "5353c4346e0054aa7f73f0e3ae785512c1c2fca518e80fe9e0fc0ab7cc2cfb50",
+        "source_path": "01_OPEN_ASSETS/01_星图天体/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/space_background_pack/Old Version/layers/parallax-space-ring-planet.png"
+      },
+      {
+        "asset_id": "RC4-01903",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "a6c8d3fb040588b9bc9c263d6ffd1572e4dbeedf682192f97e31e8b031dc32b3",
+        "source_path": "01_OPEN_ASSETS/10_航行与残骸/F02_Legacy Collection/Legacy Collection/Assets/Warped/Characters/spaceship-unit/Sprites/Ship/frame1.png"
+      }
+    ],
+    "modifications": "nearest-neighbor composition; cropped/scaled original licensed sprites"
+  },
+  "assets/polish/map.png": {
+    "sources": [
+      {
+        "asset_id": "RC4-02163",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "6c3aea1aad1278e1e1af3f72ab615b52f623ad0bbdb26635d56b92b7d948203d",
+        "source_path": "01_OPEN_ASSETS/01_星图天体/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/space_background_pack/Old Version/layers/parallax-space-backgound.png"
+      },
+      {
+        "asset_id": "RC4-02167",
+        "author": "Ansimuz",
+        "source_url": "https://ansimuz.itch.io/gothicvania-patreon-collection",
+        "license": "CC0",
+        "sha256": "237151018e3c06ce50db6634d3d47eafcd8244656d10a244b37b08d37f996ed6",
+        "source_path": "01_OPEN_ASSETS/01_星图天体/F02_Legacy Collection/Legacy Collection/Assets/Warped/Environments/space_background_pack/Old Version/layers/parallax-space-stars.png"
+      }
+    ],
+    "modifications": "nearest-neighbor composition; cropped/scaled original licensed sprites"
+  },
+  "assets/sfx/choice.ogg": {
+    "sources": [
+      {
+        "asset_id": "PUA-CCFB7FA0CCCDD9FA",
+        "author": "Kenney",
+        "source_url": "https://kenney.nl/assets/interface-sounds",
+        "license": "CC0",
+        "sha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9",
+        "source_path": "13_AUDIO/SFX/Interface/U04/Audio/click_001.ogg"
+      }
+    ],
+    "modifications": "none; playback volume limited in UI"
+  },
+  "assets/sfx/discover.ogg": {
+    "sources": [
+      {
+        "asset_id": "PUA-33B17A9A9A2397C6",
+        "author": "Kenney",
+        "source_url": "https://kenney.nl/assets/interface-sounds",
+        "license": "CC0",
+        "sha256": "33b17a9a9a2397c62b285c52c33a907fdffb476909c99e42dde603f6a7a8b12c",
+        "source_path": "13_AUDIO/SFX/Interface/U04/Audio/confirmation_002.ogg"
+      }
+    ],
+    "modifications": "none; playback volume limited in UI"
+  },
+  "assets/sfx/failure.ogg": {
+    "sources": [
+      {
+        "asset_id": "PUA-46E67425D1633977",
+        "author": "Kenney",
+        "source_url": "https://kenney.nl/assets/interface-sounds",
+        "license": "CC0",
+        "sha256": "46e67425d16339772e8d328fb36a49426c9467418686e11beeb71ff84b0f6433",
+        "source_path": "13_AUDIO/SFX/Interface/U04/Audio/error_001.ogg"
+      }
+    ],
+    "modifications": "none; playback volume limited in UI"
+  },
+  "assets/sfx/travel.ogg": {
+    "sources": [
+      {
+        "asset_id": "PUA-2BEC8FF75D81F0C3",
+        "author": "Kenney",
+        "source_url": "https://kenney.nl/assets/sci-fi-sounds",
+        "license": "CC0",
+        "sha256": "2bec8ff75d81f0c37a6b78bd63beea6c70375e49ee30b0bbe7f38d654d576831",
+        "source_path": "13_AUDIO/SFX/SciFi/U05/Audio/spaceEngineSmall_000.ogg"
+      }
+    ],
+    "modifications": "none; playback volume limited in UI"
+  }
+}

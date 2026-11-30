@@ -1,0 +1,69 @@
+---
+const {scope, title, subtitle, source=[]}=Astro.props;
+const vault=scope==='mv';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const art=base+'/media/living-spaces/';
+const interiors=base+'/media/ka-mv-v045/scenes/';
+const emblem=base+'/media/ka-mv-v045/ui/v046/'+(vault?'M06':'K02')+'.png';
+const data=JSON.stringify(source).replace(/</g,'\\u003c');
+---
+<link rel="stylesheet" href={art+'room.css'} />
+<div class:list={['ls-room','ls-deep-space',vault?'ls-mv':'ls-ka']} data-living={scope} data-art={art}>
+  <nav class="ls-trail" aria-label="本区导览">
+    <a href={base+(vault?'/memories/':'/archive/')}>{vault?'文化街区':'星际万象书院'}</a>
+    <span>{title}</span>
+    {vault&&<a href={base+'/memories/collection/'}>旧记忆档案</a>}
+  </nav>
+  <header class="ls-head">
+    <div class="ls-title-v046"><img src={emblem} alt="" width="48" height="40"/><div><h1>{title}</h1><p>{subtitle}</p></div></div>
+    <div class="ls-row">
+      <button hidden disabled data-pu-upload-closed id="import" type="button" data-file-button><img src={emblem} width="24" height="20" alt=""/>{vault?'导入照片':'导入资料'}</button>
+      <input disabled data-pu-upload-closed  type="file" data-files multiple hidden accept={vault?'image/jpeg,image/png,image/webp':'.pdf,.txt,.md,.markdown,.png,.jpg,.jpeg,.webp,.gif'} />
+      <button type="button" data-new>{vault?'新建收藏':'新建笔记或条目'}</button>
+    </div>
+  </header>
+  <figure class:list={['ls-scene',vault?'ls-wall':'ls-study']} data-scene>
+    <img src={interiors+(vault?'M06.webp':'K02.webp')} alt={vault?'私人影廊内的展墙、舷窗与休息长椅':'舷窗两侧的藏书柜与中央阅读桌'} width="1080" height="548" fetchpriority="high"/>
+    {vault?<div data-wall class="ls-frames" aria-label="挂画区域"></div>:<a class="ls-scene-link" href="#shelves">查看书架 ↓</a>}
+  </figure>
+  {vault && <div class="ls-row ls-options"><label><input type="checkbox" data-clean /> 欣赏模式</label></div>}
+  <slot />
+  <details class="ls-backup">
+    <summary>本地备份导出</summary>
+    <div class="ls-row">
+      <button type="button" data-export>导出含原件的备份</button>
+      <label hidden data-pu-upload-closed>合并备份 JSON <input disabled data-pu-upload-closed  type="file" data-import accept=".json,application/json" /></label>
+    </div>
+    <p>本站不开放文件导入。已存资料仍可浏览及导出。</p>
+  </details>
+  <p class="ls-status" role="status" aria-live="polite" data-status></p>
+  <dialog class="ls-dialog" data-editor>
+    <header><h2 data-dialog-title></h2><form method="dialog"><button aria-label="关闭窗格">×</button></form></header>
+    <div data-dialog-body></div>
+  </dialog>
+  <script type="application/json" is:inline data-public set:html={data}></script>
+</div>
+<script>
+  import { mount } from '../../scripts/living-spaces/interface.js';
+  for(const room of document.querySelectorAll('[data-living]'))mount(room);
+</script>
+<style is:global>
+  .ls-deep-space.ls-room { --ls-ink:#e4edf6; --ls-muted:#bdcadb; --ls-edge:#53667a; --ls-deep:#162436; --ls-gold:#f2c5a2; }
+  .ls-deep-space.ls-room h1,.ls-deep-space.ls-room h2 { font-family:system-ui,sans-serif; letter-spacing:-.035em; }
+  .ls-deep-space .ls-scene { outline:2px solid #131d2d; }
+  .ls-deep-space .ls-frames { left:14.4%;right:39%;top:27.9%;bottom:34%;border:0; }
+  .ls-deep-space .ls-empty-wall { border:0;background:#142132df;color:#e1e6e9!important;margin:11% 7% 0; }
+  .ls-deep-space.ls-room .ls-frame { border-width:clamp(2px,.35vw,4px);box-shadow:2px 3px #101827bc; }
+  .ls-deep-space.ls-room .ls-frame:focus-visible { outline-offset:-1px; }
+  .ls-deep-space .ls-scene-link { top:73%;left:54%;background:#162636ed;border-color:#c1936e; }
+  .ls-deep-space .ls-row label { max-width:100%; }
+  .ls-deep-space .ls-row select { max-width:100%; }
+  .ls-deep-space [data-kind] { width:min(100%,13em); }
+  @media(max-width:520px) {
+    .ls-deep-space.ls-room { width:calc(100% - 20px); }
+    .ls-deep-space .ls-empty-wall { font-size:.61rem;margin-top:4%;padding:.24rem; }
+  }
+  .ls-title-v046{display:flex;align-items:center;gap:10px}.ls-title-v046>img{image-rendering:pixelated;object-fit:contain;flex:none}
+  .ls-deep-space [data-file-button]{display:inline-flex;align-items:center;gap:6px;border-left:3px solid var(--ls-gold);background:linear-gradient(90deg,#263d4c,#172536)}
+  .ls-deep-space [data-file-button]>img{image-rendering:pixelated;object-fit:contain}
+</style>

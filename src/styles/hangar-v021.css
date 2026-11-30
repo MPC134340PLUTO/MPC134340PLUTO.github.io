@@ -1,0 +1,16 @@
+/* Scoped to Hangar; existing voyage controls unchanged. Kenney Pixel UI CC0. */
+[data-hangar-v02] .hv-tabs button,[data-hangar-v02] .hv-animations button,[data-hangar-v02] .hv-stage-foot button,[data-hangar-v02] .hv-upgrades button,[data-hangar-v02] .hv-paints button,[data-hangar-v02] .hv-backup button,[data-hangar-v02] [data-close-display]{clip-path:none;border:12px solid transparent;border-image:url('/media/hangar-v021/ui/button.png') 16 fill stretch;padding:0 7px;background:#102131;min-height:44px;transition:filter .12s,transform .08s;image-rendering:pixelated}
+[data-hangar-v02] button[aria-pressed=true]{filter:brightness(1.25);box-shadow:inset 0 -2px #9ad4db}
+[data-hangar-v02] button:hover:not(:disabled){filter:brightness(1.2)}
+[data-hangar-v02] button:active:not(:disabled){transform:translateY(2px);border-image-source:url('/media/hangar-v021/ui/pressed.png')}
+[data-hangar-v02] .hv-hot:active:not(:disabled){transform:translate(-50%,-50%)}
+[data-hangar-v02] .hv-launch button{clip-path:none;border:12px solid transparent;border-image:url('/media/hangar-v021/ui/main.png') 16 fill stretch;color:#102538;padding:0 10px;min-height:48px;image-rendering:pixelated}
+[data-hangar-v02] .hv-launch button:active:not(:disabled){border-image-source:url('/media/hangar-v021/ui/main-pressed.png')}
+[data-hangar-v02] .hv-stage-label{background:#07111dcc;padding:7px 10px;border-left:2px solid #bda36c;top:10px;left:13px;max-width:45%}
+[data-hangar-v02] .hv-stage-wrap{border-bottom:2px solid #657f89}
+[data-hangar-v02] .hv-fleet-grid button{transition:filter .12s,transform .08s}
+[data-hangar-v02] .hv-hot-drive{top:76%}[data-hangar-v02] .hv-hot-shield{top:55%}[data-hangar-v02] .hv-hot-pulse{top:45%}
+@media(max-width:520px){[data-hangar-v02] .hv-tabs button{border-width:8px;padding:0 2px}[data-hangar-v02] .hv-stage-label{padding:4px 6px;max-width:52%;top:5px;left:5px}[data-hangar-v02] .hv-stage-label span{display:none}[data-hangar-v02] .hv-animations button{border-width:8px}}
+@media(prefers-reduced-motion:reduce){[data-hangar-v02] button{transition:none!important}}
+
+[data-hangar-v02] .hv-launch button:hover:not(:disabled){color:#0b2330}[data-hangar-v02] .hv-upgrades button:disabled{opacity:.55}

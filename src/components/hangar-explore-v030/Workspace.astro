@@ -1,0 +1,6 @@
+---
+import NativeWorkspaceLink from '../navigation-v010/NativeWorkspaceLink.astro';
+const {mode='hangar'}=Astro.props;
+const exploration=mode==='explore';
+---
+<NativeWorkspaceLink target="media/hangar-explore-v030/workspace.html" title={exploration?'开放式深空探索':'等距舰队甲板'} defaultHash={exploration?'#explore':'#hangar'}/>

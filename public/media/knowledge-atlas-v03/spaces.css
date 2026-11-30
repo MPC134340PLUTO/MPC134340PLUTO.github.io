@@ -1,0 +1,60 @@
+.ka{--gold:#ffce89;--mint:#a1e9e3}
+.ka-head h1,.ka-inspector h2{font-family:Georgia,"Songti SC","SimSun",serif}
+.ka-floorbar button,.ka .ka-hotspot{display:inline-flex;align-items:center;gap:.5rem}
+.ka-floorbar button img,.ka-hotspot img,.ka-emblem img{image-rendering:pixelated;object-fit:contain}
+.ka-floorbar [data-action]{margin-left:0}
+.ka-floorbar [data-action="all-floors"]{margin-left:auto}
+.ka-building{background:radial-gradient(ellipse at 46% 45%,#343345,#141825);padding:8px}
+.ka-building-scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#a87d59 #221d25}
+.ka-complex{position:relative;min-width:540px;display:grid;grid-template:repeat(8,minmax(26px,3.65vw))/repeat(12,minmax(0,1fr));gap:6px;padding:13px 12px 17px;isolation:isolate}
+.ka-complex .ka-floor{border:2px solid var(--beam,#6f5168);position:relative;box-shadow:0 6px 0 #100d18,0 0 24px #05050b8c}
+.ka-complex .ka-stage{min-width:0;height:100%;overflow:hidden}
+.ka-complex .ka-architecture{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.ka-floor[data-space=library]{grid-area:1/4/6/10;--beam:#a97847;clip-path:polygon(0 10px,16px 10px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 10px,100% 10px,100% 100%,0 100%)}
+.ka-floor[data-space=reading]{grid-area:2/1/6/4;--beam:#9c625b}
+.ka-floor[data-space=workshop]{grid-area:3/10/8/13;--beam:#658d87}
+.ka-floor[data-space=hub]{grid-area:6/3/9/10;--beam:#587b9e}
+.ka-floor[data-space=library] .ka-architecture{filter:sepia(.22) brightness(.83)}
+.ka-floor[data-space=reading] .ka-architecture{filter:sepia(.18) brightness(.74);object-position:66% center}
+.ka-floor[data-space=workshop] .ka-architecture{filter:hue-rotate(4deg) saturate(.79);object-position:67% center}
+.ka-floor[data-space=hub] .ka-architecture{object-position:center 55%}
+.ka-complex .ka-glow{background:linear-gradient(180deg,#10081a00 37%,#0b0916c0);pointer-events:none}
+.ka .ka-hotspot{position:absolute;z-index:3;left:7px;bottom:6px;top:auto;transform:none;max-width:calc(100% - 14px);width:max-content;white-space:normal;text-align:left;border-color:var(--beam);border-radius:1px;background:#18121fe9;min-height:34px}
+.ka .ka-hotspot[aria-pressed=true]{outline:1px solid #ffe6bc;outline-offset:1px;background:#4a3226;color:#ffdfad}
+.ka-stairs{grid-area:6/1/9/3;align-self:center;width:85%;height:69%;opacity:.55;background:linear-gradient(135deg,#a77c45 48%,transparent 48%) 0 0/17px 17px;clip-path:polygon(0 84%,100% 5%,100% 27%,0 100%)}
+.ka-inspector{background:radial-gradient(ellipse at 55% 22%,#473539,#201b29 63%);border-color:#8e6953}
+.ka-inspector [data-enter]{color:#241720;background:#f3c884;border-color:#ffdaa0;text-decoration:none}
+.ka-roomnav{border-end-start-radius:10px;border-end-end-radius:10px}
+.ka-shelf-tools{margin:10px 0 12px}
+.ka-articles[data-shelf=shelf]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:6px 7px;background:#161620;padding:12px 10px 18px;border-bottom:8px solid #805939}
+.ka-articles[data-shelf=shelf] article{border:1px solid #875e50;border-left:7px solid #ba7c58;border-radius:2px 5px 5px 2px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;background:repeating-linear-gradient(0deg,#54475218 0px,#54475218 2px,transparent 2px,transparent 5px),#342834;min-height:176px;padding:12px 9px}
+.ka-articles[data-shelf=shelf] article:nth-child(3n+1){border-left-color:#daaa62;background-color:#38282b}
+.ka-articles[data-shelf=shelf] article:nth-child(3n+2){border-left-color:#6fa6a0;background-color:#26333b}
+.ka-reader-work{background:#282332}
+.ka-reader-bound{margin:12px auto;width:min(100%,830px);border:8px solid #603e35;border-radius:6px 10px 10px 6px;background:#e6d8b8;padding:0 7px 8px;box-shadow:0 8px 30px #06050a92}
+.ka-reader-paper{--paper:#fbf1d8;--type:#2c2529;min-height:320px;background:var(--paper);color:var(--type);padding:clamp(16px,3vw,48px);box-shadow:inset 4px 0 14px #6b4f493a;max-height:min(75vh,820px);overflow:auto;line-height:1.85;font-size:var(--reader-size,1rem)}
+.ka-reader-paper[data-theme=night]{--paper:#171925;--type:#f4e9d2}
+.ka-reader-paper[data-theme=linen]{--paper:#ead8aa;--type:#3e2a29}
+.ka-reader-paper[data-font=serif] :is(p,h1,h2,h3,li){font-family:Georgia,"Songti SC",serif!important}
+.ka-reader-paper[data-font=sans] :is(p,h1,h2,h3,li){font-family:system-ui,"Microsoft YaHei",sans-serif!important}
+.ka-reader-paper :is(p,pre,ul,ol){margin:.75rem 0}
+.ka-reader-paper a{color:inherit}.ka-reader-paper pre{overflow:auto;background:#7e5f5650;padding:10px}
+.ka-work[data-section=reading] .ka-records article{border-left:5px solid #967356;background:linear-gradient(95deg,#342a33,#252738);box-shadow:0 5px #111019}
+.ka-work[data-section=projects]{background:linear-gradient(120deg,#23323a,#151b25);border-color:#557b7c}
+.ka-work[data-section=projects] .ka-records{border:1px dashed #689592;padding:12px}
+.ka-card-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:10px}
+.ka-card-list .ka-flash{padding:12px;border:1px solid #856b53;border-top:4px solid #e1ad77;background:linear-gradient(140deg,#3a2c33,#241e2b)}
+.ka-flash h3{margin:.35rem 0 .5rem}.ka-flash small{color:#f0bc88}
+.ka-journal{list-style:none;border-left:2px solid #9f7764;margin:16px 8px;padding-left:20px}
+.ka-journal li{position:relative;padding:0 0 14px 4px}
+.ka-journal li::before{content:'';position:absolute;left:-27px;top:8px;width:10px;height:10px;background:#ffd69d;border:1px solid #131820;border-radius:50%}
+.ka-graph{background:radial-gradient(ellipse at 52% 52%,#23404d,#0c1525)}
+.ka-graph-controls{margin-bottom:10px}
+.ka-work[data-section=graph]>header,.ka-work[data-section=charts]>header{background:url(terminal-notch.png) right top/126px 28px no-repeat;image-rendering:pixelated}
+@media(max-width:690px){
+  .ka{padding:9px}.ka-floorbar [data-action="all-floors"]{margin:0}
+  .ka-complex{grid-template-rows:repeat(8,28px);gap:4px;min-width:515px;padding:6px 5px 9px}
+  .ka-building{padding:5px}.ka-pan-hint{font-size:.74rem}
+  .ka-articles[data-shelf=shelf]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ka-articles[data-shelf=shelf] article{min-height:145px}
+}

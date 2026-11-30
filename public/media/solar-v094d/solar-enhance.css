@@ -1,0 +1,19 @@
+/* V094D local overrides; keep other pages and the original four modes intact. */
+.sol{font-family:var(--pu92-cn, sans-serif);--sol-border:#496675;--sol-cyan:#91d8dc;background:linear-gradient(150deg,#101d29,#080f1c 65%)}
+.sol .sol-head h1{font-size:clamp(30px,4vw,48px);line-height:1.35;font-weight:400;letter-spacing:.02em}
+.sol .sol-kicker,.sol .sol-muted,.sol #sol-mode{font-family:var(--pu92-en,monospace)!important;font-size:16px}
+.sol .sol-tabs button,.sol .sol-actions button,.sol .sol94-observe button{border:1px solid #597783;box-shadow:inset 0 2px #88a8ad40,inset 0 -3px #080f19a0;background:linear-gradient(#314957,#182d3b);font-size:14px;min-height:44px}
+.sol .sol-tabs button[aria-pressed=true],.sol .sol94-observe button[aria-pressed=true]{box-shadow:inset 0 -3px #9ed8d3;background:#31555e;color:#e7ffff}
+.sol .sol-map-header{font-size:14px;box-shadow:inset 3px 0 #7ab6c0;background:linear-gradient(90deg,#213b49,#172737)}
+.sol .sol-panel,.sol .sol-detail,.sol .sol-selector{border:1px solid #52717e;box-shadow:0 8px 24px #0005}
+.sol .sol-map{background-image:linear-gradient(#070d1c90,#080e1d70),url('../solar-v02/stars-2.png'),url('../solar-v02/stars-1.png'),url('../solar-v02/stars-0.png')}
+.sol .sol94-track-active{stroke:#c6e8de;stroke-opacity:.95;stroke-width:2;stroke-dasharray:6 3}
+.sol .sol-node span{font-size:12px;line-height:1.3}.sol .sol-select-body span{font-size:14px}.sol .sol-select-body small{font-family:var(--pu92-en,monospace)!important;font-size:13px}
+.sol .sol-target h2{font-size:28px;font-weight:400}.sol .sol-facts dt,.sol .sol-facts dd{font-size:14px}.sol .sol-archive p,.sol .sol-note{font-size:14px;line-height:1.75}
+.sol .sol-viewer{background-image:radial-gradient(ellipse at 50% 45%,#17324644,transparent 65%),url('../solar-v02/stars-2.png'),url('../solar-v02/stars-0.png');padding:16px 0 64px}
+.sol .sol-planet-stage{transition:width .16s ease}.sol .sol-planet-stage.sol94-zoom{width:min(620px,100%)}.sol .sol-planet-stage canvas{object-fit:contain;filter:none}.sol .sol-view-caption{max-width:calc(100% - 28px)}
+.sol94-observe{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;flex-wrap:wrap;border-top:1px solid #45616c}.sol94-observe output{font-family:var(--pu92-en,monospace);font-size:18px;color:#b3d9d9}
+.sol94-moons{margin:12px 14px 0;padding:12px;background:#101e2b;border-left:3px solid #9bc5bf}.sol94-moons h3{font-size:16px;color:#a9d8d6;margin-bottom:8px}.sol94-moon-list{display:flex;gap:6px;flex-wrap:wrap}.sol94-moon-list button{display:flex;align-items:center;gap:5px;flex:1 1 92px;padding:4px 6px;min-width:0}.sol94-moon-list img{width:32px;height:32px;image-rendering:pixelated}.sol94-moon-detail{display:grid;grid-template-columns:minmax(70px,130px) minmax(0,1fr);gap:12px;align-items:center;margin-top:12px}.sol94-moon-detail>img{width:100%;image-rendering:pixelated}.sol94-moon-detail h4{font-size:16px;margin:0 0 4px}.sol94-moon-detail dl{margin:8px 0}.sol94-moon-detail dl div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid #324957;padding:4px 0}.sol94-moon-detail dd{margin:0;text-align:right}.sol94-moon-detail a{font-size:13px}
+@media(max-width:880px){.sol .sol94-observe,.sol .sol94-moons{width:100%;order:-1;margin:0}.sol .sol94-moon-detail{grid-template-columns:78px minmax(0,1fr);font-size:13px}.sol .sol-viewer{padding-bottom:70px}.sol .sol-map-header{font-size:13px}.sol .sol-planet-stage.sol94-zoom{width:100%}.sol .sol-tabs button{flex:1 1 42%}.sol .sol-view-caption small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.sol .sol-planet-stage{transition:none}}
+.sol .sol94-moons,.sol .sol94-observe{box-sizing:border-box;min-width:0;max-width:100%}.sol94-moon-detail>div{min-width:0;overflow-wrap:anywhere}.sol94-moon-detail dl div{flex-wrap:wrap}.sol .sol-planet-stage{min-width:0}.sol .sol-viewer{min-width:0;grid-template-columns:minmax(0,1fr)}

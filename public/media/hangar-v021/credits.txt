@@ -1,0 +1,17 @@
+Reactorcore — Tech Base Modules (CC0): https://opengameart.org/content/tech-base-modules ; original individual modules composited and color adjusted.
+Luis Zuno / Ansimuz — Bulkhead Walls Hangar (CC0): https://opengameart.org/content/bulkhead-walls-hangar ; Warped Sci-Fi Lab (pack license allows modification and redistribution): https://ansimuz.itch.io/warped-sci-fi-lab ; Sideview Sci-Fi (existing RC1 assets, public-domain pack license).
+Pixor — Space Station and Satellite (CC0): https://pixor.art/library/scifi/sci-space-station/ ; https://pixor.art/library/scifi/sci-satellite/ ; sprite crops, optional animated frames.
+Kenney Vleugels with Lynn Evers — Pixel UI Pack (CC0): https://kenney.nl/assets/pixel-ui-pack ; 9-slice PNG recolored for readability.
+Baldur / Foozle — Void Environment Pack (CC0): https://foozlecc.itch.io/void-environment-pack ; reused art from accepted RC1, composited starfields.
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+
+V0.2.2 controls: /media/pu-controls-v022/credits.txt
+Brianna Cason (hanahoa), Sci-fi UI, CC BY 4.0: https://hanahoa.itch.io/sci-fi-ui — cropped and recolored three button states from Sci-fi UI 16x16.png. https://creativecommons.org/licenses/by/4.0/
+Kenney / Lynn Evers, Pixel UI Pack, CC0: https://kenney.nl/assets/pixel-ui-pack — arrow / indicator tile crops.
+Molly Willits / Cougarmint, Animated Radar Assets, CC BY 3.0: https://opengameart.org/content/animated-radar-assets — radar icon crop, see observatory-v02/credits.txt.
+Artem Shustov, Tiny Space Asset, CC BY 4.0: https://artemshustov.itch.io/tiny-space-asset — Hubble icon crop.
+Pixor, CC0 — station and satellite icons; https://pixor.art/library/scifi/sci-space-station/ ; https://pixor.art/library/scifi/sci-satellite/ .
+Foozle / Baldur (CC0) — cropped fleet and pickup icons, asteroid crop/color variants; https://foozlecc.itch.io/void-environment-pack .
+Murphy's Dad (CC0): https://murphysdad.itch.io/sci-fi-facility — computer crop.
+NASA / Jeremy Schnittman — black hole visualization preview cropped to icon, see observatory-v02/credits.txt.
+No Radiant HD assets extracted or included.

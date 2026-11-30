@@ -1,0 +1,105 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { radioConfig } from '../../data/radioConfig';
+import '../../styles/comms-v098/radio.css';
+const { archive = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const media = base + 'media/comms-v098/radio/';
+const directory = base + 'radio/archive/';
+---
+<SiteLayout title={archive?'回响档案 | 宇宙电台':'宇宙电台 | Cosmic Radio'} description="夜航者的公开广播、频段调谐与回响档案。">
+  {!archive && <article class="rf page-container" data-radio98 data-archive="no" data-api={radioConfig.api} data-sitekey={radioConfig.siteKey} data-directory={directory}>
+    <header class="rf-cover" style={'--rf-sky:url('+media+'midnight.webp)'}>
+      <div class="rf-cover-copy">
+        <p class="rf-overline">MPC COSMIC RADIO · NIGHT SERVICE</p>
+        <h1>宇宙电台</h1>
+        <p>留一段电波在夜色里。也许下一位调到这条频段的人，正想听听你的故事。</p>
+        <nav aria-label="广播站导航"><a class="rf-button rf-primary" href="#public-signals">浏览公共留言 · 回响大厅 ↓</a><a class="rf-button" href="#transmit">写下新留言</a><a class="rf-text-link" href={base+'oracle/'}>星尘信标 ↗</a></nav>
+      </div>
+      <img class="rf-receiver-art" src={media+'receiver.png'} width="600" height="428" alt="" fetchpriority="high"/>
+      <div class="rf-carrier" aria-hidden="true"><i></i><i></i><i></i></div>
+      <footer class="rf-cover-foot"><span class="rf-indicator" data-link-state>正在接收公开广播</span><span>短波转发站 · 公开频段</span></footer>
+    </header>
+    <nav class="rf-mission" aria-label="电台功能导览">
+      <a href="#listen"><span class="rf-step-icon rf-step-tune" aria-hidden="true">▥</span><span><small>01 / LISTEN</small><strong>调频收听</strong><em>随机发现一条广播</em></span></a>
+      <a href="#transmit"><span class="rf-step-icon" aria-hidden="true">✦</span><span><small>02 / TRANSMIT</small><strong>发射留言</strong><em>留下自己的星际讯息</em></span></a>
+      <a href="#public-signals"><span class="rf-step-icon" aria-hidden="true">≋</span><span><small>03 / COMMUNITY</small><strong>公共回响大厅</strong><em>看全部留言 · 参与讨论 ↓</em></span></a>
+    </nav>
+    <div class="rf-broadcast-layout">
+      <section class="rf-listen" id="listen" aria-label="收听公开讯息">
+        <div class="rf-section-head"><div><p class="rf-overline">THE NIGHT SHIFT</p><h2>调频收听</h2></div><span data-count></span></div>
+        <div class="rf-bands" aria-label="频道">
+          {[['all','全频道'],['night','夜航'],['science','观测'],['workshop','工作台'],['open','公共呼叫']].map(([key,name])=><button type="button" class="rf-button" data-station={key} aria-pressed={key==='all'?'true':'false'}>{name}</button>)}
+        </div>
+        <div class="rf-display" aria-live="polite">
+          <p class="rf-overline" data-signal-meta>正在监听</p><h3 data-signal-name>宇宙电台</h3><p data-signal-body>正在连接公共广播。</p>
+          <div class="rf-wave" aria-hidden="true">{Array.from({length:38},(_,i)=><i style={'--amp:'+(8+(i*23+i*i*5)%28)+'px;--phase:'+(i%9)*-120+'ms'}/>)}</div>
+        </div>
+        <label class="rf-tuner">调谐位置 <input type="range" min="1" max="1" value="1" data-tune disabled/><span data-tune-label>—</span></label>
+        <div class="rf-row rf-transport" aria-label="广播播放控制">
+          <button class="rf-button" type="button" data-prev>‹ 上一条</button><button class="rf-button" type="button" data-next>下一条 ›</button>
+          <button class="rf-button" type="button" data-random>✦ 随机发现</button><button class="rf-button" type="button" data-auto aria-pressed="false">▷ 自动播报</button>
+          <button class="rf-button" type="button" data-signal-star aria-pressed="false">☆ 收藏</button><button class="rf-button" type="button" data-only aria-pressed="false">只看收藏</button>
+        </div>
+        <div class="rf-row rf-thread-links"><a class="rf-button rf-primary" data-thread-link href="#public-signals">参与这条留言的讨论 ↓</a><a class="rf-button" href="#public-signals">浏览全部留言 ↓</a><button type="button" class="rf-button" data-refresh>刷新</button></div>
+        <p class="rf-note">拖动频率或使用随机发现来阅读广播。想交流？点击“参与讨论”，在下方大厅回复这条留言。收藏仅在此浏览器记录。</p>
+        <div class="rf-music-bar"><button type="button" class="rf-button" data-music aria-pressed="false">播放夜航音乐</button><small>Exploration Theme · Cleyton Kauffman · CC0</small><audio preload="none" loop data-audio src={base+'media/stellar-soundtrack/exploration.ogg'}></audio></div>
+      </section>
+      <section class="rf-slip" id="transmit" aria-labelledby="rf-transmit-title">
+        <p class="rf-overline">OUTGOING / 写给另一位夜航者</p><h2 id="rf-transmit-title">发射台</h2><p class="rf-note">写下一条新广播，与下方公开留言的评论区相互独立。审核通过后所有访客都能看到。</p>
+        <div class="rf-prompt"><small>今夜话题</small><p data-prompt></p><div class="rf-row"><button class="rf-button" type="button" data-prompt-new>换个灵感</button><button class="rf-button" type="button" data-prompt-use>填入草稿</button></div></div>
+        <aside class="rf-incoming" data-incoming hidden><p>收到一段来自星尘信标的灵感。</p><button class="rf-button" type="button" data-import>追加到草稿</button><button class="rf-button" type="button" data-discard>忽略</button></aside>
+        <form data-message-form>
+          <label>星际呼号<input name="name" required maxlength="24" autocomplete="nickname" placeholder="你的公开昵称"/></label>
+          <label>建议频道<select name="band"><option value="">不添加话题标签</option><option value="night">#夜航</option><option value="science">#观测</option><option value="workshop">#工作台</option><option value="open">#公共呼叫</option></select></label>
+          <label>给星海写信<textarea name="message" required maxlength="500" rows="6" placeholder="一条问候、今天记下的念头，或想分享的故事…"></textarea></label>
+          <div class="rf-row"><small data-char>0 / 500</small><button class="rf-button" type="button" data-clear>清空草稿</button></div>
+          <label class="rf-trap" aria-hidden="true">网站<input name="website" tabindex="-1" autocomplete="off"/></label>
+          <div data-challenge></div><p class="rf-note">讯息经站主审核后公开。请勿在公开讯息里填写隐私信息。</p>
+          <button type="submit" class="rf-button rf-primary" disabled>发射广播</button><p class="rf-status" data-send-status role="status"></p>
+        </form>
+      </section>
+    </div>
+    <noscript><p>收听及发射功能需要 JavaScript。</p></noscript>
+  </article>}
+  <article class="rf page-container rf-public" id="public-signals" data-radio98 data-archive="yes" data-inline-board={archive?'no':'yes'} data-api={radioConfig.api} data-sitekey={radioConfig.siteKey} data-directory={directory}>
+    <header class="rf-community-head">
+      <div class="rf-community-brand"><span class="rf-community-emblem" aria-hidden="true">≋</span><div><p class="rf-overline">PUBLIC FREQUENCY / 03</p><h1>公共回响大厅</h1><p>每一段电波都是一个话题。阅读所有公开留言，或在某条广播下继续交流。</p></div></div>
+      <nav aria-label="公共大厅导航">{archive ? <a class="rf-button" href={base+'radio/'}>← 返回电台</a> : <a class="rf-button" href={directory}>独立档案 ↗</a>}<a class="rf-button rf-primary" href={archive?base+'radio/#transmit':'#transmit'}>＋ 发布新留言</a></nav>
+    </header>
+    <div class="rf-archive-layout rf-community-layout">
+      <section class="rf-list-zone" aria-label="全部讯息">
+        <div class="rf-section-head"><h2>全部公开留言</h2><span data-count></span></div>
+        <div class="rf-filters">
+          <label>搜索<input type="search" data-search placeholder="呼号、内容或标签" maxlength="80"/></label>
+          <label>频道<select data-band><option value="all">所有频道</option><option value="night">夜航</option><option value="science">观测</option><option value="workshop">工作台</option><option value="open">公共呼叫</option></select></label>
+          <label>排序<select data-sort><option value="latest">最新</option><option value="oldest">最早</option><option value="popular" disabled>最多回响</option></select></label>
+          <div class="rf-row rf-board-actions"><button class="rf-button" type="button" data-only aria-pressed="false">☆ 只看收藏</button><button class="rf-button" type="button" data-board-refresh>↻ 刷新留言</button></div>
+        </div>
+        <p class="rf-board-hint">每一条广播都有独立讨论串。选择“查看与回响”后，阅读原文、查看评论并继续回复。</p><p class="rf-status" data-link-state role="status">正在接收公开广播…</p>
+        <div data-archive-list class="rf-cards"></div>
+        <div class="rf-row rf-paging"><button class="rf-button" type="button" data-prev-page>上一页</button><span data-page></span><button class="rf-button" type="button" data-next-page>下一页</button></div>
+      </section>
+      <section class="rf-thread" id="echo" data-thread aria-labelledby="rf-thread-title">
+        <p class="rf-overline">REPLY CHAIN</p><h2 id="rf-thread-title" tabindex="-1">讯息详情 · 回响</h2>
+        <div class="rf-thread-placeholder" data-thread-empty><span aria-hidden="true">✦</span><strong>选择一条广播，开始回响</strong><p>每个讨论串只显示该留言的评论与回复，不与其他留言混合。</p></div>
+        <div data-thread-body hidden><div class="rf-row rf-thread-nav"><a href="#public-signals" class="rf-text-link">↑ 返回留言列表</a><button type="button" class="rf-button" data-share-thread>复制讨论链接</button></div>
+          <div class="rf-original"><p data-thread-meta></p><h3 data-thread-name></h3><p data-thread-message></p><button type="button" class="rf-button" data-thread-star aria-pressed="false">收藏讯息</button></div>
+          <div class="rf-section-head"><h3>这条留言的公开评论</h3><button type="button" class="rf-button" data-refresh-replies hidden>刷新回响</button></div>
+          <p class="rf-status" data-thread-status role="status"></p><div data-replies class="rf-replies"></div>
+          <button type="button" class="rf-button" data-more-replies hidden>加载更多回响</button>
+          <form data-comment-form hidden>
+            <h3>留下你的回响</h3><p class="rf-status" data-replying hidden></p><button type="button" class="rf-button" data-cancel-reply hidden>取消回复</button>
+            <label>星际呼号<input name="name" required maxlength="24" autocomplete="nickname"/></label>
+            <label>回响<textarea name="message" required maxlength="500" rows="4" placeholder="在这条广播下继续讨论…"></textarea></label>
+            <label class="rf-trap" aria-hidden="true">网站<input name="website" tabindex="-1" autocomplete="off"/></label>
+            <div data-challenge></div><p class="rf-note">回响审核通过后公开。公开昵称用于显示。</p>
+            <button class="rf-button rf-primary" type="submit" disabled>提交评论 · 待审核</button><p class="rf-status" data-send-status role="status"></p>
+          </form>
+        </div>
+      </section>
+    </div>
+    <noscript><p>公开留言及回响功能需要 JavaScript。</p></noscript>
+  </article>
+</SiteLayout>
+<script>import '../../scripts/comms-v098/radio.js';</script>

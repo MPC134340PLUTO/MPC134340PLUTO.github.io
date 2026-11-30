@@ -1,4 +1,5 @@
 ---
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const {
   title = "像素宇宙 | Pixel Universe",
   description = "天文观测与宇宙深空物理个人网站",
@@ -15,9 +16,56 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <title>{title}</title>
+    <link rel="stylesheet" href={base + "/media/stellar-soundtrack/player.css?v=023"} />
+    <script is:inline src={base + "/scripts/pu-file-import-closed.js"}></script>
   </head>
   <body>
     <slot />
+    <aside id="pu-stellar" data-base={base} data-path={Astro.url.pathname} aria-label="星海声景背景音乐">
+      <div class="stellar-dock">
+        <button type="button" data-stellar-toggle aria-label="播放背景音乐" aria-pressed="false">播放音乐</button>
+        <button type="button" data-stellar-open aria-expanded="false" aria-controls="pu-stellar-panel"><span>背景音乐</span><small data-stellar-mini>待播放</small></button>
+      </div>
+      <div id="pu-stellar-panel" hidden>
+        <div class="stellar-head">
+          <div>
+            <span class="stellar-kicker">STELLAR SOUNDTRACK / 03</span>
+            <strong data-stellar-title>载入中</strong>
+            <small data-stellar-author></small>
+          </div>
+          <button type="button" data-stellar-close aria-label="关闭音乐面板">×</button>
+        </div>
+        <div class="stellar-now">
+          <div class="stellar-section-title">当前声景</div>
+          <p data-stellar-status role="status"></p>
+          <div class="stellar-progress">
+            <div class="stellar-progress-head"><span>播放进度</span><output data-stellar-time>0:00</output></div>
+            <input type="range" min="0" max="1000" value="0" data-stellar-seek aria-label="音乐播放进度" disabled />
+          </div>
+        </div>
+        <div class="stellar-controls">
+          <button type="button" data-stellar-prev>上一曲</button>
+          <button type="button" data-stellar-next>下一曲</button>
+          <button type="button" data-stellar-mute>静音</button>
+        </div>
+        <div class="stellar-mix">
+          <div class="stellar-row">
+            <div class="stellar-volume-head"><span>音量</span><output data-stellar-percent>20%</output></div>
+            <input type="range" min="0" max="100" value="20" data-stellar-volume aria-label="背景音乐音量" />
+          </div>
+          <label>模式 <select data-stellar-mode><option value="scene">场景跟随</option><option value="fixed">单曲循环</option><option value="all">循环曲库</option></select></label>
+          <div class="stellar-track-select">
+            <label>曲库 <select data-stellar-track aria-label="选择音乐"></select></label>
+          </div>
+        </div>
+        <div class="stellar-footer">
+          <label><input type="checkbox" data-stellar-auto checked /> 进入网站尝试自动播放</label>
+          <a href={base + "/media/stellar-soundtrack/CREDITS.txt"} target="_blank" rel="noopener">音乐来源与许可</a>
+        </div>
+      </div>
+      <audio data-stellar-audio preload="metadata"></audio>
+    </aside>
+    <script is:inline defer src={base + "/scripts/stellar-soundtrack-v023.js"}></script>
   </body>
 </html>
 

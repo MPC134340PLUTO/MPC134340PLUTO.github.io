@@ -1,0 +1,137 @@
+---
+import { interiors, artCredits } from '../../data/deep-space-interiors';
+const { scope } = Astro.props;
+const vault = scope === 'mv';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const art = base + '/media/ka-mv-v045/';
+const rooms = interiors.filter(room => room.id.startsWith(vault ? 'M' : 'K'));
+const requested = Astro.url.searchParams.get('room');
+const first = rooms.find(room => room.id === requested)?.id ?? rooms[0].id;
+const resolveHref = (href: string) => href.startsWith('/') ? base + href : href;
+---
+<section class:list={['deck', { 'deck-vault': vault }]} data-deck aria-label={vault ? '记忆星球' : '知识档案'}>
+  <header class="deck-header">
+    <div>
+      <p class="deck-kicker">{vault ? 'MEMORY VAULT' : 'KNOWLEDGE ARCHIVE'}</p>
+      <h1>{vault ? '记忆星球' : '星际万象书院'}</h1>
+    </div>
+    <a href={base + (vault ? '/memories/gallery/' : '/archive/library/')}>{vault ? '打开私人相册' : '打开私人藏书'} <span aria-hidden="true">↗</span></a>
+  </header>
+  <div class="deck-plan">
+    <nav class="deck-rooms" style={`--rail:url("${art}ui/v046/${vault ? "memory" : "archive"}-rail.png")`} role="tablist" aria-label="舱室目录">
+      {rooms.map(room => (
+        <button type="button" role="tab" data-deck-tab={room.id} id={'tab-'+room.id} aria-controls={'deck-'+room.id} aria-selected={room.id === first} tabindex={room.id === first ? 0 : -1}>
+          <img class="deck-emblem" src={art+"ui/v046/"+room.id+".png"} width="48" height="40" alt="" /><span class="deck-tab-label"><small>{room.id}</small><span>{room.title}</span></span>
+        </button>
+      ))}
+    </nav>
+    <div class="deck-panels">
+      {rooms.map(room => (
+        <section id={'deck-'+room.id} role="tabpanel" aria-labelledby={'tab-'+room.id} hidden={room.id !== first} data-deck-room={room.id} style={`--room-accent:${room.accent}`}>
+          <div class="deck-info">
+            <div class="deck-room-title"><img src={art+"ui/v046/"+room.id+".png"} width="48" height="40" alt=""/><div><p class="deck-kicker">{room.english}</p><h2>{room.title}</h2></div></div>
+            <p>{room.description}</p>
+          </div>
+          <figure class="deck-window">
+            <img src={art+'scenes/'+room.id+'.webp?v=046a'} width="1080" height="548" loading={room.id === first ? 'eager' : 'lazy'} alt={room.alt} />
+            {room.lights.map(([x,y],i) => <span class="deck-light" aria-hidden="true" style={`--x:${x}%;--y:${y}%;--delay:${i*-.85}s`} />)}
+            {room.actions.filter(action=>action.at).map(action => (
+              <a class="deck-hotspot" href={resolveHref(action.href)} aria-label={action.text} data-tool={action.tool} data-next-room={action.room} style={`--x:${action.at![0]}%;--y:${action.at![1]}%`}>
+                <span style={`--frame:url("${art}ui/v046/${action.room ?? room.id}.png")`} aria-hidden="true"></span><b>{action.text}</b>
+              </a>
+            ))}
+            {room.id === 'M05' && <img class="deck-planter" data-green-preview alt="" hidden />}
+          </figure>
+          <div class="deck-actions">
+            {room.actions.map(action => <a href={resolveHref(action.href)} data-tool={action.tool} data-next-room={action.room}><img class="deck-action-icon" src={art+"ui/v046/"+(action.room ?? room.id)+".png"} width="48" height="40" alt=""/>{action.text} <span aria-hidden="true">↗</span></a>)}
+          </div>
+          {room.id === 'M05' && (
+            <label class="deck-choice" id="deck-garden">盆栽陈设（可选）
+              <select data-green-choice data-art={art}>
+                <option value="default">原有陈列</option><option value="dracaena">翠叶盆栽</option><option value="bamboo">纤叶盆栽</option><option value="flower">金色花盆</option>
+              </select>
+            </label>
+          )}
+          {['K01','K04','K06'].includes(room.id) && <div class="deck-recent" data-local-recent={room.id} data-library={base+'/archive/library/'} hidden></div>}
+        </section>
+      ))}
+    </div>
+  </div>
+  <details class="deck-credits" data-room-recovery hidden>
+    <summary>旧版舱室记录</summary>
+    <p>可导出旧版舱室单独保存的备注、布置或研究记录。</p>
+    <button type="button" data-recovery-export>导出旧舱室记录 JSON</button>
+  </details>
+  <details class="deck-credits">
+    <summary>美术署名</summary>
+    <ul>{artCredits.map(credit => <li>{credit.author} · <a href={credit.href} target="_blank" rel="noopener noreferrer">{credit.name}</a> · {credit.license}</li>)}</ul>
+    <p>原画经裁切、像素缩放、配色和场景合成。<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 许可条款</a></p>
+  </details>
+</section>
+<script>
+  import { mountDeck } from '../../scripts/living-spaces/interiors';
+  document.querySelectorAll<HTMLElement>('[data-deck]').forEach(mountDeck);
+</script>
+<style>
+.deck{max-width:1260px;margin:0 auto 2.4rem;min-width:0;--deck-line:#364d60;--deck-accent:#a4dcd8;color:#e1eafa}
+.deck-vault{--deck-accent:#f1b6a8}
+.deck-header{display:flex;justify-content:space-between;align-items:end;gap:16px;padding:22px 0 17px;border-bottom:1px solid var(--deck-line)}
+.deck-header h1{color:#f0f5ff;font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.14;margin:4px 0 0;font-weight:700;letter-spacing:-.055em}
+.deck-kicker{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.19em;color:var(--room-accent,var(--deck-accent));margin:0}
+.deck-header>a,.deck-actions a{color:var(--room-accent,var(--deck-accent));text-decoration:none;border-bottom:1px solid #729694;line-height:1.35;padding:8px 0;flex-shrink:0}
+.deck-plan{display:grid;grid-template-columns:165px minmax(0,1fr);gap:16px;padding-top:14px;align-items:start}
+.deck-rooms{display:flex;flex-direction:column;border:1px solid var(--deck-line);background:#111e2d;margin-top:3px}
+.deck-rooms button{display:grid;grid-template-columns:5px 23px minmax(0,1fr);align-items:center;gap:7px;padding:8px 9px;min-height:49px;border:0;border-bottom:1px solid #324253;background:transparent;color:#c1cedd;font:600 13px/1.2 inherit;font-size:13px;text-align:left;cursor:pointer}
+.deck-rooms button:last-child{border-bottom:0}
+.deck-rooms button small{font:600 10px ui-monospace,monospace;color:#b3c6d5}
+.deck-marker{width:5px;height:13px;background:#526579}
+.deck-rooms button[aria-selected=true]{color:#f1fffd;background:#253847}
+.deck-rooms button[aria-selected=true] .deck-marker{background:var(--deck-accent);box-shadow:0 0 10px #afefed77}
+.deck-rooms button:hover{color:#fff;background:#293a4c}
+.deck-panels{min-width:0}
+.deck-panels [hidden]{display:none}
+.deck-info{margin:0 0 12px;display:flex;justify-content:space-between;align-items:end;gap:8px 16px;flex-wrap:wrap}
+.deck-info h2{margin:2px 0 0;color:#f0f4ff;font-size:clamp(1.22rem,2.25vw,2rem);line-height:1.2}
+.deck-info>p{margin:0;color:#b9c7d7;font-size:14px;line-height:1.5}
+.deck-window{aspect-ratio:540/274;position:relative;isolation:isolate;margin:0;border:1px solid #566981;outline:2px solid #111a2b;background:#142638;overflow:hidden}
+.deck-window>img:first-child{display:block;object-fit:cover;width:100%;height:100%;image-rendering:pixelated}
+.deck-light{position:absolute;width:7%;height:10%;left:var(--x);top:var(--y);transform:translate(-50%,-50%);background:radial-gradient(ellipse,color-mix(in srgb,var(--room-accent) 58%,transparent),transparent 67%);opacity:.17;pointer-events:none;animation:deck-pulse 7s var(--delay) infinite ease-in-out alternate;mix-blend-mode:screen}
+@keyframes deck-pulse{to{opacity:.47}}
+.deck[data-still=true] .deck-light{animation:none;opacity:.22}
+.deck-hotspot{position:absolute;left:var(--x);top:var(--y);display:grid;place-items:center;width:44px;height:44px;transform:translate(-50%,-50%);z-index:2;color:#edf9fa;text-decoration:none}
+.deck-hotspot>span{width:20px;height:20px;display:block;background:var(--frame) center/contain no-repeat #131f2ce0;box-shadow:0 0 14px #0b1523;image-rendering:pixelated}
+.deck-hotspot>span::after{content:'';display:block;width:5px;height:5px;margin:7px auto;background:var(--room-accent)}
+.deck-hotspot b{visibility:hidden;white-space:nowrap;position:absolute;top:calc(100% - 3px);left:50%;transform:translateX(-50%);background:#111d2df2;padding:3px 7px;border:1px solid var(--room-accent);font-size:12px}
+.deck-hotspot:is(:hover,:focus-visible) b{visibility:visible}
+.deck a:focus-visible,.deck button:focus-visible,.deck select:focus-visible{outline:2px solid var(--deck-accent);outline-offset:2px}
+.deck-actions{display:flex;flex-wrap:wrap;gap:8px 24px;padding:7px 0 4px;border-bottom:1px solid var(--deck-line)}
+.deck-actions a{font-size:14px;border-bottom:0;flex-shrink:1}
+.deck-actions a:hover,.deck-header a:hover{text-decoration:underline}
+.deck-actions span,.deck-header span{padding-left:4px}
+.deck-choice{display:flex;align-items:center;gap:.6rem;margin-top:.75rem;font-size:13px;color:#c1d2e4}
+.deck-choice select{background:#162639;border:1px solid #617386;border-radius:3px;color:#eaf2ff;font:inherit;padding:.36rem .55rem}
+.deck-window .deck-planter{position:absolute;left:51.5%;bottom:29.2%;width:4.8%;height:auto;image-rendering:pixelated;object-fit:contain}
+.deck-recent{margin-top:9px;display:flex;gap:8px 13px;flex-wrap:wrap;font-size:13px;color:#c1d5e2}
+.deck-recent a,.deck-credits a{color:var(--deck-accent)}
+.deck-credits{border-top:1px solid var(--deck-line);margin-top:16px;padding-top:9px;color:#bacada;font-size:12px}
+.deck-credits summary{cursor:pointer;min-height:24px}
+@media(max-width:800px){.deck-plan{grid-template-columns:1fr;gap:12px}.deck-rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}.deck-rooms button{border-bottom:1px solid #324253;border-right:1px solid #324253;grid-template-columns:5px minmax(0,1fr);gap:5px}.deck-rooms button small{display:none}.deck-rooms button:last-child{border-bottom:1px solid #324253}}
+@media(max-width:540px){.deck{padding-inline:10px}.deck-header{display:block;padding-top:10px}.deck-header>a{display:inline-block;font-size:13px}.deck-info{margin-bottom:8px}.deck-info>p{font-size:13px}.deck-hotspot{width:37px;height:41px}.deck-hotspot>span{width:15px;height:15px}.deck-hotspot>span::after{margin:5px auto}.deck-actions{gap:5px 15px}}
+@media(prefers-reduced-motion:reduce){.deck-light{animation:none;opacity:.22}}
+/* V046: common controls, semantic room ornament and differentiated accents. */
+.deck-rooms{border:0;background:linear-gradient(90deg,#1d3040,#101a29);padding:5px;position:relative;gap:4px;border-top:2px solid var(--deck-accent)}
+.deck-rooms::before{content:'';display:block;height:15px;background:var(--rail) left center/48px 40px repeat-x;opacity:.6;image-rendering:pixelated;pointer-events:none}
+.deck-rooms button{grid-template-columns:37px minmax(0,1fr);gap:5px;min-height:54px;padding:5px;border:1px solid transparent;border-left:3px solid #3d5367;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%)}
+.deck-rooms button[aria-selected=true]{border-color:var(--deck-accent);background:linear-gradient(90deg,#354e5c,#182c3d)}
+.deck-emblem,.deck-room-title img,.deck-action-icon{image-rendering:pixelated;object-fit:contain;flex:none}
+.deck-emblem{width:37px;height:32px}.deck-tab-label{display:flex;flex-direction:column;gap:3px;min-width:0}.deck-tab-label small{font-size:10px;letter-spacing:.08em}.deck-tab-label>span{overflow-wrap:anywhere}
+.deck-room-title{display:flex;align-items:center;gap:9px}.deck-room-title img{width:48px;height:40px;filter:drop-shadow(1px 2px #0b1523)}
+.deck-info{border-bottom:1px solid var(--room-accent);padding-bottom:7px}
+.deck-hotspot>span{background:var(--frame) center/contain no-repeat;box-shadow:none;width:27px;height:23px;opacity:.86;filter:drop-shadow(0 1px 2px #0b1523)}
+.deck-hotspot>span::after{display:none}.deck-hotspot:is(:hover,:focus-visible)>span{opacity:1;filter:drop-shadow(0 0 4px var(--room-accent))}
+.deck-actions{gap:7px 13px;padding:9px 0;border-bottom:1px solid var(--deck-line)}
+.deck-actions a{display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 5px;border-left:2px solid var(--room-accent);background:linear-gradient(90deg,#1c2e3e,#131e2d);min-height:35px;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%)}
+.deck-action-icon{width:25px;height:22px}.deck-actions a:hover{background:#2c4354}
+@media(max-width:800px){.deck-rooms::before{grid-column:1/-1}.deck-rooms button{grid-template-columns:28px minmax(0,1fr);min-height:48px}.deck-emblem{width:28px;height:25px}.deck-tab-label small{display:block}.deck-tab-label>span{font-size:12px}}
+@media(max-width:540px){.deck-rooms{grid-template-columns:repeat(2,minmax(0,1fr))}.deck-hotspot>span{width:21px;height:18px}.deck-room-title img{width:39px;height:33px}.deck-actions a{font-size:13px}}
+</style>

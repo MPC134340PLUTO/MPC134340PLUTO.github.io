@@ -1,0 +1,13 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<section class="pu08-research-card" aria-label="科研档案快捷入口">
+  <div><small>ORBITAL SCIENCE / RESEARCH FILE</small><h2>个人科研档案</h2><p data-pu08-count>查看光学观测、科学实验、深空发现及科研笔记。</p></div>
+  <a href={`${base}observatory/research/`}>打开科研档案 ↗</a>
+</section>
+<script is:inline>
+(()=>{const el=document.querySelector('[data-pu08-count]');if(!el)return;try{const read=(s)=>JSON.parse(localStorage.getItem('pu.observatory.'+s)||'null'),len=x=>Array.isArray(x)?x.length:0;const station=read('prototype.v041');el.textContent=`光学观测 ${len(station?.opticalRecords)} · 实验 ${len(read('lab.v052'))} · 深空发现 ${len(read('discovery.v060'))} · 笔记 ${len(read('journal.v070'))}（本机）`;}catch{el.textContent='当前浏览器的研究记录暂不可读取。';}})();
+</script>
+<style>
+.pu08-research-card{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;margin:12px 0 28px;background:linear-gradient(100deg,#183c49,#142331);border-left:4px solid #81c4c9;border-bottom:1px solid #506f80}.pu08-research-card small{color:#a0c9cb;font:11px monospace;letter-spacing:1px}.pu08-research-card h2{margin:4px 0;font-size:23px}.pu08-research-card p{margin:4px 0;color:#b6d2da}.pu08-research-card a{padding:8px 12px;color:#d8f2f0;background:#315562;border-bottom:2px solid #88c7c9;text-decoration:none}
+</style>

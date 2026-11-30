@@ -1,14 +1,87 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import PageIntro from '../../components/PageIntro.astro';
 import stars from '../../data/starOracles.json';
+import '../../styles/comms-v098/beacon.css';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const media = base + 'media/comms-v098/beacon/';
 ---
-<SiteLayout title="星辰来签 | Star Oracle" description="领取一颗今日恒星，一份灵感、一件小挑战和一则天文知识。"><section class="page-container oracle" data-oracle data-stars={JSON.stringify(stars)}><PageIntro eyebrow="STAR ORACLE" title="星辰来签" description="从一百颗恒星中，领取今天的一束星光。" />
-<div class="oracle-stage"><div class="star-ring" aria-hidden="true"><span>✦</span></div><p class="date" data-date></p><h2 data-title>今日星光</h2><p data-en>YOUR STAR TODAY</p><button type="button" data-draw>领取今日星签</button><p class="quiet">每日一签 · 灵感娱乐</p></div>
-<div data-result hidden class="oracle-result"><div><h3>今日运势</h3><p data-fortune></p></div><div><h3>今日小挑战</h3><p data-challenge></p></div><div><h3>宇宙小知识</h3><p data-fact></p><a data-source target="_blank" rel="noopener noreferrer">知识来源 ↗</a> · <a href="https://iauarchive.eso.org/public/themes/naming_stars/" target="_blank" rel="noopener noreferrer">恒星名称资料 ↗</a></div></div><a href="/explore/">← 继续探索</a></section></SiteLayout>
-<script>
-  type Star={id:number;name:string;cn:string;constellation:string;fortune:string;challenge:string;fact:string;source:string};
-  const root=document.querySelector<HTMLElement>('[data-oracle]');
-  if(root){const stars:Star[]=JSON.parse(root.dataset.stars??'[]');const button=root.querySelector<HTMLButtonElement>('[data-draw]')!;let currentDraw:{date:string;id:number}|null=null;const date=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};const text=(key:string,value:string)=>{const el=root.querySelector<HTMLElement>(`[data-${key}]`);if(el)el.textContent=value;};function display(s:Star){text('title',s.cn||s.name);text('en',`${s.name} · ${s.constellation}`);text('fortune',s.fortune);text('challenge',s.challenge);text('fact',s.fact);const a=root!.querySelector<HTMLAnchorElement>('[data-source]');if(a)a.href=s.source;root!.querySelector<HTMLElement>('[data-result]')!.hidden=false;button.textContent='今日星签已领取';button.disabled=true;} function restore(){text('date',date());try{const saved=currentDraw??JSON.parse(localStorage.getItem('pu.oracle.v1')??'null');const star=stars.find(s=>s.id===saved?.id);if(saved?.date===date()&&star){display(star);return;}}catch{}text('title','今日星光');text('en','YOUR STAR TODAY');button.disabled=false;button.textContent='领取今日星签';root!.querySelector<HTMLElement>('[data-result]')!.hidden=true;}button.addEventListener('click',()=>{const s=stars[Math.floor(Math.random()*stars.length)];currentDraw={date:date(),id:s.id};try{localStorage.setItem('pu.oracle.v1',JSON.stringify(currentDraw));}catch{}display(s);});document.addEventListener('visibilitychange',()=>{if(!document.hidden)restore();});restore();}
-</script>
-<style>.oracle-stage{text-align:center;padding:50px 15px;background:radial-gradient(ellipse at center,#48376560,transparent 68%)}.star-ring{width:170px;height:170px;margin:auto;display:grid;place-items:center;border:1px solid #a18bdc80;border-radius:50%;outline:1px dashed #83ced255;outline-offset:14px;box-shadow:0 0 35px #a18bdc30}.star-ring span{font-size:80px;color:#d4c4ff;text-shadow:0 0 25px #83ced2}.date,.quiet{color:var(--muted);font-size:14px}.oracle-stage h2{font-size:36px;margin:10px}.oracle-stage button{background:#7160b6;color:white;font:inherit;padding:12px 22px;border:1px solid #a18bdc;cursor:pointer}.oracle-stage button:disabled{opacity:.65}.oracle-result{margin:25px 0 40px}.oracle-result>div{padding:20px 0;border-bottom:1px solid var(--border)}.oracle-result h3{color:var(--cyan);font-size:21px}.oracle-result p{font-size:17px;line-height:1.8}.oracle-result a{color:var(--cyan)}</style>
+<SiteLayout title="星尘信标 | Stardust Beacon" description="校准星图，在深空中接收来信和观测笔记。">
+<article class="sb page-container" data-beacon98 data-stars={JSON.stringify(stars)} data-art={media} data-radio={base+'radio/#transmit'}>
+  <div class="sb-ribbon"><nav aria-label="信标导航"><a href="#beacon">接收信标</a><a href="#postcard">当前来讯</a><a href="#vault">图鉴与收藏</a><a href="#atlas">观测问答</a></nav><a href={base+'radio/'}>宇宙电台 ↗</a></div>
+  <header class="sb-sky" id="beacon">
+    <div class="sb-backdrops" aria-hidden="true"><img src={media+'violet.webp'} alt="" fetchpriority="high" class="is-on"/><img alt=""/></div>
+    <div class="sb-sky-grid" aria-hidden="true"></div>
+    <div class="sb-dust" aria-hidden="true">{Array.from({length:21},(_,i)=><i style={'--x:'+((i*37+13)%97)+'%;--y:'+((i*29+9)%92)+'%;--delay:'+(-1.1*i)+'s'}/>)}</div>
+    <div class="sb-margin sb-coordinate"><span>OBSERVATION WINDOW</span><strong data-sky-no>01 / 07</strong><span data-sky-name>蓝紫星云</span><span data-day></span></div>
+    <div class="sb-hero-content">
+      <p class="sb-code">MPC / CELESTIAL CORRESPONDENCE</p><h1>星尘信标</h1>
+      <div class="sb-orbit" aria-hidden="true"><img src={media+'astrolabe.png'} width="496" height="496" alt=""/><i></i></div>
+      <p class="sb-Hero-prompt" data-mode>先校准星图，再接收来自深空的短笺。</p>
+      <div class="sb-actions">
+        <button class="sb-button sb-primary" type="button" data-daily>接收今日信标</button>
+        <button class="sb-button" type="button" data-free>✦ 自由校准 · 随机接收</button>
+        <button class="sb-button" type="button" data-today hidden>返回今日</button>
+      </div>
+      <div class="sb-receive-tools"><label>自由校准类别<select data-draw-category><option value="all">随机全部来讯</option><option value="emotion">星海短笺</option><option value="action">行动提示</option><option value="science">科学观测</option><option value="rare">稀有回波（需解锁）</option><option value="legacy">恒星档案</option></select></label><a class="sb-button" href="#postcard">↓ 阅读当前来讯</a></div>
+      <p class="sb-status" data-decode role="status"></p>
+    </div>
+    <div class="sb-margin sb-scene-tools"><span class="sb-tool-title">观测窗 · 背景切换</span>
+      <div class="sb-actions"><button class="sb-button sb-icon" type="button" data-back aria-label="上一张背景">‹</button><button class="sb-button sb-icon" type="button" data-forward aria-label="下一张背景">›</button></div>
+      <button class="sb-button" type="button" data-lock aria-pressed="false">锁定背景</button>
+      <span data-scene-policy>自动轮换</span>
+    </div>
+    <div class="sb-border" aria-hidden="true"></div>
+  </header>
+  <nav class="sb-expedition" aria-label="信标操作指南">
+    <a href="#beacon"><span class="sb-guide-icon">✦</span><span><small>01 / RECEIVE</small><strong>接收星光</strong><em>每日来讯或自由校准</em></span></a>
+    <a href="#postcard"><span class="sb-guide-icon">✉</span><span><small>02 / DECODE</small><strong>阅读与珍藏</strong><em>短笺 · 导出 · 电台回应</em></span></a>
+    <a href="#vault"><span class="sb-guide-icon">▤</span><span><small>03 / ARCHIVE</small><strong>打开信号匣</strong><em>图鉴、收藏与接收历史</em></span></a>
+    <a href="#atlas"><span class="sb-guide-icon">✧</span><span><small>04 / OBSERVE</small><strong>解锁稀有回波</strong><em>观测问答 · 答对 3 题</em></span></a>
+  </nav>
+  <div class="sb-desk">
+    <div class="sb-postcard-stack">
+    <section class="sb-letter" id="postcard" aria-label="当前来讯明信片">
+      <div data-letter-idle>
+        <p class="sb-code">THE POSTCARD DESK</p><h2 id="sb-letter-title">来讯明信片</h2><p>接收今日信标或自由校准。短笺、行动提示与科学观测会列在不同栏里。</p>
+      </div>
+      <div data-letter hidden>
+        <header><div><p class="sb-code" data-postcode></p><h2 data-title></h2></div><span class="sb-postmark" aria-hidden="true">✦<br/>MPC</span></header>
+        <p class="sb-note" data-subtitle></p><p class="sb-letter-text" data-text></p>
+        <div class="sb-letter-extra" data-challenge-wrap hidden><h3>航行小挑战</h3><p data-challenge-text></p></div>
+        <div class="sb-letter-extra" data-fact-wrap hidden><h3>科学观测</h3><p data-fact></p><a data-source href="#" target="_blank" rel="noopener noreferrer">阅读原始资料 ↗</a></div>
+        <div class="sb-actions">
+          <button type="button" class="sb-button" data-save aria-pressed="false">收藏信标</button>
+          <button type="button" class="sb-button" data-copy>复制短笺</button>
+          <button type="button" class="sb-button" data-export>导出星光卡</button>
+          <a class="sb-button sb-primary" data-radio-link href={base+'radio/#transmit'}>带到电台草稿 ↗</a>
+        </div>
+        <p class="sb-status" data-letter-status role="status"></p>
+      </div>
+    </section>
+    <aside class="sb-window-ticket" aria-label="当前观测窗">
+      <img data-sky-preview src={media+'violet.webp'} width="640" height="320" alt="" loading="lazy"/>
+      <div><p class="sb-code">OBSERVATION WINDOW / 星图取景</p><strong data-preview-name>蓝紫星云</strong><p>艺术化深空场景 · 随上方观测窗轮换</p><a class="sb-button" href="#beacon">↑ 返回信标 · 切换背景</a></div>
+    </aside>
+    </div>
+    <section class="sb-vault" id="vault" aria-label="信号匣">
+      <p class="sb-code">THE SIGNAL CABINET</p><h2>信号匣</h2><p class="sb-note sb-shelf-intro">来讯图鉴可自由阅读；收藏与接收历史仅记录在当前浏览器。</p>
+      <div class="sb-actions sb-shelf-tabs" aria-label="信号匣分类"><button class="sb-button" data-shelf="catalog" aria-pressed="true">来讯图鉴</button><button class="sb-button" data-shelf="favorites" aria-pressed="false">收藏</button><button class="sb-button" data-shelf="history" aria-pressed="false">接收历史</button></div>
+      <label>来讯类别<select data-category><option value="all">全部</option><option value="emotion">星海短笺</option><option value="action">行动提示</option><option value="science">科学观测</option><option value="rare">稀有回波</option><option value="legacy">恒星档案</option></select></label>
+      <label class="sb-shelf-search">查找来讯<input type="search" maxlength="80" data-letter-search placeholder="输入标题、正文或恒星名"/></label><p class="sb-note" data-vault-summary></p><div data-catalog class="sb-catalog"></div>
+      <div class="sb-actions"><button class="sb-button" data-page-back>上一页</button><span data-catalog-page></span><button class="sb-button" data-page-next>下一页</button></div>
+      <div class="sb-unlock"><div><strong>稀有回波 · 解码进度</strong><p class="sb-note" data-rare-progress></p></div><div class="sb-unlock-segments" data-unlock-segments aria-hidden="true"><i></i><i></i><i></i></div><a class="sb-button sb-primary" href="#atlas">前往观测答题 ↓</a></div>
+    </section>
+  </div>
+  <section class="sb-atlas" id="atlas">
+    <header><p class="sb-code">FIELD ATLAS</p><h2>星海观测手册 <span class="sb-atlas-mark" aria-hidden="true">✧</span></h2><p>阅读有出处的观测卡，回答小问题后可解锁稀有回波。</p></header>
+    <div class="sb-actions"><label>观测主题<select data-atlas-category><option value="all">全部主题</option><option value="stars">恒星物理</option><option value="life">恒星演化</option><option value="observe">观测方法</option></select></label><button type="button" class="sb-button" data-atlas-next>下一张</button><button type="button" class="sb-button" data-atlas-only aria-pressed="false">只看已收藏观测卡</button><span data-atlas-progress></span></div>
+    <article class="sb-atlas-card" data-atlas-card>
+      <p class="sb-code" data-atlas-id></p><h3 data-atlas-title></h3><p data-atlas-body></p><a data-atlas-link target="_blank" rel="noopener noreferrer">科学来源 ↗</a>
+      <div class="sb-quiz"><h4 data-question></h4><div class="sb-actions" data-answers></div><p data-quiz-status role="status"></p></div>
+      <button type="button" class="sb-button" data-atlas-save aria-pressed="false">收藏观测卡</button>
+    </article>
+  </section>
+  <noscript><p>校准和信号匣需要 JavaScript。</p></noscript>
+</article>
+</SiteLayout>
+<script>import '../../scripts/comms-v098/beacon.js';</script>

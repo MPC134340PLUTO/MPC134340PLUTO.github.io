@@ -1,0 +1,5 @@
+---
+interface Props { variant?: 'mechanical'|'optical'|'archive'|'dialogue'|'instrument'; title: string; code?: string; }
+const {variant='mechanical',title,code}=Astro.props;
+---
+<section class:list={['pu92b-panel',`pu92b-${variant}`]}><header class="pu92b-panel-head"><span>{title}</span>{code&&<small lang="en">{code}</small>}</header><div class="pu92b-panel-body"><slot/></div></section>

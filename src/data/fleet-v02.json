@@ -1,0 +1,398 @@
+[
+  {
+    "id": "scout",
+    "name": "巡星者",
+    "en": "PATHFINDER",
+    "src": "/media/hangar-v02/fleet/scout/icon.png",
+    "body": "/media/hangar-v02/fleet/scout/body.png",
+    "speed": 270,
+    "description": "轻型侦察舰",
+    "frame": 64,
+    "bodyBox": [
+      20,
+      23,
+      44,
+      45
+    ],
+    "layers": {
+      "engine": {
+        "src": "/media/hangar-v02/fleet/scout/engine.png",
+        "frames": 8
+      },
+      "shield": {
+        "src": "/media/hangar-v02/fleet/scout/shield.png",
+        "frames": 18
+      },
+      "pulse": {
+        "src": "/media/hangar-v02/fleet/scout/pulse.png",
+        "frames": 6
+      }
+    },
+    "level": 1,
+    "wins": 0,
+    "color": "cyan",
+    "source": "Void Fleet 2 / Scout"
+  },
+  {
+    "id": "aurora",
+    "name": "极光号",
+    "en": "AURORA",
+    "src": "/media/hangar-v02/fleet/aurora/icon.png",
+    "body": "/media/hangar-v02/fleet/aurora/body.png",
+    "speed": 220,
+    "description": "多用途巡航舰",
+    "frame": 64,
+    "bodyBox": [
+      14,
+      11,
+      50,
+      50
+    ],
+    "layers": {
+      "engine": {
+        "src": "/media/hangar-v02/fleet/aurora/engine.png",
+        "frames": 12
+      },
+      "shield": {
+        "src": "/media/hangar-v02/fleet/aurora/shield.png",
+        "frames": 40
+      },
+      "pulse": {
+        "src": "/media/hangar-v02/fleet/aurora/pulse.png",
+        "frames": 6
+      }
+    },
+    "level": 1,
+    "wins": 0,
+    "color": "amber",
+    "source": "Void Fleet 1 / Frigate"
+  },
+  {
+    "id": "violet",
+    "name": "紫晶号",
+    "en": "AMETHYST",
+    "src": "/media/hangar-v02/fleet/violet/icon.png",
+    "body": "/media/hangar-v02/fleet/violet/body.png",
+    "speed": 230,
+    "description": "能量截击舰",
+    "frame": 64,
+    "bodyBox": [
+      16,
+      18,
+      48,
+      48
+    ],
+    "layers": {
+      "engine": {
+        "src": "/media/hangar-v02/fleet/violet/engine.png",
+        "frames": 8
+      },
+      "shield": {
+        "src": "/media/hangar-v02/fleet/violet/shield.png",
+        "frames": 10
+      }
+    },
+    "level": 1,
+    "wins": 0,
+    "color": "violet",
+    "source": "Void Fleet 2 / Bomber"
+  },
+  {
+    "id": "verdant",
+    "name": "青穹号",
+    "en": "VERDANT",
+    "src": "/media/hangar-v02/fleet/verdant/icon.png",
+    "body": "/media/hangar-v02/fleet/verdant/body.png",
+    "speed": 210,
+    "description": "长程科研探索舰",
+    "frame": 64,
+    "bodyBox": [
+      16,
+      14,
+      48,
+      48
+    ],
+    "layers": {
+      "engine": {
+        "src": "/media/hangar-v02/fleet/verdant/engine.png",
+        "frames": 8
+      }
+    },
+    "level": 1,
+    "wins": 0,
+    "color": "green",
+    "source": "Void Fleet 3 / Support"
+  },
+  {
+    "id": "atlas",
+    "name": "阿特拉斯",
+    "en": "ATLAS",
+    "src": "/media/hangar-v02/fleet/atlas/icon.png",
+    "body": "/media/hangar-v02/fleet/atlas/body.png",
+    "speed": 165,
+    "description": "重型运输舰",
+    "frame": 128,
+    "bodyBox": [
+      28,
+      13,
+      100,
+      101
+    ],
+    "layers": {
+      "engine": {
+        "src": "/media/hangar-v02/fleet/atlas/engine.png",
+        "frames": 12
+      },
+      "shield": {
+        "src": "/media/hangar-v02/fleet/atlas/shield.png",
+        "frames": 16
+      },
+      "pulse": {
+        "src": "/media/hangar-v02/fleet/atlas/pulse.png",
+        "frames": 30
+      }
+    },
+    "level": 1,
+    "wins": 0,
+    "color": "amber",
+    "source": "Void Fleet 1 / Battlecruiser"
+  },
+  {
+    "id": "comet",
+    "name": "彗星号",
+    "en": "COMET",
+    "src": "/media/hangar-v02/fleet/comet/icon.png",
+    "body": "/media/hangar-v02/fleet/comet/body.png",
+    "speed": 250,
+    "description": "高速竞速舰",
+    "frame": 64,
+    "bodyBox": [
+      20,
+      21,
+      44,
+      43
+    ],
+    "layers": {
+      "engine": {
+        "src": "/media/hangar-v02/fleet/comet/engine.png",
+        "frames": 10
+      },
+      "shield": {
+        "src": "/media/hangar-v02/fleet/comet/shield.png",
+        "frames": 10
+      },
+      "pulse": {
+        "src": "/media/hangar-v02/fleet/comet/pulse.png",
+        "frames": 6
+      }
+    },
+    "level": 1,
+    "wins": 0,
+    "color": "red",
+    "source": "Void Fleet 1 / Fighter"
+  },
+  {
+    "id": "silver",
+    "name": "银翼号",
+    "en": "SILVER WING",
+    "src": "/media/hangar-v02/fleet/silver/icon.png",
+    "body": "/media/hangar-v02/fleet/silver/body.png",
+    "speed": 265,
+    "description": "高速截击舰",
+    "frame": 64,
+    "bodyBox": [
+      17,
+      20,
+      47,
+      47
+    ],
+    "layers": {
+      "engine": {
+        "src": "/media/hangar-v02/fleet/silver/engine.png",
+        "frames": 8
+      },
+      "shield": {
+        "src": "/media/hangar-v02/fleet/silver/shield.png",
+        "frames": 20
+      },
+      "pulse": {
+        "src": "/media/hangar-v02/fleet/silver/pulse.png",
+        "frames": 28
+      }
+    },
+    "level": 2,
+    "wins": 0,
+    "color": "cyan",
+    "source": "Void Fleet 2 / Fighter"
+  },
+  {
+    "id": "shadow",
+    "name": "暗影号",
+    "en": "SHADOW",
+    "src": "/media/hangar-v02/fleet/shadow/icon.png",
+    "body": "/media/hangar-v02/fleet/shadow/body.png",
+    "speed": 250,
+    "description": "隐匿侦察舰",
+    "frame": 64,
+    "bodyBox": [
+      16,
+      18,
+      48,
+      45
+    ],
+    "layers": {
+      "engine": {
+        "src": "/media/hangar-v02/fleet/shadow/engine.png",
+        "frames": 8
+      },
+      "shield": {
+        "src": "/media/hangar-v02/fleet/shadow/shield.png",
+        "frames": 10
+      },
+      "pulse": {
+        "src": "/media/hangar-v02/fleet/shadow/pulse.png",
+        "frames": 9
+      }
+    },
+    "level": 3,
+    "wins": 0,
+    "color": "violet",
+    "source": "Void Fleet 3 / Fighter"
+  },
+  {
+    "id": "dread",
+    "name": "无畏号",
+    "en": "DREADNOUGHT",
+    "src": "/media/hangar-v02/fleet/dread/icon.png",
+    "body": "/media/hangar-v02/fleet/dread/body.png",
+    "speed": 175,
+    "description": "重装旗舰",
+    "frame": 128,
+    "bodyBox": [
+      28,
+      13,
+      100,
+      113
+    ],
+    "layers": {
+      "engine": {
+        "src": "/media/hangar-v02/fleet/dread/engine.png",
+        "frames": 12
+      },
+      "shield": {
+        "src": "/media/hangar-v02/fleet/dread/shield.png",
+        "frames": 10
+      },
+      "pulse": {
+        "src": "/media/hangar-v02/fleet/dread/pulse.png",
+        "frames": 60
+      }
+    },
+    "level": 4,
+    "wins": 1,
+    "color": "red",
+    "source": "Void Fleet 1 / Dreadnought"
+  },
+  {
+    "id": "farview",
+    "name": "远望号",
+    "en": "FARVIEW",
+    "src": "/media/hangar-v02/fleet/farview/icon.png",
+    "body": "/media/hangar-v02/fleet/farview/body.png",
+    "speed": 215,
+    "description": "科研观测舰",
+    "frame": 64,
+    "bodyBox": [
+      5,
+      19,
+      59,
+      47
+    ],
+    "layers": {
+      "engine": {
+        "src": "/media/hangar-v02/fleet/farview/engine.png",
+        "frames": 8
+      },
+      "shield": {
+        "src": "/media/hangar-v02/fleet/farview/shield.png",
+        "frames": 8
+      },
+      "pulse": {
+        "src": "/media/hangar-v02/fleet/farview/pulse.png",
+        "frames": 12
+      }
+    },
+    "level": 5,
+    "wins": 1,
+    "color": "green",
+    "source": "Void Fleet 2 / Torpedo Ship"
+  },
+  {
+    "id": "starlight",
+    "name": "星耀号",
+    "en": "STARLIGHT",
+    "src": "/media/hangar-v02/fleet/starlight/icon.png",
+    "body": "/media/hangar-v02/fleet/starlight/body.png",
+    "speed": 225,
+    "description": "实验动力舰",
+    "frame": 128,
+    "bodyBox": [
+      28,
+      20,
+      100,
+      109
+    ],
+    "layers": {
+      "engine": {
+        "src": "/media/hangar-v02/fleet/starlight/engine.png",
+        "frames": 8
+      },
+      "shield": {
+        "src": "/media/hangar-v02/fleet/starlight/shield.png",
+        "frames": 11
+      },
+      "pulse": {
+        "src": "/media/hangar-v02/fleet/starlight/pulse.png",
+        "frames": 9
+      }
+    },
+    "level": 6,
+    "wins": 2,
+    "color": "amber",
+    "source": "Void Fleet 3 / Battlecruiser"
+  },
+  {
+    "id": "ark",
+    "name": "方舟号",
+    "en": "ARK",
+    "src": "/media/hangar-v02/fleet/ark/icon.png",
+    "body": "/media/hangar-v02/fleet/ark/body.png",
+    "speed": 155,
+    "description": "大型远航母舰",
+    "frame": 128,
+    "bodyBox": [
+      28,
+      19,
+      100,
+      116
+    ],
+    "layers": {
+      "engine": {
+        "src": "/media/hangar-v02/fleet/ark/engine.png",
+        "frames": 8
+      },
+      "shield": {
+        "src": "/media/hangar-v02/fleet/ark/shield.png",
+        "frames": 20
+      },
+      "pulse": {
+        "src": "/media/hangar-v02/fleet/ark/pulse.png",
+        "frames": 35
+      }
+    },
+    "level": 8,
+    "wins": 3,
+    "color": "green",
+    "source": "Void Fleet 3 / Dreadnought"
+  }
+]

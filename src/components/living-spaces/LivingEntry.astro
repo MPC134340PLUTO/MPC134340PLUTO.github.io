@@ -1,0 +1,26 @@
+---
+const {scope}=Astro.props;
+const mv=scope==='mv';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const art=base+'/media/living-spaces/';
+const path=base+(mv?'/memories/gallery/':'/archive/library/');
+---
+<link rel="stylesheet" href={art+'room.css'} />
+<section class:list={['ls-feature',mv?'mv-entry':'ka-entry']}>
+  <header><h1>{mv?'多元宇宙文化街区':'星际万象书院'}</h1><p>{mv?'从广场通往遥远星系馆、原有展馆和私人影廊。':'中央殿堂连接私人藏书、文章和既有研究工具。'}</p></header>
+  <figure>
+    <img src={art+(mv?'plaza.webp':'atrium.webp')} alt={mv?'阶梯门厅位于中央，两翼是沿街建筑。':'正交剖面展示多层书塔、挑高殿堂、右侧阅览阁和地下中枢。'} width={mv?960:760} height={mv?366:420} fetchpriority="high" />
+    <a class="ls-plaque" href={mv?'#exhibits-hub':path} data-exhibit-jump={mv?'galaxy':undefined}>{mv?'遥远星系馆':'私人藏书阁'} ↘</a>
+    {!mv&&<a class="ls-plaque alt" href="#archive-tools">阅览与研究 ↓</a>}
+  </figure>
+  <nav class="ls-textlinks" aria-label="专题快捷方式">
+    <a href={path}>{mv?'星海影廊与文化收藏':'导入你的书与笔记'}</a>
+    <a href={mv?'#exhibits-hub':'#archive-tools'}>{mv?'进入旧展馆':'访问文章与研究工具'}</a>
+  </nav>
+  {mv&&<details><summary>观看遥远星系馆主展台</summary><figure><img src={art+'museum.webp'} width="840" height="405" alt="舰船陈列于实体支撑台上，左为弧光工具和晶体，右为文化档案墙。" loading="lazy" /></figure></details>}
+</section>
+<script>
+  for(const anchor of document.querySelectorAll('[data-exhibit-jump]')){
+    anchor.addEventListener('click',()=>document.querySelector<HTMLButtonElement>('.mv2-nav [data-view=galaxy]')?.click());
+  }
+</script>

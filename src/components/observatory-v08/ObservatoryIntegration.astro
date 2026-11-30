@@ -1,0 +1,7 @@
+---
+import NativeWorkspaceLink from '../navigation-v010/NativeWorkspaceLink.astro';
+const {section='station'}=Astro.props;
+const routes = {station:['index.html','深空观测站'],sky:['sky.html','真实天图'],lab:['lab.html','科学实验室'],explore:['explore.html','经典深空探索'],research:['archive.html','个人科研档案'],credits:['credits.html','素材来源与许可']};
+const [file,title]=routes[section as keyof typeof routes]??routes.station;
+---
+<NativeWorkspaceLink target={`media/observatory-v08/${file}`} title={title}/>

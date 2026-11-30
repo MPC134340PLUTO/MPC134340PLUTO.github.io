@@ -1,0 +1,26 @@
+{
+  "routes": [
+    "/",
+    "/cabin/",
+    "/cabin/workbench/",
+    "/memories/",
+    "/archive/",
+    "/explore/",
+    "/solar-system/",
+    "/observatory/",
+    "/memories/collection/",
+    "/galaxy/",
+    "/hangar/",
+    "/hangar/voyage/",
+    "/radio/",
+    "/oracle/",
+    "/friends/",
+    "/observatory/sky/",
+    "/observatory/lab/",
+    "/observatory/explore/",
+    "/observatory/research/",
+    "/observatory/credits/",
+    "/hangar/deck/",
+    "/station/"
+  ]
+}

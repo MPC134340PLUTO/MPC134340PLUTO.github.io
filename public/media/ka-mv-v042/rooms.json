@@ -1,0 +1,65 @@
+[
+  {
+    "id": "K01",
+    "title": "中央知识殿堂",
+    "width": 640,
+    "height": 384,
+    "phase": "p3"
+  },
+  {
+    "id": "K02",
+    "title": "私人藏书阁",
+    "width": 480,
+    "height": 288,
+    "phase": "p2"
+  },
+  {
+    "id": "K03",
+    "title": "文献档案馆",
+    "width": 576,
+    "height": 352,
+    "phase": "p3"
+  },
+  {
+    "id": "K04",
+    "title": "私人笔记室",
+    "width": 512,
+    "height": 320,
+    "phase": "p3"
+  },
+  {
+    "id": "K05",
+    "title": "知识星图中枢",
+    "width": 720,
+    "height": 400,
+    "phase": "p5"
+  },
+  {
+    "id": "K06",
+    "title": "创作研究工坊",
+    "width": 704,
+    "height": 416,
+    "phase": "p5"
+  },
+  {
+    "id": "M04",
+    "title": "影音与乐器收藏室",
+    "width": 480,
+    "height": 288,
+    "phase": "p2"
+  },
+  {
+    "id": "M05",
+    "title": "私人记忆温室",
+    "width": 480,
+    "height": 288,
+    "phase": "p2"
+  },
+  {
+    "id": "M06",
+    "title": "星海影廊",
+    "width": 480,
+    "height": 288,
+    "phase": "p2"
+  }
+]

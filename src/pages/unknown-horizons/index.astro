@@ -1,0 +1,22 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<SiteLayout title="星海回响 | UNKNOWN HORIZONS" description="独立科幻剧情探索游戏。穿越未知星域，在航行、调查和选择中书写自己的航次。">
+  <section class="uh-entry" aria-labelledby="uh-title">
+    <div class="uh-hero">
+      <img class="uh-cover" src={`${base}media/unknown-horizons-entry/cover.png`} alt="星海回响原版像素场景" width="480" height="240" />
+      <div class="uh-copy">
+        <p class="uh-kicker">UNKNOWN HORIZONS / FIRST EDITION</p>
+        <h1 id="uh-title">星海回响</h1>
+        <p class="uh-lead">驾驶远航舰驶向未知星域，在有限的燃料与物资中规划航线、调查异常、与船员交流，并在一次次选择中揭开旅途背后的故事。</p>
+        <p class="uh-facts">三种难度 · 多条探索路线 · 九种结局 · 本机存档</p>
+        <div class="uh-actions"><a class="uh-start" href={`${base}games/unknown-horizons/index.html`}>开始远征 / 继续航次 <span aria-hidden="true">↗</span></a><a href={base}>返回首页</a></div>
+      </div>
+    </div>
+    <div class="uh-notes"><p>游戏将在当前标签页独立运行，不使用内嵌窗口。游戏内有原版游玩手册与独立音乐开关；返回主站请使用浏览器后退键。若此前在离线文件或其他域名试玩过，可使用原版 JSON 存档导入／导出迁移进度（仅在本机处理）。</p><a href={`${base}media/unknown-horizons-entry/CREDITS.md`}>素材来源与许可</a></div>
+  </section>
+</SiteLayout>
+<style>
+.uh-entry{max-width:1200px;margin:clamp(22px,4vw,60px) auto;padding:0 clamp(14px,3vw,34px);color:#e5edf7}.uh-hero{position:relative;min-height:380px;isolation:isolate;overflow:hidden;display:grid;align-items:end;border:1px solid #6b6d85;background:#101926}.uh-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;z-index:-2}.uh-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080d19f2 0%,#080d19d9 38%,#080d1940 100%);z-index:-1}.uh-copy{padding:clamp(20px,5vw,60px);max-width:730px}.uh-kicker{font:600 12px/1.5 monospace;letter-spacing:.13em;color:#d6ba86}.uh-copy h1{font-size:clamp(34px,5vw,64px);line-height:1.2;margin:8px 0 18px}.uh-lead{font-size:clamp(14px,1.4vw,18px);line-height:1.9}.uh-facts{font-size:13px;letter-spacing:.04em;color:#b3c4d2}.uh-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px;align-items:center}.uh-actions a{color:#e8d4ac;text-decoration:none;padding:11px 16px;border:1px solid #8f8069;background:#172238}.uh-actions a.uh-start{background:#e4c28b;color:#16202a;font-weight:bold;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}.uh-actions a:focus-visible{outline:2px solid #fff;outline-offset:3px}.uh-actions a:hover{filter:brightness(1.15)}.uh-notes{font-size:13px;line-height:1.8;color:#b6c6d5;margin-top:20px}.uh-notes a{color:#d6ba86}@media(max-width:600px){.uh-hero{min-height:360px}.uh-hero::after{background:linear-gradient(0deg,#080d19f5,#080d19a3)}.uh-actions a{padding:10px 12px}}
+</style>

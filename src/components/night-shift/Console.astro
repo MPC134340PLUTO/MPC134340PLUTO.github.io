@@ -1,0 +1,22 @@
+---
+import { registry } from '../../data/navigation-v091';
+import { fleet } from '../../data/fleet';
+import '../../styles/night-shift.css';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const config = JSON.stringify({registry: registry.map(({id,name,href})=>({id,name,href:base+href.replace(/^\//,'')})), fleet:fleet.map(({id,name})=>({id,name}))}).replace(/</g,'\\u003c');
+---
+<details class="ns-console" data-night-console data-night-audio={base+'media/hangar-explore-v030/assets/audio/button-click.ogg'}>
+ <summary><img src={base+'media/night-shift/lab/prop-4.png'} alt="" width="22" height="22">航行指令与音效<span data-ns-craft></span></summary>
+ <form data-ns-command>
+  <label>指令<input name="command" maxlength="24" placeholder="help" autocomplete="off" spellcheck="false"></label>
+  <button class="ns-control" type="submit">执行</button>
+  <output data-ns-output aria-live="polite"></output>
+ </form>
+ <div class="ns-audio">
+  <button class="ns-control" type="button" data-ns-mute aria-pressed="true">静音</button>
+  <label>主音量<input type="range" aria-label="主音量" min="0" max="100" value="55" data-ns-volume="main"></label>
+  <label>界面音效<input type="range" aria-label="界面音效" min="0" max="100" value="65" data-ns-volume="effects"></label>
+ </div>
+ <script type="application/json" is:inline data-night-config set:html={config}></script>
+</details>
+<script src="../../scripts/night-console.js"></script>

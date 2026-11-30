@@ -1,0 +1,146 @@
+---
+import { subjects, floors, briefs } from '../../data/knowledge-atlas/catalog.js';
+import { categories } from '../../data/archive';
+const {articles} = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/,'') + '/media/knowledge-atlas-v03/';
+const routes = [['catalog','主题书架'],['reader','沉浸书册'],['graph','知识星图'],['reading','文献档案柜'],['projects','创作工坊'],['journal','知识足迹'],['charts','知识实验台'],['terms','知识卡片'],['brief','知识动态']];
+const archiveData = JSON.stringify(articles).replace(/</g,'\\u003c');
+---
+<link rel="stylesheet" href={base+'atlas.css'}/>
+<link rel="stylesheet" href={base+'spaces.css'}/>
+<section class="ka" data-knowledge-atlas data-assets={base}>
+  <header class="ka-head">
+    <div><p class="ka-code">PIXEL UNIVERSE <span>/</span> THE INFINITE LIBRARY</p><h1>文章与研究工具</h1><p>查阅文章、管理文献、知识图谱与研究记录。</p></div>
+    <form class="ka-quick" data-quick role="search"><label for="ka-quick">文章全文检索</label><div class="ka-actions"><input id="ka-quick" type="search" placeholder="搜索标题、正文或标签"/><button>搜索</button></div></form>
+  </header>
+  <div class="ka-floorbar" aria-label="空间导览">
+    {floors.map(f => <button type="button" data-floor-button={f.id}><img src={base+'tab-'+f.key+'.png'} alt='' width='19' height='19'/>{f.title}</button>)}
+    <button type="button" data-action="all-floors" aria-pressed="false">展览全景</button>
+    <button type="button" data-action="sound" aria-pressed="false">音效关</button>
+  </div>
+  <div class="ka-hero" data-hero>
+    <section class="ka-building" aria-label="无限书库建筑剖面">
+      <div class="ka-building-scroll" tabindex="0" aria-label="可横向浏览建筑">
+        <div class="ka-complex">
+          {floors.map(floor => <section class="ka-floor" data-floor={floor.id} data-space={floor.key}>
+            <div class="ka-stage">
+              <img class="ka-architecture" src={base+floor.key+'.webp'} alt="" width="448" height="192" fetchpriority={floor.key==='library'?'high':'auto'} />
+              <i class="ka-glow" aria-hidden="true"></i>
+              <button type="button" class="ka-hotspot" data-room={floor.room} data-name={floor.title} data-desc={floor.detail} aria-pressed="false">
+                <img src={base+'tab-'+floor.key+'.png'} width="20" height="20" alt=""/>{floor.title} ↘
+              </button>
+            </div>
+          </section>)}
+          <div class="ka-stairs" aria-hidden="true"></div>
+        </div>
+      </div>
+      <p class="ka-pan-hint">滑动查看建筑全景，也可从上方直达每个空间。</p>
+    </section>
+    <aside class="ka-inspector" data-inspector aria-label="展区详情">
+      <div class="ka-actions ka-inspector-top"><span class="ka-code" data-location>LA / 无限书库</span><button type="button" data-action="fold" aria-expanded="true">收起</button></div>
+      <div class="ka-emblem" aria-hidden="true"><img src={base+'tab-library.png'} width="60" height="60" alt=""/></div>
+      <h2 data-room-title>无限书库</h2><p data-room-detail>书脊分类与全文检索</p>
+      <a class="ka-cta" href="#catalog" data-enter>进入展区 ↘</a>
+      <p class="ka-inspector-brief"><strong>{articles.length}</strong> 篇站内文章 <span></span><strong>4</strong> 个空间</p>
+    </aside>
+  </div>
+  <button type="button" data-action="unfold" hidden>展开场馆详情</button>
+  <nav class="ka-roomnav" aria-label="科研工作区">{routes.map(([id,label]) => <a href={'#'+id} data-open={id}>{label}</a>)}<a href="#storage" data-open="storage">数据备份</a></nav>
+
+  <section id="catalog" class="ka-work" data-section="catalog">
+    <header><p class="ka-code">LA / LIBRARY INDEX</p><h2>主题书架</h2><p>从现有文章查找主题，或从馆内资料打开主题线索。</p></header>
+    <form class="ka-filters" data-article-filter role="search">
+      <label>全文关键词<input name="q" type="search" placeholder="标题、正文、摘要、标签"/></label>
+      <label>学科<select name="subject"><option value="">全部</option>{Object.entries(subjects).map(([id,name])=><option value={id}>{name}</option>)}</select></label>
+      <label>旧分类<select name="category"><option value="">全部</option>{categories.map(c=><option value={c.id}>{c.cn}</option>)}</select></label>
+      <label>阅读状态<select name="state"><option value="">全部</option><option value="saved">已收藏</option><option value="read">已阅读</option><option value="unread">未阅读</option><option value="recent">最近阅读</option></select></label>
+      <label>排序<select name="sort"><option value="title">标题</option><option value="new">日期新到旧</option><option value="old">日期旧到新</option></select></label>
+      <button type="reset">重置</button>
+    </form>
+    <p role="status" data-article-count>{articles.length} 篇文章</p>
+    <div class="ka-actions ka-shelf-tools"><button type="button" data-shelf-mode="shelf">书脊</button><button type="button" data-shelf-mode="list">紧凑目录</button><button type="button" data-topic-edit>整理自定义主题</button></div>
+    <div class="ka-articles" data-articles data-shelf="shelf">
+      {articles.map(a=><article data-entry={a.id}><span class="ka-code">{a.categoryLabel}</span><div><h3><a href={a.href} data-article-link={a.id}>{a.title}</a></h3><p>{a.description}</p><small>{a.tags?.join(' · ')} {a.date && <time datetime={a.date}>{a.date}</time>}</small></div><div class="ka-actions"><button type="button" data-preview={a.id}>翻阅</button><button type="button" data-save={a.id} aria-pressed="false">收藏</button></div></article>)}
+    </div>
+    <p class="ka-empty" data-article-empty hidden>没有符合筛选的站内文章。</p>
+    <div class="ka-topic" data-subject-detail><p>选择学科可查看相关概念及公开资料。</p></div>
+  </section>
+
+  <section id="graph" class="ka-work" data-section="graph" hidden>
+    <header><p class="ka-code">F2 / KNOWLEDGE LINKS</p><h2>知识图谱</h2><p>学科收录、概念前置及手动关联使用不同线型，并列出依据。</p></header>
+    <div class="ka-actions ka-graph-controls"><button type="button" data-graph-command="walk">沿关系漫游</button><button type="button" data-graph-command="path">追踪双节点路径</button><output data-graph-path></output><label>搜索节点<input type="search" data-graph-search placeholder="名称或术语"/></label><label>筛选<select data-graph-kind><option value="">全部节点</option><option value="subject">学科</option><option value="concept">概念</option><option value="article">文章</option><option value="paper">文献</option></select></label><button data-graph-command="minus" aria-label="缩小">−</button><button data-graph-command="plus" aria-label="放大">+</button><button data-graph-command="center">返回中心</button></div>
+    <div class="ka-graph-layout">
+      <div class="ka-graph" data-graph tabindex="0" aria-label="知识关系图。拖动或用方向键平移"><svg viewBox="0 0 720 380" role="group" aria-label="知识图谱节点与连线"><g data-plane></g></svg></div>
+      <aside data-neighbors class="ka-graph-aside"></aside>
+    </div>
+    <div class="ka-actions" data-graph-matches></div>
+    <form class="ka-filters" data-graph-form><label>关联节点 A<select name="from" required></select></label><label>关联节点 B<select name="to" required></select></label><label>关系及依据<input name="note" maxlength="220" required/></label><button>保存个人关联</button></form>
+  </section>
+
+  <section id="reading" class="ka-work" data-section="reading" hidden>
+    <header><p class="ka-code">RE / READING DRAWERS</p><h2>文献档案柜</h2><p>手动建档或查询 DOI。查询会将该 DOI 发往 Crossref，记录存于当前浏览器。</p></header>
+    <div class="ka-actions ka-toolrow"><button data-action="new-paper">新增论文</button><button data-action="bib-export">导出 BibTeX</button><button data-action="paper-csv">导出 CSV</button><button data-action="paper-json">导出文献 JSON</button><label hidden data-pu-upload-closed class="ka-file">导入 BibTeX 或 JSON<input disabled data-pu-upload-closed  data-paper-import type="file" accept=".bib,.json,text/plain,application/json" /></label></div>
+    <div class="ka-filters"><label>搜索文献<input data-paper-q type="search" placeholder="标题、作者、DOI、关键词"/></label><label>专题文献架<input type="search" data-paper-shelf/></label><label>学科<select data-paper-subject><option value="">全部</option>{Object.entries(subjects).map(([id,name])=><option value={id}>{name}</option>)}</select></label><label>进度<select data-paper-progress><option value="">全部</option><option>待读</option><option>阅读中</option><option>读完</option></select></label><label class="ka-check"><input data-paper-fav type="checkbox"/>只看收藏</label></div>
+    <div data-papers class="ka-records"></div>
+  </section>
+
+  <section id="projects" class="ka-work" data-section="projects" hidden>
+    <header><p class="ka-code">WK / CREATIVE WORKSHOP</p><h2>创作工坊</h2><p>按问题、方法、证据与下一步组织本地项目。</p></header>
+    <div class="ka-actions"><button data-action="new-project">新建项目</button><button data-action="projects-export">导出项目</button><label class="ka-check"><input type="checkbox" data-project-archived/>显示已归档</label></div><div data-projects class="ka-records"></div>
+  </section>
+
+  <section id="charts" class="ka-work" data-section="charts" hidden>
+    <header><p class="ka-code">WK / DATA TOOLS</p><h2>知识实验台</h2><p>请输入或导入自己的 CSV。内置输入均为教学示例。</p></header>
+    <div class="ka-actions"><button data-chart-mode="scatter">散点</button><button data-chart-mode="line">折线</button><button data-chart-mode="bars">柱状</button><button data-chart-mode="stats">基础统计</button><button data-chart-mode="unit">单位换算</button><button data-chart-mode="text">整理文本</button></div>
+    <div class="ka-chart-layout"><form data-chart-form><p data-chart-guide></p><label>输入<textarea name="data" rows="7" maxlength="30000"></textarea></label><label hidden data-pu-upload-closed class="ka-file">导入 CSV<input disabled data-pu-upload-closed  data-chart-import type="file" accept=".csv,text/csv,text/plain" /></label><label>X 轴或源单位<input name="x" maxlength="70"/></label><label>Y 轴或目标单位<input name="y" maxlength="70"/></label><div class="ka-actions"><button>执行</button><button type="button" data-action="chart-export">导出数据</button></div></form><div data-chart-output class="ka-chart-output" role="status"></div></div>
+  </section>
+
+  <section id="reader" class="ka-work ka-reader-work" data-section="reader" hidden>
+    <header><p class="ka-code">RE / OPEN BOOK</p><h2>沉浸式书册</h2><p>书签和阅读位置保存在本浏览器。完整排版与原文链接见正文页。</p></header>
+    <div class="ka-actions ka-reading-controls">
+      <label>目录<select data-reader-toc></select></label>
+      <label>主题<select data-reader-theme><option value="paper">暖纸</option><option value="night">夜读</option><option value="linen">浅麻</option></select></label>
+      <label>字体<select data-reader-font><option value="serif">衬线</option><option value="sans">无衬线</option></select></label>
+      <label>字号<input type="range" min="14" max="25" value="17" data-reader-size/></label>
+    </div>
+    <div class="ka-reader-bound"><article class="ka-reader-paper" data-reader-paper tabindex="0" aria-label="文章阅读页"></article></div>
+    <div class="ka-progress"><progress data-read-progress max="100" value="0" aria-label="阅读进度"></progress><output data-read-pct>0%</output></div>
+    <div class="ka-actions">
+      <button data-reader-prev>前一篇</button><button data-reader-next>下一篇</button>
+      <button data-reader-bookmark>放置书签</button><button data-reader-goto>回到书签</button>
+      <button data-reader-excerpt>个人摘录</button><a data-full-article href="/archive/">打开完整正文 ↗</a>
+    </div>
+  </section>
+
+  <section id="journal" class="ka-work" data-section="journal" hidden>
+    <header><p class="ka-code">RE / FOOTPRINTS</p><h2>知识足迹</h2><p>按实际时间追溯发布、阅读、收藏、摘录与项目。</p></header>
+    <div class="ka-filters"><label>类别<select data-journal-kind><option value="">全部</option><option>发布</option><option>阅读</option><option>收藏</option><option>摘录</option><option>项目</option></select></label><label>开始<input type="date" data-journal-from/></label><label>结束<input type="date" data-journal-to/></label></div>
+    <ol class="ka-journal" data-journal></ol>
+  </section>
+
+  <section id="terms" class="ka-work" data-section="terms" hidden>
+    <header><p class="ka-code">WK / FLASH CARDS</p><h2>自定义知识卡片</h2><p>记录自己的问题和答案，按最后一次练习安排复习。</p></header>
+    <div class="ka-filters"><label>搜索<input type="search" data-card-q/></label><label class="ka-check"><input type="checkbox" data-only-due/>只看待复习</label><button data-new-card>新建卡片</button></div>
+    <div class="ka-card-list" data-custom-cards></div>
+  </section>
+
+  <section id="brief" class="ka-work" data-section="brief" hidden>
+    <header><p class="ka-code">F1 / RESEARCH BRIEFS</p><h2>知识动态</h2><p>公开简报编辑完成后按发布日期归档。</p></header>
+    {briefs.length ? <div class="ka-records">{briefs.map(b=><article><h3>{b.title}</h3><time>{b.date}</time><p>{b.method}</p><p>{b.findings}</p><p>{b.limits}</p><a href={b.url} target="_blank" rel="noopener noreferrer">论文来源 ↗</a></article>)}</div> : <p class="ka-empty">目前没有已发布的知识动态。</p>}
+    <p><a href="https://www.crossref.org/" target="_blank" rel="noopener noreferrer">Crossref ↗</a>　<a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex ↗</a>　<a href="https://docs.astro.build/" target="_blank" rel="noopener noreferrer">Astro Docs ↗</a></p>
+  </section>
+
+  <section id="storage" class="ka-work" data-section="storage" hidden>
+    <header><p class="ka-code">ARCHIVE / BACKUP</p><h2>本地数据备份</h2><p>备份文献、精读、项目、术语、文章状态和自定义图谱关系。公开资料、文章正文与外部 PDF 由各自来源保存。</p></header>
+    <div class="ka-actions"><button data-action="backup-export">导出完整 JSON</button><label hidden data-pu-upload-closed class="ka-file">恢复 JSON 备份<input disabled data-pu-upload-closed  data-backup-import type="file" accept=".json,application/json" /></label></div>
+  </section>
+  <p class="ka-status" role="status" aria-live="polite" data-status></p>
+  <details class="ka-credits"><summary>设计与美术来源</summary><p>场景及图标取自本轮整理的授权资源。<a href={base+'CREDITS.md'}>查看作者、许可与改动</a>。</p></details>
+  <dialog data-dialog class="ka-dialog" aria-labelledby="ka-dialog-title"><header><h2 id="ka-dialog-title"></h2><button type="button" data-action="close" aria-label="关闭">×</button></header><div data-dialog-body></div></dialog>
+  <script type="application/json" data-article-data set:html={archiveData}></script>
+  <noscript>已发布文章仍可打开。全文筛选、个人文献保存和图谱交互需要 JavaScript。</noscript>
+</section>
+<script>
+  import { mountAtlas } from '../../scripts/knowledge-atlas/atlas.js';
+  document.querySelectorAll('[data-knowledge-atlas]').forEach(mountAtlas);
+</script>

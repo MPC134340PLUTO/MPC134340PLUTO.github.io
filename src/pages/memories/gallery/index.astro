@@ -1,0 +1,53 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import PublicDisplay from '../../../components/owner-display/PublicDisplay.astro';
+import LivingRoom from '../../../components/living-spaces/LivingRoom.astro';
+import { exhibits } from '../../../scripts/memory-vault/catalog.js';
+import { culture } from '../../../scripts/memory-vault/wings.js';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const records=culture.map(([year,type,title,link],i)=>({
+ id:'culture:'+i,title,kind:type==='游戏'?'游戏作品':type==='漫画'||type==='小说'?'图文':'影视动画',label:'Star Wars',
+ body:[year,type,title==='Heir to the Empire'?'Legends':title==='Star Wars: Visions'?'选集，独立于主线正史':'正史'].join(' · '),url:link
+}));
+const external=[
+ {id:'culture:sanabi',title:'SANABI',kind:'游戏作品',label:'游戏作品',url:'https://store.steampowered.com/app/1562700/SANABI/',body:'官方作品页面。'},
+ {id:'culture:rick-and-morty',title:'Rick and Morty',kind:'影视动画',label:'影视动画',url:'https://www.adultswim.com/videos/rick-and-morty',body:'官方作品页面。'}
+];
+const original=exhibits.filter(x=>['AV01','GR01'].includes(x.id)).map(x=>({id:'exhibit:'+x.id,title:x.name,kind:'原创展品',label:x.zone,body:x.description,ref:base+'/memories/'}));
+---
+<SiteLayout title="星海影廊 · 记忆星球" description="本地照片墙、私人相册和统一文化收藏。">
+ <LivingRoom scope="mv" title="星海影廊" subtitle="整理照片、编排墙面，也把看过的作品和想留下的记忆放进自己的展览。" source={[...records,...external,...original]}>
+  <section class="ls-section" id="exhibitions">
+   <header class="ls-section-head"><div><h2>影廊与文化收藏</h2><p data-count></p></div></header>
+   <nav class="ls-viewbar" aria-label="展览方式">
+    <button type="button" data-mode="wall">照片墙</button><button type="button" data-mode="album">私人相册</button><button type="button" data-mode="slide">全息影展</button><button type="button" data-mode="line">时间轴</button><button type="button" data-mode="all">文化收藏</button>
+   </nav>
+   <div class="ls-row ls-filter">
+    <label>检索<input type="search" data-search placeholder="名称、展览或标签" /></label>
+    <label>展览或相册<select data-shelf></select></label>
+    <label>类别<select data-kind></select></label>
+    <label class="ls-check"><input type="checkbox" data-favorites /> 只看收藏</label>
+    <label class="ls-check"><input type="checkbox" data-trash /> 回收站</label>
+   </div>
+   <details data-curation class="ls-curation">
+    <summary>墙面策展与布局</summary>
+    <div class="ls-row">
+     <label>墙面方案<select data-layout></select></label><button type="button" data-layout-add>新建或复制布局</button>
+     <button type="button" data-layout-reset>重新自动布展</button><button type="button" data-undo>撤销</button><button type="button" data-redo>重做</button>
+     <label class="ls-check"><input type="checkbox" data-snap checked /> 吸附</label>
+    </div>
+    <div class="ls-row">
+     <label>编辑相片<select data-photo></select></label>
+     <button type="button" data-place>挂上墙面</button><button type="button" data-unplace>取下相框</button>
+     <label>相框<select data-frame><option value="bronze">暖木</option><option value="ivory">象牙白</option><option value="graphite">胶片黑</option></select></label>
+     <label>尺寸<input type="range" data-scale min="12" max="43" value="24" /></label>
+     <button type="button" data-raised>移到上层</button>
+    </div>
+    <p>拖动相框，或聚焦相框后按方向键。按 Enter 查看原片。</p>
+   </details>
+   <div class="ls-row ls-gallery-actions"><button type="button" data-shelf-add>新建主题展览</button><button type="button" data-prev>上一页</button><button type="button" data-next>下一页</button><output data-gallery-page></output></div>
+   <div class="ls-gallery-list" data-records></div>
+  </section>
+ </LivingRoom>
+ <PublicDisplay scope="gallery" />
+</SiteLayout>

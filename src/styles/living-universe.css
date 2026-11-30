@@ -1,0 +1,136 @@
+@font-face {
+  font-family: "Living VT323";
+  src: url("/fonts/VT323-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+.lu-terminal {
+  --lu-ink: #ebf5ef;
+  --lu-dim: #adc4cc;
+  --lu-line: #527783;
+  --lu-highlight: #a8edcf;
+  --lu-bg: #0c181f;
+  width: min(100% - 2rem, 75rem);
+  margin: 2rem auto;
+  color: var(--lu-ink);
+  border: 1px solid var(--lu-line);
+  border-top: 4px solid #739da7;
+  background: var(--lu-bg);
+  scroll-margin-top: 5rem;
+  box-shadow: 5px 5px 0 #030a0c;
+}
+.lu-terminal[data-living-panel="display"] {
+  --lu-bg: #211813;
+  --lu-line: #946d50;
+  --lu-highlight: #ffd2a1;
+}
+.lu-header {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .55rem 1rem;
+  border-bottom: 1px solid var(--lu-line);
+  background: #53748722;
+}
+.lu-header h2 { margin: 0; font-size: clamp(1.05rem, 2.4vw, 1.55rem); }
+.lu-header > a { margin-left: auto; }
+.lu-header img, .lu-item img, .lu-service-scene img {
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+.lu-body { padding: .9rem 1rem; min-width: 0; }
+.lu-body h3 { margin: .4rem 0 .6rem; }
+.lu-body p, .lu-body li { line-height: 1.6; }
+.lu-feedback { color: var(--lu-highlight); padding: 0 1rem; margin: 0 0 .55rem; min-height: 1.4em; }
+.lu-button {
+  color: #102f36;
+  background: #172c35;
+  border: 6px solid #507b89;
+  border-image: url("/media/pu-controls-v022/key-main.png") 5 fill stretch;
+  min-height: 2.6rem;
+  min-width: 2.6rem;
+  padding: .15rem .55rem;
+  text-decoration: none;
+  text-align: center;
+  display: inline-grid;
+  place-items: center;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.lu-button:hover:not(:disabled), .lu-button[aria-pressed="true"] {
+  border-image-source: url("/media/pu-controls-v022/key-hover.png");
+  color: #08242d;
+}
+.lu-button:active:not(:disabled) {
+  border-image-source: url("/media/pu-controls-v022/key-down.png");
+}
+.lu-button:disabled { color: #143a43; opacity: .48; cursor: default; }
+.lu-terminal :is(button, a, input, select, canvas):focus-visible, .lu-link:focus-visible {
+  outline: 2px solid #fbe4aa;
+  outline-offset: 3px;
+}
+.lu-body select, .lu-body input {
+  color: inherit;
+  background: #0a1922;
+  border: 1px solid var(--lu-line);
+  border-radius: 0;
+  font: inherit;
+  max-width: 100%;
+  padding: .45rem;
+  min-height: 2.6rem;
+}
+.lu-row, .lu-tools { display: flex; flex-wrap: wrap; gap: .45rem .75rem; align-items: center; }
+.lu-row > label { display: grid; gap: .2rem; }
+.lu-item {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .6rem .8rem;
+  padding: .7rem .15rem;
+  border-bottom: 1px solid #283f48;
+}
+.lu-item small, .lu-muted { color: var(--lu-dim); }
+.lu-item img { width: 32px; height: 32px; }
+.lu-item p { margin: .25rem 0; }
+.lu-tabs { margin: 0 0 .8rem; }
+.lu-meter { accent-color: #82cbb6; min-width: 5rem; }
+.lu-lcd { font: 1.38rem "Living VT323", monospace; color: var(--lu-highlight); }
+.lu-service-scene {
+  position: relative;
+  height: clamp(8rem, 25vw, 17rem);
+  overflow: hidden;
+  background:
+    url("/media/hangar-v02/env/floor.png") center bottom / auto 27% repeat-x,
+    url("/media/hangar-v02/env/wall.png") center / auto 100% repeat-x,
+    #122022;
+  image-rendering: pixelated;
+}
+.lu-service-scene img { position: absolute; }
+.lu-machine { left: 14%; bottom: 19%; width: 20%; height: 65%; animation: lu-hoist 7s steps(9) alternate infinite; }
+.lu-current-ship { left: 35%; bottom: 13%; width: 32%; height: 70%; }
+.lu-stowage { right: 9%; bottom: 8%; width: 16%; height: 54%; }
+.lu-robot { left: 19%; bottom: 5%; width: 8%; height: 28%; animation: lu-patrol 14s steps(30) alternate infinite; }
+@keyframes lu-patrol { to { left: 70%; } }
+@keyframes lu-hoist { to { bottom: 34%; } }
+.lu-map {
+  display: block; width: 100%; height: auto; aspect-ratio: 2 / 1;
+  background: #101f2a; image-rendering: pixelated;
+}
+.lu-map-controls { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .65rem; }
+.lu-map-controls button { touch-action: none; }
+.lu-field-info { margin: .65rem 0 .3rem; }
+.lu-geology-figure { margin: .8rem 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .8rem; }
+.lu-geology-figure img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.lu-link { display: inline-flex; align-items: center; gap: .4rem; }
+.lu-link img { width: 1.2rem; height: 1.2rem; image-rendering: pixelated; }
+@media (max-width: 540px) {
+  .lu-terminal { width: calc(100% - 1rem); }
+  .lu-body, .lu-header { padding: .65rem; }
+  .lu-header > a { font-size: .8rem; }
+  .lu-item { grid-template-columns: 28px minmax(0, 1fr); }
+  .lu-item > :last-child:not(:nth-child(2)) { grid-column: 2; }
+  .lu-geology-figure { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lu-service-scene img { animation: none; }
+}

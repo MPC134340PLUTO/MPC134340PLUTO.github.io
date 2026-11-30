@@ -1,7 +1,11 @@
 import { groups, categories, icons, box, fixed, presets, defaults, assetRoot } from '../data/cabin-v02.js';
+import { cabinAtmosphere } from './cabin-v094c.js';
 
 const storageKey = 'mpc.cabin.v2';
 const recoveryKey = 'mpc.cabin.v2.recovery';
+
+import { items as livingItems } from '../data/living-universe.js';
+import { readLiving, storageKey as livingKey } from './living-state.js';
 
 export function mountCabin(root) {
   const width = 480;
@@ -26,6 +30,9 @@ export function mountCabin(root) {
   let saved = load();
   let draft = { ...saved };
   let renderVersion = 0;
+  let drawPending = false;
+  const atmosphere = cabinAtmosphere(root, canvas, () => draw(current()), () => !drawPending && el('scene-loading').hidden);
+
 
   function warning(text) {
     el('storage-warning').textContent = text;
@@ -156,9 +163,18 @@ export function mountCabin(root) {
     }
   }
 
+  let exhibitPreview = null;
+  const positions = {desk:'deskItem',wall:'wallDecor',cabinet:'displayItem'};
   async function draw(value) {
     const version = ++renderVersion;
+    drawPending = true;
     try {
+      const placements = exhibitPreview ?? readLiving().exhibition;
+      const exhibits = await Promise.all(Object.entries(positions).map(async ([id,key]) => {
+        const item = livingItems.find(entry => entry.id === placements[id]);
+        return item ? {key, image:await bitmap(item.image), name:item.name} : null;
+      }));
+      const placed = key => exhibits.find(entry => entry?.key === key)?.image;
       const [base, frames, front, objects, trim, sky, illumination, model, desk, wall, glow] =
         await Promise.all([
           bitmap(fixed.base), bitmap(fixed.windows), bitmap(fixed.front), bitmap(fixed.objects), bitmap(fixed.trim),
@@ -176,11 +192,12 @@ export function mountCabin(root) {
       const [wl, wt, wr, wb] = box.windowScene;
       painter.beginPath(); painter.rect(wl, wt, wr - wl, wb - wt); painter.clip();
       cover(sky, box.windowScene);
+      atmosphere.paint(painter, box.windowScene);
       painter.restore();
       painter.drawImage(base, 0, 0, width, height);
-      prop(model, 'displayItem', value.radiant);
-      prop(desk, 'deskItem', false);
-      prop(wall, 'wallDecor', false);
+      prop(placed('displayItem') ?? model, 'displayItem', value.radiant);
+      prop(placed('deskItem') ?? desk, 'deskItem', false);
+      prop(placed('wallDecor') ?? wall, 'wallDecor', false);
       for (const layer of [objects, trim, frames, front, illumination, glow]) {
         if (layer) painter.drawImage(layer, 0, 0, width, height);
       }
@@ -188,15 +205,16 @@ export function mountCabin(root) {
       el('scene-loading').hidden = true;
       for (const key of categories) canvas.dataset[key] = value[key] || '';
       canvas.dataset.radiant = String(value.radiant);
+      canvas.dataset.livingExhibits = exhibits.filter(Boolean).map(entry => entry.name).join('、');
       canvas.setAttribute('aria-label', categories.map((key) => option(key, value[key]).name).join('，') +
-        (value.radiant ? '，设备辉光与全息展柜' : ''));
+        (value.radiant ? '，设备辉光与全息展柜' : '') + (canvas.dataset.livingExhibits ? '，' + canvas.dataset.livingExhibits : ''));
     } catch {
       if (version !== renderVersion) return;
       const message = '有图层加载失败，请检查附件是否完整。';
       if (el('scene-loading').hidden) warning(message);
       else el('scene-loading').textContent = message;
       status(message);
-    }
+    } finally { if (version === renderVersion) drawPending = false; }
   }
 
   function node(name, text, className) {
@@ -324,7 +342,10 @@ export function mountCabin(root) {
       if (recoveryRaw && !localStorage.getItem(recoveryKey)) {
         localStorage.setItem(recoveryKey, recoveryRaw);
       }
+      let extra={};
+      try { const previous=JSON.parse(localStorage.getItem(storageKey) || 'null'); if(previous?.schemaVersion===2)extra=previous; }catch{}
       localStorage.setItem(storageKey, JSON.stringify({
+        ...extra,
         ...draft,
         updatedAt: new Date().toISOString(),
       }));
@@ -373,6 +394,64 @@ export function mountCabin(root) {
     el('presets').append(button);
   }
 
+  const science=el('science-display');
+  function refreshDisplay() {
+    if(!science)return;
+    try {
+      const found=JSON.parse(localStorage.getItem('pu.observatory.discovery.v060')||'[]');
+      const known=JSON.parse(localStorage.getItem('pu.observatory.prototype.v041')||'{}').favorites;
+      science.hidden=!Array.isArray(known)||!Array.isArray(found)||!found.some(x=>known.includes(x?.id));
+    }catch{science.hidden=true;}
+  }
+  refreshDisplay();
+  window.addEventListener('pageshow',refreshDisplay);
+  window.addEventListener('storage',refreshDisplay);
+  const renderExhibits = () => {
+    const value = current();
+    if (value) void draw(value);
+  };
+  window.addEventListener('pu:living', renderExhibits);
+  window.addEventListener('storage',event => {if (!event.key || event.key===livingKey) renderExhibits();});
+  window.addEventListener('pu:exhibitPreview',event => {
+    exhibitPreview = event.detail;
+    renderExhibits();
+  });
+  if(science)science.onclick=()=>{
+    draft={...draft,displayItem:'COL-02'};
+    status('科研收藏已关联已有深空探测器展件，保存后生效。');
+    selectCategory('displayItem');
+  };
+  const slot = el('slot');
+  if(slot){
+    const slotsKey='mpc.cabin.nightShift.slots.v1';
+    function readSlots() {
+      const value=JSON.parse(localStorage.getItem(slotsKey)||'{}');
+      if(!value||typeof value!=='object'||Array.isArray(value))throw Error('Invalid slots');
+      return value;
+    }
+    function refreshSlot(){
+      try{el('slot-load').disabled=!readSlots()[slot.value];}catch{el('slot-load').disabled=true;}
+    }
+    slot.onchange=refreshSlot;
+    el('slot-save').onclick=()=>{
+      try{
+        const slots=readSlots();
+        if(slots[slot.value]&&!confirm('覆盖此布置方案？'))return;
+        localStorage.setItem(slotsKey,JSON.stringify({...slots,[slot.value]:{...draft}}));
+        status('布置方案已保存，当前舱室仍沿用原保存流程。');
+        refreshSlot();
+      }catch{status('布置方案未写入，请检查浏览器存储。');}
+    };
+    el('slot-load').onclick=()=>{
+      try{
+        const value=readSlots()[slot.value];
+        if(!value||value.schemaVersion!==2||!categories.every(k=>option(k,value[k])))throw Error('Invalid layout');
+        draft={...defaults,...Object.fromEntries(categories.map(k=>[k,value[k]])),radiant:value.radiant===true};
+        status('正在预览布置方案。');syncSelections();
+      }catch{status('此方案无法读取。');}
+    };
+    refreshSlot();
+  }
   el('fx').addEventListener('change', (event) => {
     draft.radiant = event.target.checked;
     status(draft.radiant ? '全息辉光已开启' : '全息辉光已关闭');
@@ -432,4 +511,6 @@ export function mountCabin(root) {
   root.querySelector('.mode-group').hidden = false;
   el('visit-edit').hidden = false;
   changeMode('visit');
+  atmosphere.start(); // V094C
+
 }

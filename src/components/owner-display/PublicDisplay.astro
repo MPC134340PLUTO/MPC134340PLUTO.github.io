@@ -1,0 +1,16 @@
+---
+import manifest from '../../data/owner-display.json';
+const { scope } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const items = ((scope === 'gallery' ? manifest.gallery : manifest.library) as Array<{title:string;file:string;description?:string}>).filter(x=> x && typeof x.title==='string' && typeof x.file==='string' && /^[a-zA-Z0-9][a-zA-Z0-9_.-]*$/.test(x.file) && !x.file.includes('..') && (scope==='gallery'?/\.(png|jpe?g|webp|gif)$/i:/\.(pdf|txt|md|png|jpe?g|webp|gif)$/i).test(x.file));
+const path = (file:string)=>base+'/media/owner-display/'+encodeURIComponent(file);
+---
+{items.length>0 && <section class="pu-owner-display" aria-label="站主公开展示">
+  <h2>{scope==='gallery'?'站主摄影展':'公开资料'}</h2>
+  <div class:list={['pu-owner-grid',scope==='gallery'&&'pu-owner-gallery']}>
+    {items.map(item=><article>{scope==='gallery'&&<a href={path(item.file)} target="_blank" rel="noopener"><img src={path(item.file)} alt={item.title} loading="lazy" /></a>}<h3><a href={path(item.file)} target="_blank" rel="noopener">{item.title}</a></h3>{item.description&&<p>{item.description}</p>}</article>)}
+  </div>
+</section>}
+<style>
+.pu-owner-display{width:min(1120px,calc(100% - 32px));margin:24px auto;color:#e5edf5}.pu-owner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}.pu-owner-grid article{background:#132330;padding:12px;border-left:3px solid #81b9c2}.pu-owner-gallery article img{width:100%;height:clamp(100px,22vw,260px);object-fit:contain;background:#081322}.pu-owner-grid h3{margin:9px 0;font-size:1rem}.pu-owner-grid p{color:#b9c7d6;font-size:.9rem}
+</style>

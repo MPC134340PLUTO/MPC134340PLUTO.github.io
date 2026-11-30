@@ -1,0 +1,31 @@
+---
+import {registry} from '../../data/navigation-v091';
+const { pathname } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const route = pathname.slice(base.length - 1).replace(/\/+$/, '') || '/';
+type Signal = { title:string; icon:number; next:string[]; theme:string };
+const signals:Record<string, Signal> = {
+  '/': {title:'选定下一站',icon:3,next:['galaxy','hangar','station'],theme:'orbit'},
+  '/hangar': {title:'舰队值班',icon:8,next:['fleet-deck','voyage','station'],theme:'engine'},
+  '/hangar/deck': {title:'甲板联络',icon:7,next:['hangar','voyage','obs-explore'],theme:'engine'},
+  '/hangar/voyage': {title:'航训交接',icon:6,next:['hangar','fleet-deck','obs-explore'],theme:'engine'},
+  '/observatory': {title:'设备联络',icon:4,next:['obs-sky','obs-lab','obs-explore'],theme:'science'},
+  '/observatory/explore': {title:'归档手册',icon:5,next:['obs-research','obs-lab','fleet-deck'],theme:'science'},
+  '/observatory/research': {title:'研究资料',icon:2,next:['obs-explore','archive','workbench'],theme:'science'},
+  '/solar-system': {title:'观测资料',icon:5,next:['obs-sky','obs-lab','galaxy'],theme:'orbit'},
+  '/galaxy': {title:'星域交接',icon:3,next:['explore','solar','obs-explore'],theme:'orbit'},
+  '/archive': {title:'研究联络',icon:2,next:['obs-research','workbench','obs-explore'],theme:'amber'},
+  '/cabin': {title:'个人舱联络',icon:1,next:['workbench','obs-research','hangar'],theme:'amber'},
+  '/cabin/workbench': {title:'研究联络',icon:4,next:['archive','obs-research','cabin'],theme:'amber'},
+  '/radio': {title:'通讯室',icon:8,next:['friends','oracle'],theme:'signal'},
+  '/friends': {title:'呼叫频道',icon:3,next:['radio','galaxy'],theme:'signal'},
+  '/memories': {title:'相册联络',icon:6,next:['collection','cabin'],theme:'amber'},
+  '/oracle': {title:'航行休息站',icon:1,next:['cabin','memories','station'],theme:'amber'},
+};
+const signal = signals[route];
+const targets = signal?.next.map(id=>registry.find(n=>n.id===id)).filter(n=>n!==undefined) ?? [];
+---
+{signal && targets.length > 0 && <nav class="ns-station" data-ns-theme={signal.theme} aria-label={signal.title}>
+  <div class="ns-station-id"><img src={base+'media/night-shift/lab/prop-'+signal.icon+'.png'} alt="" width="40" height="40" loading="lazy"><span>{signal.title}</span></div>
+  <div class="ns-station-links">{targets.map(n=><a class="ns-control" href={base+n.href.replace(/^\//,'')}><img src={n.icon} alt="" width="21" height="21" loading="lazy">{n.name}<span aria-hidden="true">↗</span></a>)}</div>
+</nav>}

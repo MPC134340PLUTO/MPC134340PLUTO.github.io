@@ -1,0 +1,5 @@
+---
+interface Props { state?: 'ready'|'busy'|'warning'|'offline'; }
+const {state='ready'}=Astro.props;
+---
+<span class:list={['pu92b-status',`pu92b-${state}`]}><span aria-hidden="true" class="pu92b-status-led"></span><slot/></span>

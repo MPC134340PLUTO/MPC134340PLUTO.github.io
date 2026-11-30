@@ -2,12 +2,29 @@
 import Layout from './Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import LivingStation from '../components/LivingStation.astro';
+import SignalStrip from '../components/night-shift/SignalStrip.astro';
 import '../styles/global.css';
 import { getPageBackground } from '../data/pageBackgrounds';
 import galaxy from '../data/galaxy-v02.json';
 import { normalizePath } from '../data/navigation';
 const backdrop = ['/galaxy', '/explore'].includes(normalizePath(Astro.url.pathname)) ? null : getPageBackground(Astro.url.pathname);
-const visitNode = galaxy.nodes.find(node => normalizePath(node.href) === normalizePath(Astro.url.pathname));
+const currentPath = normalizePath(Astro.url.pathname);
+const livingPanels: Record<string, string> = {
+  '/hangar':'service',
+  '/hangar/voyage':'training',
+  '/observatory':'lab',
+  '/observatory/explore':'field',
+  '/observatory/research':'geology',
+  '/cabin':'display',
+};
+const livingPanel = livingPanels[currentPath];
+// RC2: exact nodes take precedence; RC1 observatory workspaces count as their parent.
+const observatoryWorkspaces = new Set(['/observatory/sky', '/observatory/lab', '/observatory/explore', '/observatory/research', '/observatory/credits']);
+const visitNode = galaxy.nodes.find(node => normalizePath(node.href) === currentPath)
+  ?? (observatoryWorkspaces.has(currentPath)
+    ? galaxy.nodes.find(node => normalizePath(node.href) === '/observatory')
+    : undefined);
 const { title = 'Pixel Universe', description = 'A little corner of the cosmos.' } = Astro.props;
 ---
 <Layout title={title} description={description}>
@@ -15,6 +32,8 @@ const { title = 'Pixel Universe', description = 'A little corner of the cosmos.'
     <SiteHeader />
     <main id="main-content" class:list={{'has-page-backdrop': Boolean(backdrop)}} style={backdrop ? `--page-image:url('${backdrop.src}');--page-position:${backdrop.position};--page-strength:${backdrop.strength}` : undefined}>
       <slot />
+      {livingPanel && <LivingStation panel={livingPanel} />}
+      <SignalStrip pathname={Astro.url.pathname} />
     </main>
     <SiteFooter />
   </div>

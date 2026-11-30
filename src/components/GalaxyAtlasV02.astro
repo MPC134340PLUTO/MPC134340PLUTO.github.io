@@ -1,8 +1,8 @@
 ---
 import layout from '../data/galaxy-v02.json';
-import { destinations, activities } from '../data/navigation';
-const byHref = new Map([...destinations, ...activities].map(item => [item.href, item]));
-const config = { ...layout, nodes: layout.nodes.map(node => { const item = byHref.get(node.href); return item ? { ...node, name: item.name, nameEn: item.en } : node; }) };
+import { registry } from '../data/navigation-v091';
+const byHref = new Map(registry.map(item => [item.href, item]));
+const config = { ...layout, nodes: layout.nodes.map(node => { const item = byHref.get(node.href); return item ? { ...node, name: item.name, nameEn: item.en, navIcon: item.icon } : node; }) };
 import '../styles/galaxy-v02.css';
 const { start = 'map' } = Astro.props;
 ---

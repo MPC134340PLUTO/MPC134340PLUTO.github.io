@@ -1,0 +1,111 @@
+---
+import { wings } from '../../scripts/memory-vault/wings.js';
+import { scenes, memoryTypes, interestTypes, references, publicRecords } from '../../scripts/memory-vault/catalog.js';
+const { initial = 'archive' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const collection = base + '/memories/collection/';
+const museum = base + '/memories/';
+const assets = base + '/media/memory-vault-v03/';
+const publicWings = wings.filter(wing => wing.id !== 'arcade');
+const areas = [['archive','记忆档案'],['interests','兴趣收藏'],['curate','历史数据备份']];
+---
+<link rel="stylesheet" href={assets+'museum.css'}/>
+<link rel="stylesheet" href={assets+'wings.css'}/>
+<section class="mv2" data-memory-vault data-archive-only data-initial={initial} data-assets={assets}>
+  <header class="mv2-header">
+    <div><p class="mv2-caption"><span class="mv2-live"></span> MPC / MEMORY VAULT <span class="mv2-separator">/</span> THE LIVING MUSEUM</p><h1>私人记忆 <span>历史档案</span></h1><p>保留私人记忆、兴趣收藏及历史备份。</p></div>
+    <div class="mv2-header-actions"><a href={base+'/memories/gallery/'}>星海影廊 ↗</a><button type="button" data-action="guide">展馆导览</button><button type="button" data-action="sound" aria-pressed="false">音效关</button><a href={initial === 'archive' ? museum : collection}>{initial === 'archive' ? '返回记忆星球' : '进入私人档案'} ↗</a></div>
+  </header>
+  <nav class="mv2-nav" aria-label="展馆分区">{areas.map(([id, label], i) => <button type="button" data-view={id}><span>{String(i + 1).padStart(2,'0')}</span>{label}</button>)}</nav>
+  <section class="mv3-atrium" data-panel="hall">
+    <div class="mv3-atrium-title"><p class="mv2-caption">ATRIUM / 参观路线</p><h2>中央大厅</h2><p data-atrium-status></p></div>
+    <div class="mv3-wingmap">{publicWings.map(wing=><button type="button" data-view={wing.id}><img src={assets+wing.art+'.png'} alt=""/><strong>{wing.name}</strong><span>{wing.motif}</span></button>)}</div>
+    <div class="mv2-actions"><button type="button" data-action="guide">参观指南</button><button type="button" data-action="journal">探索图鉴</button><button type="button" data-action="atrium-quest">追踪失落信号</button></div>
+  </section>
+  <div class="mv2-layout" data-layout hidden>
+    <section class="mv2-scene" aria-label="可探索的博物馆场景">
+      <header><div><span class="mv2-live"></span> <span data-location>收藏大厅</span></div><span data-scene-progress>1 / 6</span></header>
+      <div class="mv2-room" data-room>
+        <div class="mv2-window" aria-hidden="true"><img data-layer="0" src={assets+'scene-neon.webp'} alt="" fetchpriority="high"/><img data-layer="1" alt=""/><i></i></div>
+        <div class="mv3-stage-decoration" data-stage-decoration aria-hidden="true"></div>
+        <div class="mv2-lamp" aria-hidden="true"></div><div class="mv2-sill" aria-hidden="true"></div>
+        <div class="mv2-sign"><small>OBSERVATION WINDOW</small><strong data-scene-name>{scenes[0][1]}</strong></div>
+        <div class="mv2-pins" data-hotspots aria-label="场景展品"></div>
+        <p class="mv2-coordinates" data-coordinates>{scenes[0][2]}</p>
+      </div>
+      <div class="mv2-monitor"><div><small>窗景通道</small><strong data-window-state>自动轮换</strong></div><div class="mv2-actions"><button data-action="prev-scene" aria-label="上一窗景">‹</button><button data-action="next-scene" aria-label="下一窗景">›</button><button data-action="auto" aria-pressed="true">暂停</button><button data-action="lock" aria-pressed="false">锁定</button></div></div>
+      <div class="mv3-scene-extras" data-scene-extras></div>
+      <div class="mv3-layout-tools" data-layout-tools hidden>
+        <label><input type="checkbox" data-grid/> 5% 网格</label>
+        <div class="mv2-actions"><button data-action="nudge" data-value="-5:0" aria-label="向左">←</button><button data-action="nudge" data-value="0:-5" aria-label="向上">↑</button><button data-action="nudge" data-value="0:5" aria-label="向下">↓</button><button data-action="nudge" data-value="5:0" aria-label="向右">→</button><button data-action="layout-scale">缩放</button><button data-action="layout-spin">旋转展位</button><button data-action="layout-flip">镜像</button><button data-action="layout-layer">切换层级</button><button data-action="layout-undo">撤销</button></div>
+        <label>将当前物件移入<select data-relocate>{publicWings.map(w=> <option value={w.id}>{w.name}</option>)}</select></label><button data-action="layout-move">确认移动</button>
+      </div>
+    </section>
+    <aside class="mv2-inspector" data-inspector aria-label="展品检视">
+      <header><span>展品检视</span><button type="button" data-action="fold" aria-expanded="true">收起</button></header>
+      <div data-inspection></div>
+    </aside>
+  </div>
+  <button class="mv2-show-inspector" type="button" data-action="fold" hidden>展开当前展品</button>
+  <section class="mv2-dock" data-dock aria-label="展馆探索">
+    <div><p class="mv2-caption">THE LOST SIGNAL</p><h2>失落信号</h2><p data-quest></p></div>
+    <div><div class="mv2-steps" aria-label="任务进度" data-steps></div><div class="mv2-actions"><button type="button" data-action="quest-next">前往展品</button><button type="button" data-action="journal">探索图鉴</button></div></div>
+  </section>
+  <p class="mv2-status" data-status role="status" aria-live="polite"></p>
+  <section class="mv2-panel" data-panel="archive" hidden>
+    <header class="mv2-panel-head"><div><p class="mv2-caption">PRIVATE ARCHIVE</p><h2>私人记忆档案</h2><p>文字和照片保存在当前浏览器。备份可带走原始照片。</p></div><button type="button" data-action="new-memory">新建记忆胶囊</button></header>
+    <div class="mv2-actions" aria-label="档案浏览方式"><button type="button" data-mode="cabinet">展柜</button><button type="button" data-mode="timeline">时间轴</button><button type="button" data-mode="album">照片墙</button><button type="button" data-mode="search">档案检索</button></div>
+    <div class="mv2-filters" data-filters hidden>
+      <label>关键词<input data-field="q" type="search" placeholder="标题、正文或标签"/></label>
+      <label>类别<select data-field="category"><option value="">全部</option>{memoryTypes.map(t=><option>{t}</option>)}</select></label>
+      <label>标签<input data-field="tag" type="search" placeholder="完整标签"/></label>
+      <label>起始日期<input data-field="from" type="date"/></label><label>结束日期<input data-field="to" type="date"/></label>
+      <label>排序<select data-field="sort"><option value="desc">日期最新</option><option value="asc">日期最早</option><option value="title">按标题</option></select></label>
+      <label class="mv2-check"><input data-field="favorite" type="checkbox"/> 只看收藏</label>
+    </div>
+    <div data-records class="mv2-records"></div>
+  </section>
+  <section class="mv2-panel" data-panel="interests" hidden>
+    <header class="mv2-panel-head"><div><p class="mv2-caption">CULTURE ARCHIVE</p><h2>兴趣收藏</h2><p>馆方链接公开可访问。你的收藏与作品感想保存在当前浏览器。</p></div><button type="button" data-action="new-interest">新增私人收藏</button></header>
+    <div class="mv2-reference">{references.map(r=><article><h3>{r.name}</h3><p>{r.text}</p><a href={r.url} target="_blank" rel="noopener noreferrer">官方资料 ↗</a></article>)}</div>
+    {publicRecords.length > 0 && <section><h3>馆方公开收藏</h3>{publicRecords.map((r)=><p>{r.title}</p>)}</section>}
+    <h3>我的收藏</h3>
+    <div class="mv2-filters"><label>关键词<input data-interest-filter="q" type="search" placeholder="标题、感想或标签"/></label><label>类别<select data-interest-filter="category"><option value="">全部</option>{interestTypes.map(t=><option>{t}</option>)}</select></label><label class="mv2-check"><input data-interest-filter="favorite" type="checkbox"/> 只看收藏</label></div>
+    <div data-interests class="mv2-records"></div>
+  </section>
+  <section class="mv2-panel" data-panel="curate" hidden>
+    <header class="mv2-panel-head"><div><p class="mv2-caption">CURATOR STUDIO</p><h2>历史数据备份</h2><p>旧展馆及失落信号已退役；旧收藏、布局与探索数据仍可备份。</p></div><button data-action="preview-layout">预览大厅</button></header>
+    <div class="mv2-filters">
+      <label>灯光<select data-preference="light"><option value="dim">夜航</option><option value="cyan">青蓝全息</option><option value="amber">暖金收藏</option><option value="violet">紫色霓虹</option></select></label>
+      <label>展柜<select data-preference="case"><option value="steel">铆接钢材</option><option value="glass">光学玻璃</option><option value="dark">深色珐琅</option></select></label>
+      <label>装饰<select data-preference="decor"><option value="grid">航空刻线</option><option value="warm">照明灯串</option><option value="quiet">低照明</option></select></label>
+      <label>场景<select data-preference="scene">{scenes.map((s,i) => <option value={i}>{s[1]}</option>)}</select></label>
+      <label>动效<select data-preference="motion"><option value="system">跟随系统</option><option value="low">减少动效</option></select></label>
+    </div>
+    <form class="mv2-actions mv2-preset" data-preset-form><label>布置名称<input name="name" maxlength="40" required/></label><button>保存当前布置</button><button type="button" data-action="reset-layout">恢复默认布置</button></form>
+    <div data-presets class="mv2-actions"></div>
+    <div data-order class="mv2-order" aria-label="展品顺序"></div>
+    <div class="mv2-backup"><h3>私人数据备份</h3><p>包含照片、展馆布置、探索进度、记忆和兴趣。导入会按 ID 合并记录并应用备份布置。</p><div class="mv2-actions"><button data-action="export">导出完整备份</button><label hidden data-pu-upload-closed class="mv2-upload">选择备份导入<input disabled data-pu-upload-closed  data-import type="file" accept=".json,application/json" /></label></div></div>
+  </section>
+  <section class="mv2-panel" data-panel="secret" hidden>
+    <header class="mv2-panel-head"><div><p class="mv2-caption">SIGNAL VAULT</p><h2>地下信号展馆</h2><p>藏品里的坐标署名来自一名未公开名字的观测员。</p></div><button data-action="claim">登记隐藏展品</button></header>
+    <div class="mv2-secret"><img src={assets+'cargo3.png'} alt="" loading="lazy"/><div><h3>失落信号 · 记录体</h3><p data-secret-status></p></div></div>
+  </section>
+  <footer class="mv2-footer"><span>私人档案在当前浏览器保存</span><button type="button" data-action="journal">探索图鉴</button><button type="button" data-action="map">展馆地图</button></footer>
+  <dialog class="mv2-dialog" data-dialog aria-labelledby="mv2-dialog-title"><div class="mv2-dialog-head"><h2 id="mv2-dialog-title" data-dialog-title></h2><button data-action="close" aria-label="关闭窗口">×</button></div><div data-dialog-body></div></dialog>
+  <template data-template="memory"><form class="mv2-form" data-record-form="memories">
+    <label>标题<input name="title" required maxlength="100"/></label><label>真实日期<input name="date" type="date"/></label><label>类别<select name="category">{memoryTypes.map(t=><option>{t}</option>)}</select></label><label>标签<input name="tags" maxlength="200" placeholder="用逗号分隔"/></label><label class="mv2-span">记忆正文<textarea name="body" maxlength="10000" rows="5"></textarea></label><label hidden data-pu-upload-closed class="mv2-span">私人照片（可选，最多 5 MB）<input disabled data-pu-upload-closed  name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif" /></label><label class="mv2-check" data-remove-photo hidden><input name="removePhoto" type="checkbox"/> 移除原照片</label><div class="mv2-actions mv2-span"><button>保存记忆</button><button type="button" data-action="close">取消</button></div><p data-form-error role="alert" class="mv2-span"></p>
+  </form></template>
+  <template data-template="interest"><form class="mv2-form" data-record-form="interests">
+    <label>作品名称<input name="title" required maxlength="100"/></label><label>类别<select name="category">{interestTypes.map(t=><option>{t}</option>)}</select></label><label>出处或官方链接<input name="url" type="url" maxlength="1000"/></label><label>观看、游玩或阅读进度<input name="progress" maxlength="100"/></label><label>平台或媒介<input name="platform" maxlength="80"/></label><label>评分（1–10）<input name="rating" type="number" min="1" max="10"/></label><label>纪念日<input name="milestone" type="date"/></label><label class="mv2-check"><input type="checkbox" name="collected"/> 已纳入实体或数字收藏</label><label class="mv2-span">标签<input name="tags" maxlength="200" placeholder="用逗号分隔"/></label><label class="mv2-span">个人感想<textarea name="body" maxlength="10000" rows="5"></textarea></label><div class="mv2-actions mv2-span"><button>保存私人收藏</button><button type="button" data-action="close">取消</button></div><p data-form-error role="alert" class="mv2-span"></p>
+  </form></template>
+  <noscript>启用 JavaScript 后可探索展馆和访问本地私人档案。</noscript>
+</section>
+<style is:global>
+[data-archive-only] [data-panel="hall"],[data-archive-only] [data-layout],[data-archive-only] [data-dock],[data-archive-only] [data-panel="secret"],[data-archive-only] .mv2-show-inspector,[data-archive-only] [data-action="guide"],[data-archive-only] [data-action="sound"],[data-archive-only] [data-action="journal"],[data-archive-only] [data-action="map"],[data-archive-only] [data-panel="curate"] .mv2-filters,[data-archive-only] [data-preset-form],[data-archive-only] [data-presets],[data-archive-only] [data-order],[data-archive-only] [data-action="preview-layout"]{display:none!important}
+</style>
+<script>
+  import { mountMuseum } from '../../scripts/memory-vault/museum.js';
+  document.querySelectorAll('[data-memory-vault]').forEach(mountMuseum);
+</script>
+

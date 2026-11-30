@@ -1,0 +1,13 @@
+Observatory V0.3 — new asset credits / changes
+
+Cockpit: Artwork by Viachaslau Vaitsenok/VoyPix (https://www.artstation.com/voypix), CC BY 4.0, unchanged original PNG (displayed with CSS sizing/cropping). https://opengameart.org/content/lo-fi-girl-goes-on-a-space-journey
+Dome: Observatory Tileset by Sevarihk, CC BY 4.0; cropped and displayed with CSS. https://opengameart.org/content/observatory-tileset
+Knob: KARSIORI STUDIO, FREE Pixel Art Buttons & Knobs Pack, CC0, cropped from transparent sprite sheet. https://karsiori.itch.io/free-pixel-art-buttons-knobs-pack
+Gear: knekko (Christian Scholz), Cogwheels and Gears, CC0, selected one original sprite. https://opengameart.org/content/cogwheels-and-gears
+Control-station: Sci-Fi Labs Tileset, commissioned from aimen23b, distributed by Foozle, CC0; crop of decor tile, combined with original program-drawn housing. https://foozlecc.itch.io/sci-fi-lab-tileset-decor-traps
+Pillars of Creation, NIRCam: NASA, ESA, CSA, STScI; Image processing: Joseph DePasquale (STScI), Anton M. Koekemoer (STScI), Alyssa Pagan (STScI). Recovered from user-supplied STScI-01GGF8H15VZ09MET9HFBRQX4S3.png, resized/encoded JPEG, thumbnail generated. https://science.nasa.gov/asset/webb/pillars-of-creation-nircam-image/
+Tube, mount, 7 classification symbols and 41 illustrative thumbnails: original programmatic drawing; these are fictional / conceptual visualizations, not observations or scientifically scaled imagery.
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+Existing art and four NASA animations: see /media/observatory-v02/credits.txt, /media/hangar-v02/credits.txt, /media/pu-controls-v022/credits.txt and earlier docs.
+Other assets in Downds.rar were not distributed in this patch. No commercial game textures or generative AI art used.

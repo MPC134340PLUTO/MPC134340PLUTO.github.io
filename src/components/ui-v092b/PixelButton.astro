@@ -1,0 +1,7 @@
+---
+import PixelIcon from './PixelIcon.astro';
+import labels from '../../../public/media/ui-v092b/icons.json';
+interface Props { icon?: keyof typeof labels; variant?: 'primary'|'secondary'|'danger'; type?: 'button'|'submit'|'reset'; disabled?: boolean; id?: string; }
+const {icon,variant='secondary',type='button',disabled=false,id}=Astro.props;
+---
+<button class:list={['pu92b-button',`pu92b-${variant}`]} {type} {disabled} {id}>{icon&&<PixelIcon name={icon}/>}<slot/></button>

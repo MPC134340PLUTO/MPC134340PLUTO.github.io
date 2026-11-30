@@ -275,7 +275,7 @@ button {
       rgba(7, 13, 29, 0.15) 0%,
       rgba(7, 13, 29, 0.75) 100%
     ),
-    url('/media/images/backgrounds/scenes/Scene-1.jpg');
+    url('/media/images/backgrounds/scenes/Scene-1.webp');
 
   background-size: cover;
   background-position: center;

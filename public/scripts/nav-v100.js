@@ -1,0 +1,17 @@
+(()=>{'use strict';const root=document.querySelector('[data-pu91].pu100');if(!root||root.dataset.pu100Ready)return;root.dataset.pu100Ready='1';const nav=root.querySelector('[data-pu100-nav]'),groups=[...nav.querySelectorAll('[data-pu100-group]')],mobile=nav.querySelector('[data-pu100-mobile]'),panel=nav.querySelector('.pu100-groups'),small=matchMedia('(max-width:1100px)');
+const closeGroups=(except=null)=>groups.forEach(g=>{if(g!==except)g.open=false});
+function setMobile(open){panel.classList.toggle('is-open',open);mobile.setAttribute('aria-expanded',String(open));if(!open)closeGroups()}
+mobile.addEventListener('click',()=>setMobile(!panel.classList.contains('is-open')));
+groups.forEach(g=>g.querySelector('summary').addEventListener('click',()=>{if(!g.open)closeGroups(g)}));
+document.addEventListener('click',e=>{if(!nav.contains(e.target)){closeGroups();if(small.matches)setMobile(false)}});
+root.addEventListener('keydown',e=>{if(e.key!=='Escape'||root.querySelector('dialog[open]'))return;const g=groups.find(x=>x.open);if(g){g.open=false;g.querySelector('summary').focus();e.preventDefault();e.stopPropagation()}else if(small.matches&&panel.classList.contains('is-open')){setMobile(false);mobile.focus();e.preventDefault();e.stopPropagation()}});
+small.addEventListener('change',()=>setMobile(false));window.addEventListener('pageshow',()=>setMobile(false));
+// Keep latest home scripts and layout intact. Deduplicate by actual same-origin URL,
+// not text, and repair the legacy script's non-galaxy = cabin label bug.
+const actions=document.querySelector('#mpc-home .copy .actions');if(!actions)return;
+let config;try{config=JSON.parse(root.querySelector('[data-pu91-config]').textContent)}catch{config={registry:[]}};
+const norm=p=>p.replace(/\/+$/,'')||'/';const byPath=new Map((config.registry||[]).map(d=>[norm(d.href),d]));
+const labels={'/galaxy':'开始探索','/cabin':'进入个人舱','/cabin/studio':'进入轨道工程舱','/radio':'宇宙电台','/oracle':'星尘信标','/memories':'记忆星球','/friends':'星际友邻','/explore':'全部目的地','/archive':'知识档案','/hangar':'星际机库','/observatory':'深空观测','/cabin/workbench':'个人工作台','/solar-system':'太阳系'};
+function reconcile(){const seen=new Set();for(const a of actions.querySelectorAll('a[href]')){let u;try{u=new URL(a.getAttribute('href'),location.href)}catch{continue}if(u.origin!==location.origin||!/^https?:$/.test(u.protocol))continue;const path=norm(u.pathname),key=path+u.search+u.hash;if(seen.has(key)){a.remove();continue}seen.add(key);const d=byPath.get(path),label=labels[path]||d?.name;if(!label)continue;const wrong=a.textContent.trim().includes('进入个人舱')&&path!=='/cabin';const primary=path==='/galaxy'||path==='/cabin';if(!wrong&&!primary)continue;const child=[...a.children].find(n=>n.tagName==='SPAN'&&/进入个人舱|开始探索/.test(n.textContent));if(child){if(child.textContent!==label)child.textContent=label;}else{const textNode=[...a.childNodes].find(n=>n.nodeType===3&&/进入个人舱|开始探索/.test(n.textContent));if(textNode&&textNode.textContent.trim()!==label)textNode.textContent=label+' ';}if(wrong&&d)a.dataset.id=d.id;if(wrong&&a.hasAttribute('aria-label'))a.setAttribute('aria-label',label);if(wrong&&a.hasAttribute('title'))a.title=label;}}
+let queued=false;const observer=new MutationObserver(()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;reconcile()})});observer.observe(actions,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['href']});reconcile();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',reconcile,{once:true});
+})();

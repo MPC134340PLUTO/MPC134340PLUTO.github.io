@@ -1,0 +1,494 @@
+[
+  {
+    "id": "m01",
+    "name": "Adrift Among Infinite Stars",
+    "author": "Scott Buckley",
+    "license": "CC BY 4.0",
+    "source": "https://www.scottbuckley.com.au/library/adrift-among-infinite-stars/",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "file": "m01.mp3",
+    "channels": [
+      "origins",
+      "deep"
+    ],
+    "duration": 405.25,
+    "original": "sb_adriftamonginfinitestars.mp3",
+    "original_bytes": 16211863,
+    "bytes": 4052988,
+    "original_sha256": "e26744726c5677f915d91e7d0784767a293f76ecd2ad7d4db3118c076aa12a28",
+    "sha256": "9c13aad5f7eb32e37229ef258c2c68cf65ee5e4662b27aee4e5adbebdb4bb82f",
+    "modification": "MP3 transcode; 32 kHz; 80k; stereo"
+  },
+  {
+    "id": "m02",
+    "name": "Cobalt",
+    "author": "Scott Buckley",
+    "license": "CC BY 4.0",
+    "source": "https://www.scottbuckley.com.au/library/cobalt/",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "file": "m02.mp3",
+    "channels": [
+      "study"
+    ],
+    "duration": 231.52,
+    "original": "sb_cobalt.mp3",
+    "original_bytes": 9262162,
+    "bytes": 2315607,
+    "original_sha256": "5834a502f3a35407969b81e7e0291a03c808b4464f5b747ca7fb3dc2c0f8c8b4",
+    "sha256": "564d1cdb2acaad2af277781660bc9e956178677019421808256b758bddf24bd5",
+    "modification": "MP3 transcode; 32 kHz; 80k; stereo"
+  },
+  {
+    "id": "m03",
+    "name": "Sleep",
+    "author": "Scott Buckley",
+    "license": "CC BY 4.0",
+    "source": "https://www.scottbuckley.com.au/library/sleep/",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "file": "m03.mp3",
+    "channels": [
+      "home"
+    ],
+    "duration": 184.32,
+    "original": "Sleep.mp3",
+    "original_bytes": 7374013,
+    "bytes": 1843646,
+    "original_sha256": "575bd0de1a5299f65d8a96b64192464d33c2b583d51d8638e488cbe32134d956",
+    "sha256": "91c30b3f4183f74fc5f87c7eebd212354e96b9bf34ea0c6db98085089544ce64",
+    "modification": "MP3 transcode; 32 kHz; 80k; stereo"
+  },
+  {
+    "id": "m04",
+    "name": "Moonlight",
+    "author": "Scott Buckley",
+    "license": "CC BY 4.0",
+    "source": "https://www.scottbuckley.com.au/library/moonlight/",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "file": "m04.mp3",
+    "channels": [
+      "deep",
+      "memory"
+    ],
+    "duration": 254.38,
+    "original": "Moonlight.mp3",
+    "original_bytes": 10177523,
+    "bytes": 2544210,
+    "original_sha256": "7feb8c703983dbdfc97018f004cfebad8f03b86f2382c58c0ad24e375d4c17f5",
+    "sha256": "afe5d0be687b39baa9382adfa1d684f97b816152e71c9a8360a20c04aab9514a",
+    "modification": "MP3 transcode; 32 kHz; 80k; stereo"
+  },
+  {
+    "id": "m05",
+    "name": "Meanwhile",
+    "author": "Scott Buckley",
+    "license": "CC BY 4.0",
+    "source": "https://www.scottbuckley.com.au/library/meanwhile/",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "file": "m05.mp3",
+    "channels": [
+      "memory"
+    ],
+    "duration": 325.87,
+    "original": "Meanwhile.mp3",
+    "original_bytes": 13036146,
+    "bytes": 3259170,
+    "original_sha256": "39fd49bfb138bcee806fb99d8f2c9b7bf89fc72bb7b730125ef20f0c6b2635b7",
+    "sha256": "6155259f192313581be1c4adc60f9a6e08bda06e5ec7dceaf4b83bd912b9cbd2",
+    "modification": "MP3 transcode; 32 kHz; 80k; stereo"
+  },
+  {
+    "id": "m06",
+    "name": "The Long Dark",
+    "author": "Scott Buckley",
+    "license": "CC BY 4.0",
+    "source": "https://www.scottbuckley.com.au/library/the-long-dark/",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "file": "m06.mp3",
+    "channels": [
+      "story"
+    ],
+    "duration": 439.85,
+    "original": "TheLongDark.mp3",
+    "original_bytes": 17595203,
+    "bytes": 4398934,
+    "original_sha256": "fa5bfe904dd4902b9eb66d8df518a91adde41fb6d1687aefb5af1a2de7da28da",
+    "sha256": "31451dec547bf0f5213cb1ed15f4a7118e5c427f421dab5706b7c94c13e12064",
+    "modification": "MP3 transcode; 32 kHz; 80k; stereo"
+  },
+  {
+    "id": "m07",
+    "name": "Hiraeth",
+    "author": "Scott Buckley",
+    "license": "CC BY 4.0",
+    "source": "https://www.scottbuckley.com.au/library/hiraeth/",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "file": "m07.mp3",
+    "channels": [
+      "story",
+      "home"
+    ],
+    "duration": 346.25,
+    "original": "sb_hiraeth.mp3",
+    "original_bytes": 13851302,
+    "bytes": 3462928,
+    "original_sha256": "f790c7d53b8d802981ff7cdd8c59e22cdfe103ea66aba296c6cf1a65fe7fcf01",
+    "sha256": "cb83be90cf0c7c0c1d864e0a8a0e68bdcf058ceb53097f05e73114b4dfe43e81",
+    "modification": "MP3 transcode; 32 kHz; 80k; stereo"
+  },
+  {
+    "id": "m08",
+    "name": "A Kind Of Hope",
+    "author": "Scott Buckley",
+    "license": "CC BY 4.0",
+    "source": "https://www.scottbuckley.com.au/library/a-kind-of-hope/",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "file": "m08.mp3",
+    "channels": [
+      "story"
+    ],
+    "duration": 342.65,
+    "original": "AKindOfHope.mp3",
+    "original_bytes": 13708261,
+    "bytes": 3426935,
+    "original_sha256": "d0dc554c0db9ea208b4f59e4f0c1b4446aa7ef622c7bfeffca278130a46c51f1",
+    "sha256": "d1e2b91246b18135e3d76ead7e6027dd44caa4964ba5a69c25f0c7b069eef051",
+    "modification": "MP3 transcode; 32 kHz; 80k; stereo"
+  },
+  {
+    "id": "m09",
+    "name": "At The End Of All Things",
+    "author": "Scott Buckley",
+    "license": "CC BY 4.0",
+    "source": "https://www.scottbuckley.com.au/library/at-the-end-of-all-things/",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "file": "m09.mp3",
+    "channels": [
+      "story"
+    ],
+    "duration": 317.05,
+    "original": "AtTheEndOfAllThings.mp3",
+    "original_bytes": 12683236,
+    "bytes": 3170985,
+    "original_sha256": "57028e3de133aa9beba2f9540ffea3bb7822cbdb8f899de16b6b44389879ba91",
+    "sha256": "a4c7420203fc535ac8969a52b065c60f150c43e26b871733ddf7a2538358eb93",
+    "modification": "MP3 transcode; 32 kHz; 80k; stereo"
+  },
+  {
+    "id": "m10",
+    "name": "Last and First Light",
+    "author": "Scott Buckley",
+    "license": "CC BY 4.0",
+    "source": "https://www.scottbuckley.com.au/library/last-and-first-light/",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "file": "m10.mp3",
+    "channels": [
+      "origins",
+      "story"
+    ],
+    "duration": 468.86,
+    "original": "sb_LastAndFirstLight.mp3",
+    "original_bytes": 18756175,
+    "bytes": 4689101,
+    "original_sha256": "5137f8f848c4b1d20939bd0061bd5798face73513b7ea44ca33c975427b152c9",
+    "sha256": "24cdc4bc3dba38c5d451a3fe1089571eedad40d05ac65856ad8cbbd08cd2769c",
+    "modification": "MP3 transcode; 32 kHz; 80k; stereo"
+  },
+  {
+    "id": "m11",
+    "name": "Tranquility Base",
+    "author": "Kevin MacLeod",
+    "license": "CC BY 4.0",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100614",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "file": "m11.mp3",
+    "channels": [
+      "deep"
+    ],
+    "duration": 1109.02,
+    "original": "Tranquility%20Base.mp3",
+    "original_bytes": 44362104,
+    "bytes": 6654409,
+    "original_sha256": "9cdd2f99c4e60ab4a4543d4696a08f4aa6373c4245990a8b543418602e554ab1",
+    "sha256": "298864b88f93a788925f2f92449b6771d2312a67ea5c2fe61d8fcc33a11f4664",
+    "modification": "MP3 transcode; 32 kHz; 48k; mono"
+  },
+  {
+    "id": "m12",
+    "name": "Jellyfish in Space",
+    "author": "Kevin MacLeod",
+    "license": "CC BY 4.0",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500030",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "file": "m12.mp3",
+    "channels": [
+      "origins",
+      "travel"
+    ],
+    "duration": 391.32,
+    "original": "Jellyfish%20in%20Space.mp3",
+    "original_bytes": 12522647,
+    "bytes": 3913659,
+    "original_sha256": "869dc137f5918da77944728d99d84b2597aeaafa25be5b45a7fd941c3e4b911c",
+    "sha256": "a8e1f83a1b411788ad520c703d2ecf3fc28a3b26259da4a899726a2ec6abc929",
+    "modification": "MP3 transcode; 32 kHz; 80k; stereo"
+  },
+  {
+    "id": "m14",
+    "name": "Floating Cities",
+    "author": "Kevin MacLeod",
+    "license": "CC BY 4.0",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600018",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "file": "m14.mp3",
+    "channels": [
+      "travel",
+      "story"
+    ],
+    "duration": 184.1,
+    "original": "Floating%20Cities.mp3",
+    "original_bytes": 5892113,
+    "bytes": 1841496,
+    "original_sha256": "e7365652410d1fbc8a14d87537855d625c1a5fa8b7de8c626f47c13256ef2ddd",
+    "sha256": "f59bfdc34049327292ae5af0c70d62374006df84a82824c49913a969423be278",
+    "modification": "MP3 transcode; 32 kHz; 80k; stereo"
+  },
+  {
+    "id": "m16",
+    "name": "Clean Soul",
+    "author": "Kevin MacLeod",
+    "license": "CC BY 4.0",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300033",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "file": "m16.mp3",
+    "channels": [
+      "study",
+      "home"
+    ],
+    "duration": 306.79,
+    "original": "Clean%20Soul.mp3",
+    "original_bytes": 12271405,
+    "bytes": 3068371,
+    "original_sha256": "458868c225cf8f6dbaf17300aa2e0839386991be8581d0218554699297d7581c",
+    "sha256": "19553b12370dbc1d34f60bb031641fbaf758d061507e59e43e0b2e9c72852dee",
+    "modification": "MP3 transcode; 32 kHz; 80k; stereo"
+  },
+  {
+    "id": "m18",
+    "name": "Concentration",
+    "author": "Kevin MacLeod",
+    "license": "CC BY 4.0",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700022",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "file": "m18.mp3",
+    "channels": [
+      "study"
+    ],
+    "duration": 1792.91,
+    "original": "Concentration.mp3",
+    "original_bytes": 57373808,
+    "bytes": 10757758,
+    "original_sha256": "cf0bf5d2fb3dbaf6dd2e8db07fff3b31eee9d3d1d121f99f68c01209ef03e4b5",
+    "sha256": "4fa71f9383f77f2c46300f7b9c85e3f25a14cebbf28746cfd854536d507b4a54",
+    "modification": "MP3 transcode; 32 kHz; 48k; mono"
+  },
+  {
+    "id": "m19",
+    "name": "Calm Ambient 1 (Synthwave 4k)",
+    "author": "The Cynic Project / cynicmusic",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/calm-ambient-1-synthwave-4k",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "m19.mp3",
+    "channels": [
+      "travel",
+      "deep"
+    ],
+    "duration": 157.93,
+    "original": "001_Synthwave_4k.mp3",
+    "original_bytes": 6322668,
+    "bytes": 1579807,
+    "original_sha256": "56b31f997020da1abd4092f5e82457592323717a23e4d560c5f8135d26c3b8be",
+    "sha256": "bbfa423aa54496ea633fe89a8118148ac2182211c14b2d07e5928cc791866a0d",
+    "modification": "MP3 transcode; 32 kHz; 80k; stereo"
+  },
+  {
+    "id": "m20",
+    "name": "Calm Ambient 2 (Synthwave 15k)",
+    "author": "The Cynic Project / cynicmusic",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/calm-ambient-2-synthwave-15k",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "m20.mp3",
+    "channels": [
+      "travel",
+      "night"
+    ],
+    "duration": 208.12,
+    "original": "002_Synthwave_15k.mp3",
+    "original_bytes": 8328872,
+    "bytes": 2081648,
+    "original_sha256": "8795429283315a6fd3249ea09a940158960ff7c40643a95fc3f7455f29db275f",
+    "sha256": "896daec3f3ac0f612a15083d8f38cdf93bc60ddcf20d5a1062230f9f01ffaab3",
+    "modification": "MP3 transcode; 32 kHz; 80k; stereo"
+  },
+  {
+    "id": "m21",
+    "name": "Calm Ambient 3 (Lifewave 2k)",
+    "author": "The Cynic Project / cynicmusic",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/calm-ambient-3-lifewave-2k",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "m21.mp3",
+    "channels": [
+      "home",
+      "study"
+    ],
+    "duration": 187.38,
+    "original": "006_lifeWave2k.mp3",
+    "original_bytes": 7500268,
+    "bytes": 1874286,
+    "original_sha256": "f6a796483aee743d72fd9abd44002694246bb3a7977239abbace2a56a0d344ce",
+    "sha256": "a36769a8614890d1b0e1786c579dddf3bba8873be5d34d91e69a0ac5221a6e9f",
+    "modification": "MP3 transcode; 32 kHz; 80k; stereo"
+  },
+  {
+    "id": "m22",
+    "name": "Calm Piano 1 (Vaporware)",
+    "author": "The Cynic Project / cynicmusic",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/calm-piano-1-vaporware",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "m22.mp3",
+    "channels": [
+      "memory",
+      "study",
+      "night"
+    ],
+    "duration": 165.02,
+    "original": "003_Vaporware.mp3",
+    "original_bytes": 6604773,
+    "bytes": 1650722,
+    "original_sha256": "1697fa1b7ed6f3fe1eca4daa4f9d1a2eb3db8fe40a0f3c283529ab47e57b5b38",
+    "sha256": "b7144c65a2ea3b9361e1d3a8d60d0f335a4904e2709963e0b992c993fc414ede",
+    "modification": "MP3 transcode; 32 kHz; 80k; stereo"
+  },
+  {
+    "id": "m23",
+    "name": "Another space background track",
+    "author": "yd",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/another-space-background-track",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "m23.mp3",
+    "channels": [
+      "deep",
+      "origins"
+    ],
+    "duration": 134.5,
+    "original": "ObservingTheStar.ogg",
+    "original_bytes": 786458,
+    "bytes": 1345420,
+    "original_sha256": "d208059cbe7b21154a9b7844d98ac9ad754617a5a321c5e507d203a907abe665",
+    "sha256": "2ee235a8ba6e21f005817d7a0bc7b4829619e5b6551341fa8caa6f366166a07c",
+    "modification": "MP3 transcode; 32 kHz; 80k; stereo"
+  },
+  {
+    "id": "m24",
+    "name": "Spacelife #14",
+    "author": "yd",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/spacelife-14",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "m24.mp3",
+    "channels": [
+      "travel",
+      "deep"
+    ],
+    "duration": 110.34,
+    "original": "spacelifeNo14.ogg",
+    "original_bytes": 634526,
+    "bytes": 1103843,
+    "original_sha256": "64ba0b12ee09c106bca11531010534df282f3474a88fb1923d55b3de469898d4",
+    "sha256": "85e755ea03741c2e39f407353a27c286b1c8442a24e74ae8e5054d92271eb9bb",
+    "modification": "MP3 transcode; 32 kHz; 80k; stereo"
+  },
+  {
+    "id": "m25",
+    "name": "Underwater Ambient Pad",
+    "author": "isaiah658",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/underwater-ambient-pad",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "m25.mp3",
+    "channels": [
+      "environment"
+    ],
+    "duration": 16.74,
+    "original": "Underwater-Ambient-Pad-isaiah658.ogg",
+    "original_bytes": 705155,
+    "bytes": 100755,
+    "original_sha256": "5f40c6b20ac4e7b6944f176ecbfd24c5839257e5c818fecca33d7ddb147a20e7",
+    "sha256": "17817402685ac2192941ccb1d175d6c029582b845e06118ebf95a952aeab5a5c",
+    "modification": "MP3 transcode; 32 kHz; 48k; mono"
+  },
+  {
+    "id": "m26",
+    "name": "Ambient Relaxing Loop",
+    "author": "isaiah658",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/ambient-relaxing-loop",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "m26.mp3",
+    "channels": [
+      "home",
+      "environment"
+    ],
+    "duration": 24.55,
+    "original": "Ambient-Loop-isaiah658.ogg",
+    "original_bytes": 1284993,
+    "bytes": 147626,
+    "original_sha256": "3c328794b77d3f3742a5a8fa36606c3b780d15b0b8f6148b29a78ec6caffcd9e",
+    "sha256": "49fb5f5d06907182b7912ede4f262e5ba590ef3ca8983ae1a62310080a6c2584",
+    "modification": "MP3 transcode; 32 kHz; 48k; mono"
+  },
+  {
+    "id": "exploration",
+    "name": "Exploration Theme",
+    "author": "Cleyton Kauffman",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/exploration-theme",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "exploration.ogg",
+    "channels": [
+      "origins",
+      "study"
+    ],
+    "duration": 134.4,
+    "original": "exploration.ogg",
+    "original_bytes": 5438663,
+    "bytes": 1289213,
+    "original_sha256": "1546f1e6d7f42e380b9f608a41e640f98ed48a96f3df3bc704663f4c824f2e8d",
+    "sha256": "2a1f3e42766a41b9efc622de29a82a58dd6169376099f304268dfcf2c627f853",
+    "modification": "V021 compressed audio; full duration retained"
+  },
+  {
+    "id": "graveyard",
+    "name": "Space Graveyard",
+    "author": "TinyWorlds (Rick Hoppmann)",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/space-graveyard-ambient-track",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "space-graveyard.mp3",
+    "channels": [
+      "deep",
+      "story"
+    ],
+    "duration": 312.76,
+    "original": "space-graveyard.mp3",
+    "original_bytes": 3801309,
+    "bytes": 2502479,
+    "original_sha256": "21af1b4854e6ce4330a0fad51e4b68227b37182be4b4beede70f9906991d2c60",
+    "sha256": "faffdd5fa853164df8a863e7856b1786e15b5c00415da790870485d4a32b78ab",
+    "modification": "V021 compressed audio; full duration retained"
+  }
+]

@@ -1,0 +1,24 @@
+@import url('/media/ui-v092b/components.css');
+/* V092A: local fonts already declared by legacy project. Unique names avoid collisions. */
+@font-face{font-family:"PU92 Pixel CN";src:url('/fonts/fusion-pixel-12px-proportional-zh_hans.otf.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"PU92 Terminal";src:url('/fonts/VT323-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+2190-21FF}
+:root{--pu92-cn:"PU92 User Mono","PU92 Pixel CN","PU Fusion","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--pu92-en:"PU92 User Terminal","PU92 Terminal","PU VT323","PU92 User Mono","PU92 Pixel CN","Courier New",monospace;--pu92-text:#e5edf3;--pu92-muted:#a7bfcb;--pu92-h1:clamp(28px,3.3vw,48px);--pu92-h2:clamp(22px,2.2vw,30px);--pu92-body:16px}
+/* Family only on broad selectors: no forced global geometry, colors or animation. Explicit roles below. */
+body,.site-shell,.site-shell :where(h1,h2,h3,h4,h5,h6,p,span,strong,b,em,i,small,a,button,input,select,option,textarea,label,li,dt,dd,th,td,figcaption,summary,legend,output,dialog,div,section,article,aside,nav,header,footer):not(:is(.katex,.katex *,mjx-container,mjx-container *,[class*="icon-font"],[class*="material-icons"],[class^="fa-"],.fa,.fas,.far,.fab)),body.pu92-observatory :where(h1,h2,h3,h4,h5,h6,p,span,strong,b,em,i,small,a,button,input,select,option,textarea,label,li,dt,dd,th,td,figcaption,summary,legend,output,dialog,div,section,article,aside,nav,header,footer):not(:is(.katex,.katex *,mjx-container,mjx-container *,.aladin-container,.aladin-container *,[class*="icon-font"],[class*="material-icons"],[class^="fa-"],.fa,.fas,.far,.fab)){font-family:var(--pu92-cn)!important;font-synthesis:weight style}
+.site-shell :is([lang="en"],.mono,.kicker,.eyebrow,.section-label,.title-en,.pu91-code,code,pre,kbd,samp),body.pu92-observatory :is([lang="en"],.mono,.kicker,.eyebrow,.section-label,code,pre,kbd,samp){font-family:var(--pu92-en)!important;letter-spacing:.045em}
+.site-shell .page-intro h1{font-size:var(--pu92-h1);font-weight:400;line-height:1.25;letter-spacing:.025em}
+.site-shell .page-intro :is(p,.description){font-size:16px;line-height:1.75}
+.site-shell :is(.page-intro,.page-container) h2{line-height:1.35;letter-spacing:.025em}
+.site-shell .page-intro .eyebrow{font-size:16px;line-height:1.35}
+.site-shell :is(.page-intro,.page-container) :is(h1,h2,h3){text-wrap:balance}
+.site-shell :is(article,.prose,.markdown-body) :is(p,li,dd){line-height:1.8}
+.site-shell :is(pre,code,kbd),body.pu92-observatory :is(pre,code,kbd){font-family:"PU92 User Mono","PU92 Pixel CN", "Courier New",monospace!important;font-variant-ligatures:none}
+body.pu92-observatory :is(button,input,select,textarea){font-family:var(--pu92-cn)!important}
+@media(max-width:600px){:root{--pu92-h1:clamp(26px,7vw,36px);--pu92-body:16px}.site-shell .page-intro :is(p,.description){font-size:16px}}
+/* Reading hierarchy: major content headings, not fixed-size in-game HUD labels. */
+.site-shell .page-container > h1,.site-shell .page-intro h1{font-size:var(--pu92-h1);line-height:1.25}
+.site-shell .page-container > h2,.site-shell .page-container .section-heading h2,.site-shell .page-container article > h2{font-size:var(--pu92-h2);line-height:1.35;font-weight:400}
+.site-shell .page-container article > h3,.site-shell .page-container > h3{font-size:clamp(18px,1.6vw,22px);line-height:1.5;font-weight:400}
+.site-shell :is(.prose,.markdown-body,.article-content) :is(p,li,dd){font-size:var(--pu92-body);line-height:1.85}
+.site-shell .site-footer :is(.footer-links small,.footer-info,.footer-brand p){font-family:var(--pu92-en)!important;font-size:16px;letter-spacing:.035em;line-height:1.35}
+.site-shell .site-footer .rights-note{font-size:14px;line-height:1.75}

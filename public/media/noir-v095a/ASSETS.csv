@@ -1,0 +1,10 @@
+file,source,license,transformation,sha256
+corridor.png,Sideview Sci-Fi - Patreon Collection/Environments/cyberpunk-corridor-files/PNG/layers/back.png,Ansimuz public domain,original sprite,71856cef1e2df899d76f08f0464dc90277345cfd439968acaabee1c786368d62
+dock-scene.png,"Ansimuz layers: wall, floor, city, computer, server, lift, terminal, pod",Ansimuz public domain,original tile composition and color grade,1b6abd23db085942b0c384b3b438d941dbf24499033dd35b6697f8c20cd2d90c
+dock-foreground.png,Ansimuz foreground.png,Ansimuz public domain,mirrored and composed foreground,9e66eb5e2c9490c41b57d9c7aedd9074540cd96516d313c023b14c777881157a
+pattern.png,Tiles (Color)/tile_0013.png,Kenney CC0,panel microtexture,1532f21fe28f5a1512957d8625c753ecdc9d4fa7959b8906864c62953fb4d481
+factory-arm.png,"factory-interior-props.png crop (0, 193, 66, 256)",CC0 per author page,cropped; original user upload,f0659e493082b74c1b80a9715e6457269207ba059987bc9dec42261128a09de7
+factory-console.png,"factory-interior-props.png crop (320, 132, 384, 192)",CC0 per author page,cropped; original user upload,969aa635f6f4c0d535b783b82ad2d3be1bab73dde1e2aa1cd2250f83db36fe34
+factory-cart.png,"factory-interior-props.png crop (272, 205, 304, 255)",CC0 per author page,cropped; original user upload,7666bbf8f633103e1519d798818c9cecc95bd043a58abc0a7203b229f29152d6
+factory-press.png,"factory-interior-props.png crop (140, 229, 181, 320)",CC0 per author page,cropped; original user upload,57805aa96c1a4e110067ed97509802de8a8f5d6dddc8feb1c3e2c6f1b329e51b
+factory-bench.png,"factory-interior-props.png crop (3, 264, 61, 320)",CC0 per author page,cropped; original user upload,5828980c7f93abbc3df25d7e2e1c9378745cc9e4b63f27e1541d8065358d2cec

@@ -1,0 +1,43 @@
+/* Shared, scoped control art. Brianna Cason / CC BY 4.0; original sprite frames recolored. */
+[data-hangar-v02] .hv-tabs button,[data-hangar-v02] .hv-animations button,[data-hangar-v02] .hv-stage-foot button,[data-hangar-v02] .hv-upgrades button,[data-hangar-v02] .hv-paints button,[data-hangar-v02] .hv-launch button,[data-hangar-v02] .hv-backup button,[data-hangar-v02] [data-close-display],.ob-shell button:not([data-target]):not(.ob-map-node),[data-voyage-v02] .hv-missions button,[data-voyage-v02] .hv-flight-actions button,[data-voyage-v02] .hv-direction button{
+ border:10px solid transparent;border-image:url('/media/pu-controls-v022/key.png') 5 7 fill stretch;background:transparent;clip-path:none;min-height:44px;box-shadow:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 5px;transition:filter .12s,transform .08s;color:#e1f3f7;image-rendering:pixelated;
+}
+[data-hangar-v02] button:hover:not(:disabled),.ob-shell button:hover:not(:disabled),[data-voyage-v02] button:hover:not(:disabled){filter:brightness(1.28)}
+[data-hangar-v02] button[aria-pressed=true],.ob-shell button[aria-pressed=true],[data-voyage-v02] button[aria-pressed=true]{filter:brightness(1.35);color:#fff;box-shadow:none}
+[data-hangar-v02] .hv-tabs button[aria-pressed=true],[data-hangar-v02] .hv-animations button[aria-pressed=true],.ob-shell .ob-nav button[aria-pressed=true],.ob-shell .ob-mode-tools button[aria-pressed=true],[data-voyage-v02] .hv-missions button[aria-pressed=true]{border-image-source:url('/media/pu-controls-v022/key-hover.png')}
+[data-hangar-v02] button:active:not(:disabled),.ob-shell button:active:not(:disabled),[data-voyage-v02] button:active:not(:disabled){border-image-source:url('/media/pu-controls-v022/key-down.png');transform:translateY(2px)}
+[data-hangar-v02] .hv-launch button,.ob-shell .ob-primary,[data-voyage-v02] [data-start]{border-image-source:url('/media/pu-controls-v022/key-main.png');color:#102535;font-weight:700}
+[data-hangar-v02] .hv-launch button:hover:not(:disabled),.ob-shell .ob-primary:hover:not(:disabled),[data-voyage-v02] [data-start]:hover:not(:disabled){color:#0b2330}
+[data-hangar-v02] button:focus-visible,.ob-shell button:focus-visible,[data-voyage-v02] button:focus-visible{outline:2px dashed #e4f8ff;outline-offset:3px}
+[data-hangar-v02] button:disabled,.ob-shell button:disabled,[data-voyage-v02] button:disabled{opacity:.5;filter:grayscale(.65)}
+/* Icons remain present when application updates textContent. */
+[data-hangar-v02] button[data-anim], [data-hangar-v02] button[data-scene], [data-hangar-v02] button[data-launch], [data-hangar-v02] button[data-motion], [data-hangar-v02] button[data-display], .ob-shell button[data-mode], .ob-shell button[data-cabin-view], .ob-shell button[data-optic-part], .ob-shell button[data-scan-band], .ob-shell button[data-scan], .ob-shell button[data-play], .ob-shell button[data-favorite], .ob-shell button[data-next], .ob-shell button[data-full],.ob-shell button[data-motion], .ob-shell button[data-save-note], .ob-shell button[data-export],.ob-shell button[data-overlay], [data-voyage-v02] button[data-mission], [data-voyage-v02] button[data-boost], [data-voyage-v02] button[data-pulse]{--pu-icon:url('/media/pu-controls-v022/computer.png')}
+[data-hangar-v02] button[data-anim]::before,[data-hangar-v02] button[data-scene]::before,[data-hangar-v02] button[data-launch]::before,[data-hangar-v02] button[data-motion]::before,[data-hangar-v02] button[data-display]::before,.ob-shell button[data-mode]::before,.ob-shell button[data-cabin-view]::before,.ob-shell button[data-optic-part]::before,.ob-shell button[data-scan-band]::before,.ob-shell button[data-scan]::before,.ob-shell button[data-play]::before,.ob-shell button[data-favorite]::before,.ob-shell button[data-next]::before,.ob-shell button[data-full]::before,.ob-shell button[data-motion]::before,.ob-shell button[data-save-note]::before,.ob-shell button[data-export]::before,.ob-shell button[data-overlay]::before,[data-voyage-v02] button[data-mission]::before,[data-voyage-v02] button[data-boost]::before,[data-voyage-v02] button[data-pulse]::before{content:'';display:inline-block;flex:0 0 24px;width:24px;height:24px;background:var(--pu-icon) center/contain no-repeat;image-rendering:pixelated;filter:drop-shadow(1px 1px #091624)}
+button[data-anim=dock],button[data-scene=industrial],button[data-mode=cabin],button[data-cabin-view=orbit]{--pu-icon:url('/media/pu-controls-v022/station.png')!important}
+button[data-anim=start],button[data-anim=boost],button[data-boost],button[data-optic-part=power]{--pu-icon:url('/media/pu-controls-v022/engine.png')!important}
+button[data-anim=shield]{--pu-icon:url('/media/pu-controls-v022/shield.png')!important}
+button[data-anim=damage]{--pu-icon:url('/media/pu-controls-v022/damage.png')!important}
+button[data-anim=lift],button[data-anim=cruise],button[data-launch]{--pu-icon:url('/media/pu-controls-v022/ship.png')!important}
+button[data-anim=return]{--pu-icon:url('/media/pu-controls-v022/back.png')!important}
+button[data-scene=orbital],button[data-cabin-view=satellite],button[data-optic-part=sensor]{--pu-icon:url('/media/pu-controls-v022/satellite.png')!important}
+button[data-mode=science],button[data-mission=nebula]{--pu-icon:url('/media/pu-controls-v022/blackhole.png')!important}
+button[data-mode=instrument],button[data-optic-part=mirror]{--pu-icon:url('/media/pu-controls-v022/telescope.png')!important}
+button[data-mode=scan],button[data-scan],button[data-scan-band],button[data-overlay],button[data-pulse]{--pu-icon:url('/media/pu-controls-v022/pulse.png')!important}
+button[data-mission=guard]{--pu-icon:url('/media/pu-controls-v022/rock.png')!important}button[data-mission=dock]{--pu-icon:url('/media/pu-controls-v022/station.png')!important}
+button[data-play],button[data-next]{--pu-icon:url('/media/pu-controls-v022/next.png')!important}button[data-favorite]{--pu-icon:url('/media/pu-controls-v022/dot.png')!important}
+[data-hangar-v02] .hv-animations{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+[data-hangar-v02] .hv-animations button{flex-direction:column;gap:3px;font-size:12px;padding:4px 0;min-height:72px;border-width:8px}
+[data-hangar-v02] .hv-animations button::before{width:30px;height:30px;flex-basis:30px}
+[data-hangar-v02] .hv-fleet-grid button{clip-path:none;background:linear-gradient(140deg,#1d3545,#10202e);border:9px solid transparent;border-image:url('/media/pu-controls-v022/key.png') 5 7 stretch;box-shadow:none;min-height:90px}
+[data-hangar-v02] .hv-fleet-grid button[aria-pressed=true]{border-image-source:url('/media/pu-controls-v022/key-hover.png');background:#29495c;filter:none}
+[data-hangar-v02] .hv-fleet-grid img{width:52px;height:52px;object-fit:contain;image-rendering:pixelated}
+[data-hangar-v02] .hv-hot{border:0!important;clip-path:polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%);font-size:0!important;background:#173849 url('/media/pu-controls-v022/engine.png') center/62% no-repeat;outline:2px solid #92dee5;outline-offset:2px}
+[data-hangar-v02] .hv-hot[data-part=shield]{background-image:url('/media/pu-controls-v022/shield.png')}[data-hangar-v02] .hv-hot[data-part=pulse]{background-image:url('/media/pu-controls-v022/pulse.png')}
+[data-voyage-v02] .hv-missions button{display:grid;grid-template-columns:32px 1fr;justify-content:start;text-align:left;gap:3px 9px;padding:4px 8px}
+[data-voyage-v02] .hv-missions button::before{grid-row:1/3;width:32px;height:32px}
+[data-voyage-v02] .hv-missions button b,[data-voyage-v02] .hv-missions button small{grid-column:2}
+@media(max-width:800px){[data-hangar-v02] .hv-animations{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:480px){[data-hangar-v02] .hv-animations{grid-template-columns:repeat(3,minmax(0,1fr))}[data-hangar-v02] .hv-tabs button,.ob-shell .ob-nav button{border-width:7px;gap:4px;font-size:12px}.ob-shell button[data-mode]::before{width:22px;height:22px;flex-basis:22px}}
+@media(prefers-reduced-motion:reduce){[data-hangar-v02] button,.ob-shell button,[data-voyage-v02] button{transition:none!important}}
+
+.ob-shell button[data-mode=scan],.ob-shell button[data-scan],.ob-shell button[data-scan-band]{--pu-icon:url('/media/pu-controls-v022/radar.png')!important}
